@@ -58,8 +58,9 @@ The Primer or other supporting documents are good for helping all audiences get 
 Discussion occurring in [[https://wiki.oasis-open.org/oslc-core/VocabStableURINotes|another wiki page]] regarding alternatives and approach.
 
 == References ==
- * [[http://docs.oasis-open.org/TChandbook|OASIS: TC Handbook]]
- * [[https://www.oasis-open.org/policies-guidelines/tc-process|OASIS: Technical Committee Process]]
- * [[http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html|OASIS: Directives for Filenames, URIs, Namespaces, and Metadata]]
- * [[https://www.oasis-open.org/policies-guidelines/interoperability-guidelines|OASIS: Interoperability Guidelines]]
- * [[https://www.oasis-open.org/policies-guidelines|OASIS: Policies and Guidelines]]
+
+ * [[OASIS: TC Handbook|http://docs.oasis-open.org/TChandbook]]
+ * [[OASIS: Technical Committee Process|https://www.oasis-open.org/policies-guidelines/tc-process]]
+ * [[OASIS: Directives for Filenames, URIs, Namespaces, and Metadata|http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html]]
+ * [[OASIS: Interoperability Guidelines|https://www.oasis-open.org/policies-guidelines/interoperability-guidelines]]
+ * [[OASIS: Policies and Guidelines|https://www.oasis-open.org/policies-guidelines]]
