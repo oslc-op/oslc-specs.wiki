@@ -1,9 +1,8 @@
 **Quick links**
 
-* [TC Core chat](http://webconf.soaphub.org/conf/room/oslc)
+* **[Telecon details](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_item.php?action_item_id=3688)*** [TC Core chat](http://webconf.soaphub.org/conf/room/oslc)
 * [Issue board](https://github.com/oasis-tcs/oslc-core/projects/1?fullscreen=true)
 * [Email archive](https://lists.oasis-open.org/archives/oslc-core/)
-* ~~**[Telco details](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_item.php?action_item_id=3688)**~~ **Must be updated by Jim**
 
 ***
 
