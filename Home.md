@@ -1,4 +1,4 @@
-If you are a member of this TC, you can find all the relevant information under the [TC work](https://github.com/oasis-tcs/oslc-core/wiki/!TC-work) wiki page.
+If you are a member of this TC, you can find all the relevant information under the [TC work](https://github.com/oasis-tcs/oslc-core/wiki/!TC-work) page.
 
 ***
 
