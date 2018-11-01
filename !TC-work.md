@@ -1,1 +1,20 @@
+**Quick links**
+
+* [TC Core chat](http://webconf.soaphub.org/conf/room/oslc)
+* [Issue board](https://github.com/oasis-tcs/oslc-core/projects/1?fullscreen=true)
+* [Email archive](https://lists.oasis-open.org/archives/oslc-core/)
+* ~~**[Telco details](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_item.php?action_item_id=3688)**~~ **Must be updated by Jim**
+
+***
+
 TBD
+
+***
+
+**Other links**
+
+* [JIRA unfinished business](https://issues.oasis-open.org/browse/OSLCCORE-133?jql=project%20%3D%20OSLCCORE%20AND%20issuetype%20in%20(Bug%2C%20Task)%20AND%20status%20in%20(Open%2C%20New)%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20priority%20ASC%2C%20updated%20DESC)
+* [Official TC Action Items](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_items.php)
+* [Eligible voters](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/eligible_voters.php)
+* [Attendance recording rules](https://wiki.oasis-open.org/oslc-core/RecordingAttendence)
+* [TC page on OASIS](https://www.oasis-open.org/apps/org/workgroup/oslc-core/)
