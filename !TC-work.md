@@ -11,9 +11,8 @@
 
 * [OSLC Core](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/oslc-core.html)
 * [OSLC CfgM](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/config/oslc-config-mgt.html)
-
 * [OSLC TRS](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/trs/tracked-resource-set.html)
-* [OSLC Actions] (https://raw.githack.com/oasis-tcs/oslc-core/master/specs/actions.html)
+* [OSLC Actions](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/actions.html)
 
 ***
 
