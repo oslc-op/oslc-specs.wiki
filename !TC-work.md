@@ -7,12 +7,19 @@
 
 ***
 
-TBD
+**Spec drafts**
+
+* [OSLC Core](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/oslc-core.html)
+* [OSLC CfgM](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/config/oslc-config-mgt.html)
+
+* [OSLC TRS](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/trs/tracked-resource-set.html)
+* [OSLC Actions] (https://raw.githack.com/oasis-tcs/oslc-core/master/specs/actions.html)
 
 ***
 
 **Other links**
 
+* **[OSLC Domains TC wiki](https://github.com/oasis-tcs/oslc-domains/wiki)**
 * [JIRA unfinished business](https://issues.oasis-open.org/browse/OSLCCORE-133?jql=project%20%3D%20OSLCCORE%20AND%20issuetype%20in%20(Bug%2C%20Task)%20AND%20status%20in%20(Open%2C%20New)%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20priority%20ASC%2C%20updated%20DESC)
 * [Wiki archive](https://wiki.oasis-open.org/oslc-core/FrontPage)
 * [Official TC Action Items](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_items.php)
