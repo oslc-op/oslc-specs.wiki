@@ -83,4 +83,4 @@ Master citation lists for [IETF RFCs](http://docs.oasis-open.org/templates/ietf-
 
 # Publishing OASIS OSLC Domain Specifications
 
-[ReSpec](https://github.com/w3c/respec/wiki) is used to develop the OASIS OSLC Domain specifications. However, OASIS has specific formatting requirements for specifications published to their document library. These specific formatting details are not yet handled by ReSpec and require manual publishing steps. See [[Publishing OSLC Specifications]] for the detailed publishing steps.
+[ReSpec](https://github.com/w3c/respec/wiki) is used to develop the OASIS OSLC-OP Project Specifications. However, OASIS may have specific formatting requirements for specifications published to their document library. These specific formatting details are not yet known and will be documented here as soon as they have been developed.
