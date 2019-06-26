@@ -3,7 +3,7 @@
 ## URIs for specifications
 OSLC specifications **SHALL** have URIs of the form:
 
-> https://open-services.net/spec/<em>spec-short-name</em>/<em>revision-label</em>/<em>document-name</em>.<em>suffix</em>
+> https\://open-services.net/spec/<em>spec-short-name</em>/<em>revision-label</em>/<em>document-name</em>.<em>suffix</em>
 
 where:
 
@@ -16,7 +16,7 @@ where:
 
 The above URIs **SHALL** redirect to the appropriate location - a URI in `docs.oasis-open.org` for existing work products published by the OASIS TCs, or to a GitHub repo branch or tag via a service that does content negotiation. For example, revision 3.1 of the OSLC Core Overview might have a URI `https://open-services.net/spec/oslc-core/3.1/oslc-core-part1-overview.html`, which redirects to `https://raw.githack.com/oslc-op/oslc-specs/v3.1/core/oslc-core.html`.
 
-As a special cases, the URI <code>https://open-services.net/spec/<em>spec-short-name</em>/</code> **SHALL** redirect to the latest published version of that specification, and <code>https://open-services.net/spec/<em>spec-short-name</em>/draft/</code> **SHALL** redirect to the head of the GitHub master branch.
+As a special cases, the URI <code>https\://open-services.net/spec/<em>spec-short-name</em>/</code> **SHALL** redirect to the latest published version of that specification, and <code>https\://open-services.net/spec/<em>spec-short-name</em>/draft/</code> **SHALL** redirect to the head of the GitHub master branch.
 
 ## Use of URIs for links in a specification
 
