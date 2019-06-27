@@ -13,9 +13,9 @@ Upon approval by OASIS OP Admin, and successful SMV, the PS revision is tagged i
 ### Publishing a Project Specification
 
 1. Create the PS revision in the GitHub repo:
- 1. set the publishDate and specStatus and revision in a Pull Request (PR) reviewed by the maintainers
- 1. Once a PR is reviewed, PGB ballot is opened for 14 days to approve a PSD. 
- 1. Once the PSD approves, the PR is merged the commit is tagged % specStatus%-%revision% and another PR is merged to IMMEDIATELY reverse the PS/PSD attributes, returning the spec on the master branch to the PSD status and dropping or bumping the revision.
+   1. set the publishDate and specStatus and revision in a Pull Request (PR) reviewed by the maintainers
+   1. Once a PR is reviewed, PGB ballot is opened for 14 days to approve a PSD. 
+   1. Once the PSD approves, the PR is merged the commit is tagged %specStatus%-%revision% and another PR is merged to IMMEDIATELY reverse the PS/PSD attributes, returning the spec on the master branch to the PSD status and dropping or bumping the revision.
 1. Export the PS revision HTML using ReSpec
 1. Generate PDF from the HTML
 1. Provide these two documents to OASIS for publication
