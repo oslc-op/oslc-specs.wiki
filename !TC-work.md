@@ -1,23 +1,5 @@
 **Quick links**
 
-* **[Telecon details](https://www.oasis-open.org/apps/org/workgroup/oslc-core/members/action_item.php?action_item_id=3688)**
-* [TC Core chat](http://webconf.soaphub.org/conf/room/oslc)
-* [Issue board](https://github.com/oasis-tcs/oslc-core/projects/1?fullscreen=true)
-* [Email archive](https://lists.oasis-open.org/archives/oslc-core/)
-
-***
-
-**Spec drafts**
-
-* [OSLC Core](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/oslc-core.html)
-* [OSLC CfgM](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/config/oslc-config-mgt.html)
-* [OSLC TRS](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/trs/tracked-resource-set.html)
-* [OSLC Actions](https://raw.githack.com/oasis-tcs/oslc-core/master/specs/actions.html)
-
-***
-
-**Other links**
-
 - [Published Core TC specs](http://docs.oasis-open.org/oslc-core/)
 - [Published Domains TC specs](http://docs.oasis-open.org/oslc-domains/)
 * **[OSLC Domains TC wiki](https://github.com/oasis-tcs/oslc-domains/wiki)**
