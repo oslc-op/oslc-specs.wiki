@@ -12,6 +12,7 @@ Upon approval by OASIS OP Admin, and successful SMV, the PS revision is tagged i
 
 ### Publishing a Project Specification
 
+1. Finish any document edits and ReSpec changes necessary to render the documents in conformance to OASIS OP Project Specification Template guidelines
 1. Create the PS revision in the GitHub repo:
    1. set the publishDate and specStatus and revision in a Pull Request (PR) reviewed by the maintainers
    1. Once a PR is reviewed, PGB ballot is opened for 14 days to approve a PSD. 
@@ -20,7 +21,7 @@ Upon approval by OASIS OP Admin, and successful SMV, the PS revision is tagged i
 1. Generate PDF from the HTML
 1. Provide these two documents to OASIS for publication
 1. Create a new `https://open-services.net/spec/spec-short-name/revision-label/document-name.suffix' redirect at open-services.net to the published HTML and PDF OASIS documents.
-1. Adjusting the https://open-services.net/spec/spec-short-name/document-name.suffix to point to the newly published revision for the HTML and PDF documents
+1. Adjust the `https://open-services.net/spec/spec-short-name/document-name.suffix` to point to the newly published revision for the HTML and PDF documents in the OASIS Library
 
 ### Generating PDF
 
@@ -37,13 +38,3 @@ Once a PS has obtained three statements of use sent to the oslc-op mailing list,
 ## OASIS Standard
 
 After Completion of a public review lasting a minimum of 60 days, OASIS OP Admin issues a call for consent to approve the COS as OASIS Standard. A potential single, second call for consent may be necessary after addressing negative comments. See [Section 3.8 Approval of an OASIS Standard](https://www.oasis-open.org/policies-guidelines/tc-process-2017-05-26#OASISstandard) for details.
-
-
-
-
- Finish any document edits and ReSpec changes
-  Produce HTML and PDF documents and review for template conformance with Chet
-  Schedule a PGB vote to create Project Specification Drafts (PSD) for all documents
-  Schedule Special Majority Vote two weeks later to promote PSDs to Project Specifications (PS) and publish PS HTML and PDF revisions to OASIS Library
-  For Core, AM, CM, QM and RM specs, collect 3 statements of use and schedule Special Majority Vote to promote those Project Specifications to COS and submit to 60 day public review
-  Respond to review and Call for Consent issues as needed to progress to OASIS Standard
