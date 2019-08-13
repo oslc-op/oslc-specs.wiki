@@ -16,7 +16,7 @@ Pre-publication checklist:
 Publication:
 
 1. Run a local web server or view the spec on Github Pages. _Access from local filesystem may cause in JS error connected with security around localo file access._
-1. Save the spec snapshot using Chrome in the HTML format.
+1. Save the spec snapshot using Chrome in the Incognito mode in the HTML format.
 1. Zip up all the spec parts.
 1. Create a draft release/pre-release and attach the ZIP.
 1. Link to the draft (pre-)release from the PR.
