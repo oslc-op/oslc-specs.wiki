@@ -1,6 +1,9 @@
 # How to do various things
 
 ## How to publish a spec
+
+Pre-publication checklist:
+
 * _**First draft - lots more to fill in here**_
 * Edit it, using <TBD> as a template
 * Check for ReSpec errors and fix them
@@ -9,3 +12,14 @@
 * Once all internal feedback has been incorporated, run final checks for errors in ReSpec and ShapeChecker
 * Check links using http://validator.w3.org/checklink, fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary.
 * Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
+
+Publication:
+
+1. Run a local web server or view the spec on Github Pages. _Access from local filesystem may cause in JS error connected with security around localo file access._
+1. Save the spec snapshot using Chrome in the HTML format.
+1. Zip up all the spec parts.
+1. Create a draft release/pre-release and attach the ZIP.
+1. Link to the draft (pre-)release from the PR.
+1. Once the PR is merged, tag the PR.
+1. Change the draft (pre-)release tag to the newly created tag.
+1. Promote the draft (pre-)release to a (pre-)release.
