@@ -22,8 +22,8 @@ Publication:
 1. Zip up all the spec parts.
 1. Create a draft release/pre-release and attach the ZIP.
 1. Link to the draft (pre-)release from the PR.
-1. Submit a new PR to drop the stage of the spec down to a WD and bump the revision.
 1. Once the PR is merged, notify Chet.
+1. Submit a new PR to drop the stage of the spec down to a WD and bump the revision.
 1. Once the publication is finished, tag the commit.
 1. Change the draft (pre-)release tag to the newly created tag.
 1. Promote the draft (pre-)release to a (pre-)release.
