@@ -24,6 +24,6 @@ Publication:
 1. Link to the draft (pre-)release from the PR.
 1. Once the PR is merged, notify Chet.
 1. Submit a new PR to drop the stage of the spec down to a WD and bump the revision.
-1. Once the publication is finished, tag the commit that was used to produce published snapshots.
+1. Once the publication is finished, tag the commit that was used to produce published snapshots with `%shortname%-v%version%-%STAGE%%REVISION%`.
 1. Change the draft (pre-)release tag to the newly created tag.
 1. Promote the draft (pre-)release to a (pre-)release.
