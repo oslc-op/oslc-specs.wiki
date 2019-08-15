@@ -15,6 +15,8 @@ Pre-publication checklist:
 
 Publication:
 
+1. Open a pull request.
+1. Get the pull request approved.
 1. Run a local web server or view the spec on Github Pages. _Access from local filesystem may cause JS errors connected with security around local file access. You browser may render file and http protocols differently._
 1. Save the spec snapshot using Chrome in the Incognito mode in the HTML format. _This disables extensions that may affect the rendering of the spec._
 1. Zip up all the spec parts.
@@ -23,3 +25,4 @@ Publication:
 1. Once the PR is merged, tag the PR.
 1. Change the draft (pre-)release tag to the newly created tag.
 1. Promote the draft (pre-)release to a (pre-)release.
+1. Submit a new PR to drop the stage of the spec down to a WD and bump the revision.
