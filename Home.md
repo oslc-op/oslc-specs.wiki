@@ -8,6 +8,6 @@ OSLC domain-specific specifications define the equivalent of schemas in [RDF](ht
 
 ![](https://open-services.net/img/oslc-domains.png)
 
-**For more information about OSLC, please visit the [open-services.net](https://open-services.net/) website.** Unfortunately, the [mailing list](https://lists.oasis-open.org/archives/oslc-core/) of the technical committee is reserved for the standardisation activity and only OASIS OSLC Core TC members can post in it. You are welcome to [join the committee](https://www.oasis-open.org/committees/join) or to start a discussion on the [forum](https://forum.open-services.net/) or in the [chat](https://gitter.im/OSLC/chat)
+**For more information about OSLC, please visit the [open-services.net](https://open-services.net/) website.** You are welcome to join the discussion on the [forum](https://forum.open-services.net/), in the [mailing list](https://lists.oasis-open-projects.org/g/oslc-op) or in the [chat](https://gitter.im/OSLC/chat)
 
 
