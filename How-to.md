@@ -2,7 +2,7 @@
 
 ## How to publish a spec
 
-Pre-publication checklist:
+### Pre-publication checklist:
 
 * _**First draft - lots more to fill in here**_
 * Edit it, using <TBD> as a template
@@ -13,7 +13,41 @@ Pre-publication checklist:
 * Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary.
 * Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
-Publication:
+### PR checklist
+
+Publication checklist:
+
+- [ ] base URI updated
+- [ ] `specStatus` updated
+- [ ] `publishDate` set
+- [ ] `latestVersion` updated to point to the one for the OP, not the TC (only for the first PSD)
+- [ ] open-services.net redirects resolve to the current published specs/drafts
+- [ ] `additionalArtifacts` links are relative
+- [ ] no broken links other than the stage-to-be-published
+- [ ] release draft created (TODO add link once created)
+- [ ] release zip uploaded (TODO add link once created)
+- [ ] PGB vote initiated (TODO add date)
+- [ ] PGB vote secured
+- [ ] OASIS review initiated (TODO add date)
+- [ ] OASIS review passed
+- [ ] OASIS archive uploaded
+
+Possible issues:
+
+- [ ] **OASIS:** in "Notices", the copyright year is missing - between "OASIS Open" and the period
+- [ ] **OASIS:** the links to the "Previous stage" should use http instead of https in this case, since the earlier files were installed with http links. When the HTML is retrieved using https, it is unable to load the associated .css file, so the document is poorly presented.
+- [ ] **OASIS:** add HTTPS to the image references
+- [ ] **OASIS:** in Part 2: Vocabulary, I would expect that the first two definition blocks under Section 2.1.2 (Requirement and RequirementCollection) should be placed under 2.1.1, since they are Classes rather than Properties. See https://github.com/oasis-tcs/tab-respec/issues/17 (should be resolved by ReSpec 2.1.10)
+
+
+After the publication:
+
+- [ ] update the Latest link to point to Part one of the published spec
+- [ ] open-services.net blog announcement
+- [ ] twitter announcement (Andrew)
+- [ ] LinkedIn announcement (Axel)
+
+### Publication
 
 1. Open a pull request.
 1. Get the pull request approved.
