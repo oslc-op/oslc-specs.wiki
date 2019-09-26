@@ -20,6 +20,7 @@ Publication checklist:
 - [ ] Create a milestone for the document to be published ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 - [ ] File a new EPIC issue (an issue that just points to a collection of other issues or checklist items) under `oslc-specs` and paste this checklist there. Also put the issue under the created milestone.
 - [ ] Go through all the issues tagged by the spec and add to the milestone the ones you need to fix before the publication
+- [ ] ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
 - [ ] base URI updated
 - [ ] `specStatus` updated
 - [ ] `publishDate` set
@@ -35,12 +36,12 @@ Publication checklist:
 - [ ] OASIS review passed
 - [ ] OASIS archive uploaded
 
-Possible issues:
+Possible issues (accumulated from previous OASIS reviews):
 
-- [ ] **OASIS:** in "Notices", the copyright year is missing - between "OASIS Open" and the period
-- [ ] **OASIS:** the links to the "Previous stage" should use http instead of https in this case, since the earlier files were installed with http links. When the HTML is retrieved using https, it is unable to load the associated .css file, so the document is poorly presented.
-- [ ] **OASIS:** add HTTPS to the image references
-- [ ] **OASIS:** in Part 2: Vocabulary, I would expect that the first two definition blocks under Section 2.1.2 (Requirement and RequirementCollection) should be placed under 2.1.1, since they are Classes rather than Properties. See https://github.com/oasis-tcs/tab-respec/issues/17 (should be resolved by ReSpec 2.1.10)
+- [ ] [OASIS/RM] in "Notices", the copyright year is missing - between "OASIS Open" and the period
+- [ ] [OASIS/RM] the links to the "Previous stage" should use http instead of https in this case, since the earlier files were installed with http links. When the HTML is retrieved using https, it is unable to load the associated .css file, so the document is poorly presented.
+- [ ] [OASIS/RM] add HTTPS to the image references
+- [ ] [OASIS/RM] in Vocabulary, I would expect that the first two definition should be placed under 2.1.1, since they are Classes rather than Properties. See https://github.com/oasis-tcs/tab-respec/issues/17 (resolved by ReSpec 2.1.10)
 
 
 After the publication:
