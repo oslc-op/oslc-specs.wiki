@@ -31,7 +31,7 @@ Publication checklist:
 - [ ] release zip uploaded (TODO add link once created)
 - [ ] PGB vote initiated (TODO add date)
 - [ ] PGB vote secured
-- [ ] OASIS review initiated (TODO add date)
+- [ ] OASIS review initiated under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add date)
 - [ ] OASIS review passed
 - [ ] OASIS archive uploaded
 
