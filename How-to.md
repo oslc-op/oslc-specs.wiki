@@ -17,6 +17,9 @@
 
 Publication checklist:
 
+- [ ] Create a Github milestone for the document to be published
+- [ ] File a new EPIC issue (an issue that just points to a collection of other issues or checklist items) under `oslc-specs` and paste this checklist there. Also put the issue under the created milestone.
+- [ ] Go through all the issues tagged by the spec and add to the milestone the ones you need to fix before the publication
 - [ ] base URI updated
 - [ ] `specStatus` updated
 - [ ] `publishDate` set
