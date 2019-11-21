@@ -1,8 +1,4 @@
-# How to do various things
-
-## How to publish a spec
-
-### Pre-publication checklist:
+## Pre-publication checklist:
 
 * _**First draft - lots more to fill in here**_
 * Edit it, using <TBD> as a template
@@ -13,7 +9,7 @@
 * Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary.
 * Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
-### PR checklist
+## PR checklist
 
 Publication checklist:
 
@@ -51,7 +47,7 @@ After the publication:
 - [ ] twitter announcement (Andrew)
 - [ ] LinkedIn announcement (Axel)
 
-### Publication
+## Publication
 
 1. Open a pull request.
 1. Get the pull request approved.
