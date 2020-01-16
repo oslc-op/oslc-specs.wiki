@@ -11,7 +11,7 @@
 1. Request publication from OASIS.
 1. Tag the commit once the spec has been deployed to staging AND Chet has given his LGTM.
 
-**PGB notice template**
+## PGB notice template
 
 > **Subject:** Formal notice of intent to publish `%PRODUCT_NAME_FULL%`
 > 
@@ -29,7 +29,7 @@
 > Regards,\
 > OSLC OP maintainers
 
-**PGB ballot template**
+## PGB ballot template
 
 > **Title:** `%PRODUCT_NAME_FULL%` ballot
 > 
