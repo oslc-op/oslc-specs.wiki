@@ -6,7 +6,7 @@
 1. File a new EPIC issue (an issue that just points to a collection of other issues or checklist items) under `oslc-specs` and use the checklist below as the issue description. Also put the EPIC issue under the newly created milestone.
 1. Work through all the ReSpec and editorial issues before submitting the spec for a PGB vote.
 1. Submit a PGB vote by [creating a poll](https://lists.oasis-open-projects.org/g/oslc-op-pgb/addpoll). _See below for a template of the letter to the PGB._
-1. Announce ballot results and capture vote tally on the 7th day.
+1. Announce ballot results and capture vote tally on the 7th day. NB! If you fail to announce the results on the day listed in the spec as the publication day, OASIS will require you to produce a new ZIP archive.
 1. Merge all PRs but do not tag the repository just yet.
 1. Request publication from OASIS.
 1. Tag the commit once the spec has been deployed to staging AND Chet has given his LGTM.
