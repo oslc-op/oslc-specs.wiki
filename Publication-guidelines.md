@@ -77,8 +77,7 @@
 **OASIS**
 
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
-- [ ] Release ZIP contains all images and RDF sources
-- [ ] Release ZIP uploaded (TODO add a hyperlink to the Release ZIP once created)
+- [ ] Release ZIP uploaded ([instructions](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#release-zip-generation-steps), TODO add a hyperlink to the Release ZIP once created)
 - [ ] PGB vote initiated ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-ballot-template), TODO add date)
 - [ ] **PGB vote passed** (TODO add hyperlink to the announcement email)
 - [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add date)
@@ -114,7 +113,7 @@ If this is the first PSD of the spec in the open project, there are many possibl
 1. Save the spec snapshot using Chrome in the Incognito mode in the HTML format. _This disables extensions that may affect the rendering of the spec._
 1. Create a new folder.
 1. Move all generated files.
-1. Copy all images and RDF files there too.
+1. **Copy all images and RDF files there too.**
 1. Zip up the directory.
 1. Create a draft release/pre-release and attach the ZIP.
 1. Link to the draft (pre-)release from the PR.
