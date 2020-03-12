@@ -1,6 +1,6 @@
 ## Overall process
 
-1. Make sure the initial Working Draft is published on Github Pages.
+1. Make sure the initial Working Draft is published on Github Pages (see [here](https://github.com/oslc-op/oslc-specs/blob/master/README.md#quick-links)).
 1. Notify the PGB at least 14 days before the vote begins about the intent to publish a spec. _See below for a template of the letter to the PGB._
 1. Create a milestone for the document to be published ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 1. File a new EPIC issue (an issue that just points to a collection of other issues or checklist items) under `oslc-specs` and use the checklist below as the issue description. Also put the EPIC issue under the newly created milestone.
