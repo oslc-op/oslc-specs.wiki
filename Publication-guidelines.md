@@ -79,7 +79,7 @@
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
 - [ ] Release ZIP contains all images and RDF sources
 - [ ] Release ZIP uploaded (TODO add a hyperlink to the Release ZIP once created)
-- [ ] PGB vote initiated ([template](), TODO add date)
+- [ ] PGB vote initiated ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-ballot-template), TODO add date)
 - [ ] **PGB vote passed** (TODO add hyperlink to the announcement email)
 - [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add date)
 - [ ] OASIS feedback addressed
