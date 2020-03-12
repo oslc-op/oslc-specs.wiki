@@ -49,6 +49,8 @@
 
 ## EPIC checklist
 
+**WORKING DRAFT** (TODO make it a link to the current WD)
+
 **Preflight**
 
 - [ ] Read the [guidelines](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#overall-process)
