@@ -1,15 +1,15 @@
 ## Overall process
 
-1. Make sure the initial Working Draft is published on Github Pages (see [here](https://github.com/oslc-op/oslc-specs/blob/master/README.md#quick-links)).
+1. Make sure the initial Working Draft is published on Github Pages (see [here](https://github.com/oslc-op/oslc-specs/blob/master/README.md#quick-links)). _NB! Do not use PSD or PS stage there, only WD stage may be used without a formal vote._
 1. Notify the PGB at least 14 days before the vote begins about the intent to publish a spec. _See below for a template of the letter to the PGB._
 1. Create a milestone for the document to be published ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 1. File a new EPIC issue (an issue that just points to a collection of other issues or checklist items) under `oslc-specs` and use the checklist below as the issue description. Also put the EPIC issue under the newly created milestone.
 1. Work through all the ReSpec and editorial issues before submitting the spec for a PGB vote (see [here](https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) for how to link your issue in a PR to be closed automatically).
 1. Submit a PGB vote by [creating a poll](https://lists.oasis-open-projects.org/g/oslc-op-pgb/addpoll) or ask [someone](https://open-services.net/about/#project-governing-board-pgb) from the PGB to do it for you. _See below for a template of the letter to the PGB._
-1. Announce ballot results and capture vote tally on the 7th day. _NB! If you fail to announce the results on the day listed in the spec as the publication day, OASIS will require you to produce a new ZIP archive with the date of publication to be set to the date when the ballot results were announced._
+1. Announce ballot results and capture vote tally on the 7th day. _NB! If you fail to announce the results on the day listed in the spec as the publication day, OASIS will require you to produce a new ZIP archive with the date of publication set to the date when the ballot results were announced._
 1. Merge all PRs but do not tag the repository just yet. _This is because OASIS may require fixes after the PGB vote is concluded._
 1. Request publication from OASIS ([link](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc), [example](https://github.com/oasis-open-projects/administration/issues/8)).
-1. Tag the commit once the spec has been deployed to staging AND Chet has given his LGTM in the issue you created in the `oasis-open-projects/administration` repo.
+1. Tag the commit `%shortname%-v%version%-%STAGE%%REVISION%` (e.g. `rm-v2.1-PSD02`) once the spec has been deployed to staging AND Chet has given his LGTM in the issue you created in the `oasis-open-projects/administration` repo.
 
 ## PGB notice template
 
@@ -49,50 +49,59 @@
 
 ## EPIC checklist
 
-**ReSpec**
+**Preflight**
+
+- [ ] Notify the PGB of the _intent to publish_ ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-notice-template), ask a PGB member if you are not on the board). The vote can be initiated at least 14 days after this letter has been sent.
+- [ ] Create a milestone for this stage ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
+- [ ] Add this issue to the newly created milestone
+- [ ] Search for all open issues and add the relevant ones to the milestone
+
+**ReSpec & ShapeChecker**
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
-- [ ] Ensure no critical ReSpec errors
-- [ ] Base URI updated to the OP archive ()
-- [ ] `specStatus` updated
-- [ ] `publishDate` set to the date of the PGB vote + 7 days.
-- [ ] `latestVersion` updated to point to the one for the OP, not the TC (only for the first PSD)
-- [ ] `additionalArtifacts` links are relative
+- [ ] Ensure no critical ReSpec errors are present (see the ReSpec button in the top right corner)
+- [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage)
+- [ ] `specStatus` set to the desired stage (PSD or higher)
+- [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
+- [ ] ShapeChecker is configured to check the shapes and vocabs (only if the spec publishes vocabs or shapes)
+- [ ] No ShapeChecker errors in the CircleCI build ([link](https://circleci.com/gh/oslc-op/oslc-specs))
 
 **Editorial**
 
 - [ ] All issues in the milestone are resolved
-- [ ] no broken links other than the stage-to-be-published
-- [ ] No ShapeChecker errors 
-- [ ] RDF files have the license headers set correctly. NB! Do not put XML comments before the 2nd line; the first line must always be the XML declaration.
+- [ ] RDF files (if any) have the license headers set correctly. NB! Do not put XML comments before the 2nd line; the first line must always be the XML declaration.
+- [ ] No broken links other than the stage-to-be-published
+- [ ] Kitchensink issues checked (only if the spec was not published under the OSLC OP before)
 
 > **NB!** Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary. Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
-**Infra**
+**OASIS**
 
-- [ ] ShapeChecker is configured to check the shapes and vocabs
-- [ ] open-services.net redirects resolve to the current published specs/drafts
-- [ ] **OASIS archive uploaded** (TODO add date)
-- [ ] update the Latest link to point to Part one of the published spec
-
-**Admin**
-
-- [ ] Release Draft created (TODO add a hyperlink to the Release Draft once created)
+- [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
 - [ ] Release ZIP contains all images and RDF sources
 - [ ] Release ZIP uploaded (TODO add a hyperlink to the Release ZIP once created)
-- [ ] PGB vote initiated (TODO add date)
+- [ ] PGB vote initiated ([template](), TODO add date)
 - [ ] **PGB vote passed** (TODO add hyperlink to the announcement email)
 - [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add date)
-- [ ] OASIS review passed (TODO add date)
+- [ ] OASIS feedback addressed
+- [ ] The spec is published to the OASIS _staging_ archive
+- [ ] OASIS review passed
+- [ ] **The spec is published to the OASIS archive**
+
+**After the publication**
+
 - [ ] Tag the commit that was used to produce published snapshots with `%shortname%-v%version%-%STAGE%%REVISION%`.
 - [ ] Promote the draft (pre-)release to a (pre-)release. _PSDs are pre-releases._
-- [ ] open-services.net blog announcement (spec editor)
-- [ ] Twitter announcement (Andrew)
+- [ ] open-services.net redirects resolve to the current published specs/drafts (Andrew)
+- [ ] open-services.net blog announcement (spec editor prepares a blog post, see [here](https://github.com/oslc-op/website/wiki/Creating-A-News-Post) and [there](https://github.com/oslc-op/website/wiki/Contributing-Setup), Andrew will do the deployment). The announcement will automatically appear on the forum.
 - [ ] LinkedIn announcement (Axel)
+- [ ] Twitter announcement (Andrew)
 
-**Kitchensink**
+**Kitchensink (for the first-time publication under the Open Project)**
 
-Possible issues (accumulated from previous OASIS reviews):
+If this is the first PSD of the spec in the open project, there are many possible issues (accumulated from previous OASIS reviews). Please make a quick check to avoid having them and to speed up the review.
 
+- [ ] [ReSpec] `latestVersion` updated to point to the one for the OP, not the TC (only for the first PSD)
+- [ ] [ReSpec] `additionalArtifacts` links are relative
 - [ ] [OASIS/RM] in "Notices", the copyright year is missing - between "OASIS Open" and the period
 - [ ] [OASIS/RM] the links to the "Previous stage" should use http instead of https in this case, since the earlier files were installed with http links. When the HTML is retrieved using https, it is unable to load the associated .css file, so the document is poorly presented.
 - [ ] [OASIS/RM] add HTTPS to the image references
