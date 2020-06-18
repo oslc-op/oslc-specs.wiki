@@ -60,12 +60,14 @@
 - [ ] Search for all open issues and add the relevant ones to the milestone
 
 **ReSpec & ShapeChecker**
+- [ ] CicleCI has Prettier configuration to check spec HTML correctness and formatting
+- [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
 - [ ] Ensure no critical ReSpec errors are present (see the ReSpec button in the top right corner)
 - [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage)
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
-- [ ] ShapeChecker is configured to check the shapes and vocabs (only if the spec publishes vocabs or shapes)
+
 - [ ] No ShapeChecker errors in the CircleCI build ([link](https://circleci.com/gh/oslc-op/oslc-specs))
 
 **Editorial**
