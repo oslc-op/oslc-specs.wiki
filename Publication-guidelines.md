@@ -61,9 +61,15 @@
 
 **ReSpec & ShapeChecker**
 - [ ] CicleCI has Prettier configuration to check spec HTML correctness and formatting
+    - install with `npm install -g prettier`
+    -  Run `prettier --check specs/someFolder` to obtain list of errors to fix.
+    -  Run `prettier --write specs/someFolder` to format the documents.
 - [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
 - [ ] Ensure no critical ReSpec errors are present (see the ReSpec button in the top right corner)
+    - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
+    - browse to the html documents 
+    - press the Respec button on the top right of each document to check.
 - [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage)
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
