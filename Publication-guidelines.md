@@ -70,7 +70,7 @@
     - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
     - browse to the html documents 
     - press the Respec button on the top right of each document to check.
-- [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage)
+- [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage). Look for "var oasisBase=".
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
 
