@@ -71,10 +71,10 @@
     - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
     - browse to the html documents 
     - press the Respec button on the top right of each document to check.
+- [ ] Ensure no HTML errors are present in the spec draft (check via [W3C](https://validator.w3.org/nu/)) and also in the saved snapshot of every part of the spec (check via File Upload option of the W3C checker)
 - [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage). Look for "var oasisBase=".
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
-
 - [ ] No ShapeChecker errors in the CircleCI build ([link](https://circleci.com/gh/oslc-op/oslc-specs))
 
 **Editorial**
@@ -126,6 +126,7 @@ If this is the first PSD of the spec in the open project, there are many possibl
 1. Create a new folder.
 1. Move all generated files.
 1. **Copy all images and RDF files there too.**
+1. **Check every file for HTML errors via https://validator.w3.org/nu/#file**
 1. Zip up the directory.
 1. Create a draft release/pre-release and attach the ZIP.
 1. Link to the draft (pre-)release from the PR.
