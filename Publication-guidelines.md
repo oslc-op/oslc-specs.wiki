@@ -65,7 +65,7 @@
     - install with `npm install -g prettier`
     -  Run `prettier --check specs/someFolder` to obtain list of errors to fix.
     -  Run `prettier --write specs/someFolder` to format the documents.
-- [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs
+- [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs (**NB!** make sure `-C` flag is enabled to check shapes metadata)
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
 - [ ] Ensure no critical ReSpec errors are present (see the ReSpec button in the top right corner)
     - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
