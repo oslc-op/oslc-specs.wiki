@@ -52,7 +52,7 @@
 
 **WORKING DRAFT** (TODO make it a link to the current WD)
 
-**Preflight**
+### Preflight
 
 - [ ] Read the [guidelines](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#overall-process)
 - [ ] **Notify the PGB of the _intent to publish_** ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-notice-template), ask a PGB member if you are not on the board). The vote can be initiated at least 14 days after this letter has been sent.
@@ -60,7 +60,7 @@
 - [ ] Add this issue to the newly created milestone and tag it "Kind: EPIC"
 - [ ] Search for all open issues and add the relevant ones to the milestone
 
-**ReSpec & ShapeChecker**
+### ReSpec & ShapeChecker 
 - [ ] CicleCI has Prettier configuration to check spec HTML correctness and formatting
     - install with `npm install -g prettier`
     -  Run `prettier --check specs/someFolder` to obtain list of errors to fix.
@@ -77,7 +77,7 @@
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
 - [ ] No ShapeChecker errors in the CircleCI build ([link](https://circleci.com/gh/oslc-op/oslc-specs))
 
-**Editorial**
+### Editorial
 
 - [ ] All issues in the milestone are resolved
 - [ ] RDF files (if any) have the license headers set correctly. NB! Do not put XML comments before the 2nd line; the first line must always be the XML declaration.
@@ -85,7 +85,7 @@
 
 > **NB!** Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary. Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
-**OASIS**
+### OASIS
 
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
 - [ ] Release ZIP uploaded ([instructions](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#release-zip-generation-steps), TODO add a hyperlink to the Release ZIP once created)
@@ -97,7 +97,7 @@
 - [ ] OASIS review passed
 - [ ] **The spec is published to the OASIS archive**
 
-**After the publication**
+### After the publication
 
 - [ ] Tag the commit that was used to produce published snapshots with `%shortname%-v%version%-%STAGE%%REVISION%`.
 - [ ] Promote the draft (pre-)release to a (pre-)release. _PSDs are pre-releases._
@@ -106,7 +106,7 @@
 - [ ] LinkedIn announcement (Axel)
 - [ ] Twitter announcement (Andrew)
 
-**Kitchensink (for the first-time publication under the Open Project)**
+### Kitchensink (for the first-time publication under the Open Project)
 
 If this is the first PSD of the spec in the open project, there are many possible issues (accumulated from previous OASIS reviews). Please make a quick check to avoid having them and to speed up the review.
 
