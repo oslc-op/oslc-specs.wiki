@@ -74,7 +74,7 @@ Now consider that requirement A has been updated with a new description, resulti
     prov:wasRevisionOf :conceptResourceA-v1 .
 :conceptResourceA
     a oslc_rm:requirement ;
-    oslc_config:versionId "v1" ;
+    oslc_config:versionId "v2" ;
     dcterms:identifier "A" ;
     dcterms:title "Requirement A" ;
     dcterms:description "A description of requirement A version 2 (changed description)" .
