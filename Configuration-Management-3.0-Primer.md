@@ -30,8 +30,8 @@ OSLC Configuration Management supports the idea that a configuration may be a co
 
 ## Example
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
-Requirement B *refines* requirement A. So from a concept resource point of view, one might think of the requirements
-as having some basic properties:
+From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
+Requirement B *refines* requirement A.
 
 ```
 Requirement_a
@@ -48,7 +48,9 @@ refines: Requirement_a
 ```
 
 In reality, an implementation might only provide the versions of those concept resources as fetchable resources.
-The concept resource need not be a fetchable resource. 
+The concept resource need not be a fetchable resource. An implementation can choose to regard a request to GET
+a concept resource as bad request.
+
 Let's look at a possible RDF representation of requirement A version 1. 
 The RDF graph of version 1 of requirement A might look something like:
 ```
@@ -63,12 +65,12 @@ The RDF graph of version 1 of requirement A might look something like:
     dcterms:description "A description of requirement A version 1" .
 ```
 There are two important things to note:
-1. The main properties of the requirement are made using a subject URI of the concept resource `:conceptResourceA` and not
-the URI of the specific version `:conceptResourceA-v1`. This is done so that the same subject is used for all versions of
-that concept resource. A query against the concept URI and `dcterms:description` would give the descriptions of requirement A
+1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:conceptResourceA` and not
+the URI of the specific version `:conceptResourceA-v1`. This is done so that the same subject is used for properties of all the
+versions of that concept resource. A query against the concept URI and `dcterms:description` would give the descriptions of requirement A
 across all versions.
 2. There are a few statements made using the subject URI of the versioned resource `:conceptResourceA-v1` that specify the
-artifact is a versioned resource and referencing the concept resource.
+artifact is a versioned resource and its concept resource.
 
 Now consider that requirement A has been updated with a new description, resulting in version 2:
 ```
@@ -103,7 +105,17 @@ Similarly, one might have requirement B version 1:
 ```
 
 Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:conceptResourceA` and not to a version 
-of that requirement.
+of that requirement. While an implementation could link to a specific versioned artifact, that's usually undesirable.
+Consider what would happen if requirement B version 1 referenced requirement A version 1. When version 2 of requirement A
+is created, one might want requirement B to reference it. This would require that a new version 2 of requirement B be created.
+This results in a lot of new versions because the links themselves are resolving to specific versions.
+If the link references the concept resource, the resolution of which version of requirement A is referenced, is
+decoupled and deferred. A user that views requirements A and B in a particular _configuration context_ will see the
+versions of both requirements _resolved_ in that configuration context. For example, imagine that requirement A was
+updated to version 2 in a configuration context that also includes requirement B version 1. In that context, requirement B
+version 1 will have a _refines_ link that resolves to requirement A version 2. This avoids the need to update requirement B
+to reference that new version.
+
 
 
 
