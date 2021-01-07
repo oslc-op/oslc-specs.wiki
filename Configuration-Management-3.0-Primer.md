@@ -1,9 +1,5 @@
---- 
-  Configuration and Change Management 3.0 Primer
+Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
 
-  Configuration and Change Management 3.0 Primer
-  is an OSLC OP Project Note
----
 
 # Outline
 
@@ -29,6 +25,88 @@ An important element of Configuration Management is a _configuration_. A configu
 In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of versioned artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of versioned artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_.
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a configuration that is used by a parent configuration. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
+
+# Representation of versioned artifacts
+
+## Example
+We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
+Requirement B *refines* requirement A. So from a concept resource point of view, one might think of the requirements
+as having some basic properties:
+
+```
+Requirement_a
+id: a
+name: "Requirement A"
+description: "A description of requirement A"
+
+
+Requirement_b
+id: b
+name: "Requirement B"
+description: "A description of requirement B"
+refines: Requirement_a
+```
+
+In reality, an implementation might only provide the versions of those concept resources as fetchable resources.
+The concept resource need not be a fetchable resource. 
+Let's look at a possible RDF representation of requirement A version 1. 
+The RDF graph of version 1 of requirement A might look something like:
+```
+:conceptResourceA-v1
+    a oslc_config:VersionResource ;
+    dcterms:isVersionOf :conceptResourceA .
+:conceptResourceA
+    a oslc_rm:requirement ;
+    oslc_config:versionId "v1" ;
+    dcterms:identifier "A" ;
+    dcterms:title "Requirement A" ;
+    dcterms:description "A description of requirement A version 1" .
+```
+There are two important things to note:
+1. The main properties of the requirement are made using a subject URI of the concept resource `:conceptResourceA` and not
+the URI of the specific version `:conceptResourceA-v1`. This is done so that the same subject is used for all versions of
+that concept resource. A query against the concept URI and `dcterms:description` would give the descriptions of requirement A
+across all versions.
+2. There are a few statements made using the subject URI of the versioned resource `:conceptResourceA-v1` that specify the
+artifact is a versioned resource and referencing the concept resource.
+
+Now consider that requirement A has been updated with a new description, resulting in version 2:
+```
+:conceptResourceA-v2
+    a oslc_config:VersionResource ;
+    dcterms:isVersionOf :conceptResourceA ;
+    prov:wasRevisionOf :conceptResourceA-v1 .
+:conceptResourceA
+    a oslc_rm:requirement ;
+    oslc_config:versionId "v1" ;
+    dcterms:identifier "A" ;
+    dcterms:title "Requirement A" ;
+    dcterms:description "A description of requirement A version 2 (changed description)" .
+```
+
+The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisionOf :conceptResourceA-v1`, indicating
+that this version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
+concept resource specifies the changed description for version 2. 
+
+Similarly, one might have requirement B version 1:
+```
+:conceptResourceB-v1
+    a oslc_config:VersionResource .
+    dcterms:isVersionOf :conceptResourceB .
+:conceptResourceB
+    a oslc_rm:requirement ;
+    oslc_config:versionId "v1" ;
+    dcterms:identifier "B" ;
+    dcterms:title "Requirement B" ;
+    dcterms:description "A description of requirement B version 1" ;
+    oslc_rm:refines :conceptResourceA .
+```
+
+Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:conceptResourceA` and not to a version 
+of that requirement.
+
+
+
 
 # Step1 - Simple linear version control - without Configuration Context
 
