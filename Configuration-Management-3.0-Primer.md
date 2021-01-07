@@ -46,13 +46,8 @@ name: "Requirement B"
 description: "A description of requirement B"
 refines: Requirement_a
 ```
-
-In reality, an implementation might only provide the versions of those concept resources as fetchable resources.
-The concept resource need not be a fetchable resource. An implementation can choose to regard a request to GET
-a concept resource as bad request.
-
-Let's look at a possible RDF representation of requirement A version 1. 
-The RDF graph of version 1 of requirement A might look something like:
+Let's look at a possible RDF representation of requirement A version 1 (A-v1). 
+The RDF graph of requirement A-v1 might look something like:
 ```
 :conceptResourceA-v1
     a oslc_config:VersionResource ;
@@ -72,7 +67,7 @@ across all versions.
 2. There are a few statements made using the subject URI of the versioned resource `:conceptResourceA-v1` that specify the
 artifact is a versioned resource and its concept resource.
 
-Now consider that requirement A has been updated with a new description, resulting in version 2:
+Now consider that requirement A has been updated with a new description, resulting in version 2 (A-v2):
 ```
 :conceptResourceA-v2
     a oslc_config:VersionResource ;
@@ -90,7 +85,7 @@ The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisio
 that this version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
 concept resource specifies the changed description for version 2. 
 
-Similarly, one might have requirement B version 1:
+Similarly, one might have requirement B version 1 (B-v1):
 ```
 :conceptResourceB-v1
     a oslc_config:VersionResource .
@@ -104,15 +99,15 @@ Similarly, one might have requirement B version 1:
     oslc_rm:refines :conceptResourceA .
 ```
 
-Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:conceptResourceA` and not to a version 
-of that requirement. While an implementation could link to a specific versioned artifact, that's usually undesirable.
-Consider what would happen if requirement B version 1 referenced requirement A version 1. When version 2 of requirement A
+Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:conceptResourceA` and **not** to a version 
+of that requirement. While an implementation _could_ link to a specific versioned artifact, that's usually undesirable.
+Consider what would happen if requirement B-v1 1 referenced requirement A-v1. When version 2 of requirement A
 is created, one might want requirement B to reference it. This would require that a new version 2 of requirement B be created
 in order to update that link. This results in a lot of new versions because the links themselves are resolving to specific versions.
-If the link references the concept resource, the resolution of which version of requirement A is referenced, is
+If the link references the concept resource, the _resolution_ of which version of requirement A is referenced, is
 decoupled and deferred. A user that views requirements A and B in a particular _configuration context_ will see the
 versions of both requirements _resolved_ in that configuration context. If requirement A was updated to version 2 in 
-that context, then requirement B version 1 will have a _refines_ link that now _resolves_ to requirement A version 2.
+that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to requirement A-v2.
 This avoids the need to update requirement B to reference that new version of requirement A.
 
 
