@@ -28,7 +28,6 @@ OSLC Configuration Management supports the idea that a configuration may be a co
 
 # Representation of versioned artifacts
 
-## Example
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
 Requirement B *refines* requirement A.
@@ -110,6 +109,9 @@ versions of both requirements _resolved_ in that configuration context. If requi
 that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to requirement A-v2.
 This avoids the need to update requirement B to reference that new version of requirement A.
 
+# Local configurations
+
+# Global configurations
 
 
 
