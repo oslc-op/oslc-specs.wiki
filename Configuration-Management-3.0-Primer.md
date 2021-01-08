@@ -118,7 +118,8 @@ of that stream might be as follows:
     a oslc_config:Stream ;
     dcterms:title "First requirements management stream"^^rdf:XMLLiteral ;
     oslc_config:component :rmComponent1 ;
-    oslc_config:selections :rmStream1Selections .
+    oslc_config:selections :rmStream1Selections 
+    oslc_config:acceptedBy oslc_config:Configuration .
 ```
 
 A configuration always has a component. The stream references a _selections_ resource that specifies what versioned artifacts are
@@ -152,9 +153,60 @@ Version 1 of that test case might have an RDF representation as follows:
 
 In this example, the quality management tool has its own local stream that selects `testcaseA-v1`:
 ```
+:qmStream1
+    a oslc_config:Stream ;
+    dcterms:title "First quality management stream"^^rdf:XMLLiteral ;
+    oslc_config:component :qmComponent1 ;
+    oslc_config:selections :qmStream1Selections ;
+    oslc_config:acceptedBy oslc_config:Configuration .
+```
+with its referenced selections resource:
+````
+:qmStream1Selections
+    oslc_config:selects :testCaseA-v1 .
+````
+
+A user looking at test cases in the context of configuration `qmStream1` would see `testCaseA-v1`. That test case has
+a _validates requirement_ link to requirement A. However, in that configuration context, it is not possible to
+_resolve_ the link to the requirement concept resource because that is managed by the requirement management application
+and not the quality management application.
+
+This is where a _global configuration_ is useful. As an example, say we have a global stream that has
+_contributions_ from `rmStream1` and `qmStream1`. Its RDF representation might be as follows:
+```
+:globalStream1
+    a oslc_config:Stream ;
+    dcterms:title "First global stream"^^rdf:XMLLiteral ;
+    oslc_config:accepts oslc_config:Configuration ;
+    oslc_config:acceptedBy oslc_config:Configuration ;
+    oslc_config:contribution :contribution1, :contribution2 .
+:contribution1:
+    oslc_config:configuration :rmStream1 ;
+    oslc_config:contributionOrder "1" .
+:contribution2:
+    oslc_config:configuration :qmStream1 ;
+    oslc_config:contributionOrder "2" .
 ```
 
+A user is working in the configuration context `:globalStream1`. In the requirements management application, when the user
+looks at the requirements for component `rmComponent1`, they see `requirementA-v2` and `requirementB-v1`. The requirements
+management application resolves the component `:rmComponent1` in the context of global configuration `:globalStream1`.
+The global configuration has only one contribution associated with `:rmComponent1` and that's for the local configuration
+`:rmStream1`. That local configuration selects `requirementA-v2` and `requirementB-v1`. Similarly, in the
+quality management application, when the user looks at the test cases for component `qmComponent1`, they see
+`testCaseA-v1`.
 
+For that test case, the quality management user sees the _validates requirement_ link to `requirementA-v2`. The quality management
+application only knows the link is to the test case concept resource `requirementA` and cannot resolve which version of that
+requirement is referenced. This is because the requirements management application that owns that requirement manages
+the configurations that select it. So how does the quality management tool resolve the link to the requirement to a specific
+version? When referencing that requirement, it uses a `oslc_config.context` query parameter with a value that is the
+URI of the configuration context. For example ":requirementA?oslc_config.context=':globalStream1'". The parameter value
+is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
+When the requirements management application gets a request to fetch that requirement, it resolves the concept resource URI
+in the specified configuration context. In this example, it knows that the requirement is owned by component `:rmComponent1`,
+and resolves that component in the global configuration context `:globalStream1` to the local configuration `:rmStream1`,
+and then resolves the requirement concept resource to `:requirementA-v2`.
 
 
 # Step1 - Simple linear version control - without Configuration Context
