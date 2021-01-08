@@ -166,7 +166,8 @@ When requirement A was changed to create version 2, the stream `rmStream1` would
 ````
 
 The baseline `rmBaseline1` continues to select `:requirementA-v1` and `:requirementB-v1`. The selections of
-a baseline cannot be modified. The baseline therefore serves as a non-modifiable record of the state of 
+a baseline cannot be modified. The baseline therefore serves as a non-modifiable record of the state of the
+stream from which it was created at a specific point in time.
 
 
 # Global configurations
