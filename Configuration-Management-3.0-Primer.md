@@ -1,5 +1,6 @@
 Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
-
+* `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
+response should include an `Etag` header whose value represents the state of that stream.
 
 # 1. Outline
 
@@ -19,16 +20,16 @@ Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
 Wikipedia (https://en.wikipedia.org/wiki/Configuration_management) defines Configuration Management as "Configuration management (CM) is a systems engineering process for establishing and maintaining consistency of a product's performance, functional, and physical attributes with its requirements, design, and operational information throughout its life.".
 
 In Configuration Management, artifacts are versioned. For example, a new requirement R1 might be defined and created. Once the content of that requirement is checked in or committed, version 1 of that requirement R1 exists. At that point, the contents of version 1 cannot be changed. If changes are required, the content is changed, and when checked in or delivered, results in version 2 of requirement R1. Version 2 of R1 was created from, or derived from, version 1 of R1. The sequence of versions of that requirement comprise its _version history_. In OSLC Configuration Management, the term _concept resource_ is used to mean all the versions of some artifact. In our example, requirement R1 is a concept resource (no version is specified), and requirement R1 version 1 is a specific version of that concept resource. Many versioning systems exist, and there are a number of different approaches as to how artifacts are versioned, when those versions are created, and when a version becomes non-modifiable. However, all versioning systems support some notion of when a change is committed, the version that records that change becomes non-modifiable.
-The OSLC Configuration Management specification does not define how versioned should be implemented. Servers are free to choose existing 
+The OSLC Configuration Management specification does not define how versioning should be implemented. Servers are free to choose existing 
 versioning systems, or implement a versioning system of their own design.
 
-An important element of Configuration Management is a _configuration_. A configuration defines what set of versioned artifacts are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selection_ that in turn references the specific versioned artifacts that belong in that configuration.
+An important element of Configuration Management is a _configuration_. A configuration defines what set of version artifacts are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selection_ that in turn references the specific version artifacts that belong in that configuration.
 
-In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of versioned artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of versioned artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_.
+In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of version artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of version artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_.
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a configuration that is used by a parent configuration. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
 
-# 3. Representation of versioned artifacts
+# 3. Representation of version artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -64,8 +65,8 @@ There are two important things to note:
 1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:requirementA` and not
 the URI of the specific version `:requirementA-v1`. This is done so that the same subject is used for properties of all the
 versions of that concept resource. A query against the concept URI `:requirementA` and `dcterms:description` would give the descriptions of requirement A across all versions.
-2. There are a few statements made using the subject URI of the versioned resource `:requirementA-v1` that specify the
-artifact is a versioned resource and its concept resource.
+2. There are a few statements made using the subject URI of the version resource `:requirementA-v1` that specify the
+artifact is a version resource and its concept resource.
 
 Now consider that requirement A has been updated with a new description, resulting in version 2 (A-v2):
 ```
@@ -100,7 +101,7 @@ Similarly, one might have requirement B version 1 (B-v1):
 ```
 
 Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:requirementA` and **not** to a version 
-of that requirement. While an implementation _could_ link to a specific versioned artifact, that's usually undesirable.
+of that requirement. While an implementation _could_ link to a specific version artifact, that's usually undesirable.
 Consider what would happen if requirement B-v1 referenced requirement A-v1. When version 2 of requirement A
 is created, one might want requirement B to reference it. This would require that a new version 2 of requirement B be created
 in order to update that link. This results in a lot of new versions because the links themselves are referencing specific versions.
@@ -124,7 +125,7 @@ of that stream might be as follows:
     oslc_config:acceptedBy oslc_config:Configuration .
 ```
 
-A configuration always has a component. The stream references a _selections_ resource that specifies what versioned artifacts are
+A configuration always has a component. The stream references a _selections_ resource that specifies what version artifacts are
 selected by the stream. The selections resource might be as follows:
 ````
 :rmStream1Selections
@@ -269,7 +270,7 @@ Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and th
 ## 7.1 Introduction
 When adding support for OSLC Configuration Management to an application, or writing an adapter to provide
 such support to an existing application, there are a number of elements to the implementation.
-To gain the full power of configuration management, an implementation should support both versioned artifacts and configurations.
+To gain the full power of configuration management, an implementation should support both version artifacts and configurations.
 An implementation need not follow the ordering of the following sections. However, the ordering reflects some of the dependencies
 that an implementation is likely to face. For example, versioned artifacts belong to a component, so support
 for components might be better implemented before versioned artifacts. Within each section, a minimal set of elements
@@ -315,7 +316,7 @@ At a minimum, an implementation should provide REST support for:
 * `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
 response should include an `Etag` header whose value represents the state of that stream.
 * `PUT` of a local configuration. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
-* `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each versioned
+* `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each version
 resource URI selected by that configuration.
 
 ### 7.3.2 Optional elements
@@ -332,10 +333,28 @@ as a means of creating a baseline from the local stream.
 * Support OSLC query on configurations. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
 `oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
 resource shape should reference a value shape for the configurations that might be returned in that container.
+* Support `DELETE` of a local configuration.
 
-# Concept resources and versioned resources
 
-@@@working here
+# 7.4 Concept resources and version resources
+
+## 7.4.1 Minimal elements
+At a minimum, an implementation should provide REST support for:
+* `GET` on a version resource URI. The RDF representation of the version resource should:
+   * Include statements against the version URI declaring it of type `oslc_config:versionResource`, and `dcterms:isVersionOf` referencing
+     the concept resource URI.
+   * Include statements about the properties of the resource using the concept resource URI as the subject.
+* `GET` on a concept resource with a local configuration context specified by a `oslc_config.context` query parameter or header. This
+  should resolve the concept resource to the version resource and return the RDF of that version resource.
+
+## 7.4.2 Optional elements
+* Support `GET` on a concept resource with a global configuration context specified by a `oslc_config.context` query parameter or header. This
+  should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
+  version resource. This is required if the application is to be used with global configurations.
+* Support `POST` to a component with a `oslc_config.context` query parameter or header to create a new concept resource.
+* Support `DELETE` of a version resource with a `oslc_config.context` query parameter or header to delete the current mutable version
+  resource from a specified stream.
+* Support an `oslc:CreationFactory` that can create new concept resources and their initial version in the context of a configuration.
 
 
 
@@ -428,4 +447,4 @@ To start with, the server supports only local configurations (not global), only 
 ## Baselining support
 
 # References
-https://oslc-op.github.io/oslc-specs/specs/config/oslc-config-mgt.html
+[https://oslc-op.github.io/oslc-specs/specs/config/oslc-config-mgt.html](https://oslc-op.github.io/oslc-specs/specs/config/oslc-config-mgt.html)
