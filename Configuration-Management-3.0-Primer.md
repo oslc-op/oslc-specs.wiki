@@ -147,6 +147,18 @@ The selections resource referenced by that baseline might be as follows:
     oslc_config:selects :requirementA-v1, :requirementB-v1 .
 ````
 
+Creating that baseline from the stream results in that stream's representation including an [updated]
+`oslc_config:latestBaseline` property:
+```
+:rmStream1
+    a oslc_config:Stream ;
+    dcterms:title "First requirements management stream"^^rdf:XMLLiteral ;
+    oslc_config:component :rmComponent1 ;
+    oslc_config:selections :rmStream1Selections ;
+    oslc_config:acceptedBy oslc_config:Configuration ;
+    oslc_config:latestBaseline :rmBaseline1 .
+```
+
 When requirement A was changed to create version 2, the stream `rmStream1` would be updated to select that version:
 ````
 :rmStream1Selections
