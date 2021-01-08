@@ -296,28 +296,46 @@ creating a component to do either of:
 * Create an empty default stream.
 
 
-### Optional elements
+### 7.2.2 Optional elements
 * Support resource shapes for components. Each component should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that component. 
 * Support an OSLC selection dialog of components. This should be declared in an `oslc:Service` that is discoverable from a
 `oslc:ServiceProviderCatalog`.
 * Support for an `oslc:CreationFactory` for components. This should be declared in an `oslc:Service` that is discoverable from a
-`oslc:ServiceProviderCatalog`. 
-* Support OSLC query on components. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
-`oslc:ServiceProviderCatalog`.
+`oslc:ServiceProviderCatalog`. The creation factory should reference a resource shape for components.
 * Support `POST` on a component's configurations LDPC as a means of creating a new stream for that component.
+* Support OSLC query on components. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
+resource shape should reference a value shape for the components that might be returned in that container.
 
+## 7.3 Local configurations
 
+### 7.3.1 Minimal elements
+At a minimum, an implementation should provide REST support for:
+* `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
+response should include an `Etag` header whose value represents the state of that stream.
+* `PUT` of a local configuration. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
+* `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each versioned
+resource URI selected by that configuration.
 
+### 7.3.2 Optional elements
+* Support resource shapes for local configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
+property that references a resource shape for that configuration. 
+* Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. Optionally support `POST` on that LDPC
+as a means of creating a stream from the local baseline.
+* Support `oslc_config:baselines` property in the RDF of a local stream, and support a `GET` on that LDPC. Optionally support `POST` on that LDPC
+as a means of creating a baseline from the local stream.
+* Support an OSLC selection dialog of configurations. This should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`.
+* Support for an `oslc:CreationFactory` for configurations. This should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`. The creation factory should reference a resource shape for configurations.
+* Support OSLC query on configurations. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
+resource shape should reference a value shape for the configurations that might be returned in that container.
 
-## Step 2 - support local streams, and selections resources
+# Concept resources and versioned resources
 
-## Step 3 - support creating baselines from streams
-
-## Step 4 - support creating streams from a baseline
-
-## Step 5 - support concept resources in a configuration context
-
+@@@working here
 
 
 
