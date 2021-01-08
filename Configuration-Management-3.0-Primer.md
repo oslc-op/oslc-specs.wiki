@@ -1,7 +1,7 @@
 Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
 
 
-# Outline
+# 1. Outline
 
 1. an explanation of the concepts in the specs (streams, baselines, config context, etc), and how they relate to each other. The specs is very exact about a listing of each of these terms. But unless you are an expert, it is hard to get an overview, and understand the overall model behind it all.
    * A graphical model representing all the concepts/shapes in the specs, as well as their relationships, and main properties.
@@ -14,11 +14,13 @@ Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
    * How to introduce baselines
    * etc.
 
-# Concepts
+# 2. Concepts
 
 Wikipedia (https://en.wikipedia.org/wiki/Configuration_management) defines Configuration Management as "Configuration management (CM) is a systems engineering process for establishing and maintaining consistency of a product's performance, functional, and physical attributes with its requirements, design, and operational information throughout its life.".
 
-In Configuration Management, artifacts are versioned. For example, a new requirement R1 might be defined and created. Once the content of that requirement is checked in or committed, version 1 of that requirement R1 exists. At that point, the contents of version 1 cannot be changed. If changes are required, the content is changed, and when checked in or delivered, results in version 2 of requirement R1. Version 2 of R1 was created from, or derived from, version 1 of R1. The sequence of versions of that requirement comprise its _version history_. In OSLC Configuration Management, the term _concept resource_ is used to mean all the versions of some artifact. In our example, requirement R1 is a concept resource (no version is specified), and requirement R1 version 1 is a specific version of that concept resource. Many versioning tools exist, and there are a number of different approaches as to how artifacts are versioned, when those versions are created, and when a version becomes non-modifiable. However, all tools support some notion of when a change is committed, the version that records that change becomes non-modifiable. The OSLC Configuration Management specification does not define how versioned should be implemented. Servers are free to choose existing versioning tools, or implement a versioning system of their own design.
+In Configuration Management, artifacts are versioned. For example, a new requirement R1 might be defined and created. Once the content of that requirement is checked in or committed, version 1 of that requirement R1 exists. At that point, the contents of version 1 cannot be changed. If changes are required, the content is changed, and when checked in or delivered, results in version 2 of requirement R1. Version 2 of R1 was created from, or derived from, version 1 of R1. The sequence of versions of that requirement comprise its _version history_. In OSLC Configuration Management, the term _concept resource_ is used to mean all the versions of some artifact. In our example, requirement R1 is a concept resource (no version is specified), and requirement R1 version 1 is a specific version of that concept resource. Many versioning systems exist, and there are a number of different approaches as to how artifacts are versioned, when those versions are created, and when a version becomes non-modifiable. However, all versioning systems support some notion of when a change is committed, the version that records that change becomes non-modifiable.
+The OSLC Configuration Management specification does not define how versioned should be implemented. Servers are free to choose existing 
+versioning systems, or implement a versioning system of their own design.
 
 An important element of Configuration Management is a _configuration_. A configuration defines what set of versioned artifacts are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selection_ that in turn references the specific versioned artifacts that belong in that configuration.
 
@@ -26,7 +28,7 @@ In OSLC Configuration Management, a _stream_ is a modifiable configuration in wh
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a configuration that is used by a parent configuration. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
 
-# Representation of versioned artifacts
+# 3. Representation of versioned artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -108,7 +110,7 @@ versions of both requirements _resolved_ in that configuration context. If requi
 that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to requirement A-v2.
 This avoids the need to update requirement B to reference that new version of requirement A.
 
-# Local configurations
+# 4. Local configurations
 
 A configuration used by an application to manage the selected versions in that configuration is called a _local configuration_. Using the
 previous example based on requirements, let's imagine we have a stream that selects requirements A-v1 and B-v1. The RDF representation
@@ -170,10 +172,10 @@ a baseline cannot be modified. The baseline therefore serves as a non-modifiable
 stream from which it was created at a specific point in time.
 
 
-# Global configurations
+# 5. Global configurations
 
 A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
-let's consider that we have a quality management tool that has a test case testCaseA that validates requirementA.
+let's consider that we have a quality management application that has a test case testCaseA that validates requirementA.
 Version 1 of that test case might have an RDF representation as follows:
 ```
 :testCaseA-v1
@@ -186,7 +188,7 @@ Version 1 of that test case might have an RDF representation as follows:
     oslc_qm:validatesRequirement :requirementA .
 ```
 
-In this example, the quality management tool has its own local stream that selects `testcaseA-v1`:
+In this example, the quality management application has its own local stream that selects `testcaseA-v1`:
 ```
 :qmStream1
     a oslc_config:Stream ;
@@ -203,8 +205,8 @@ with its referenced selections resource:
 
 A user looking at test cases in the context of configuration `qmStream1` would see `testCaseA-v1`. That test case has
 a _validates requirement_ link to requirement A. However, in that configuration context, it is not possible to
-_resolve_ the link to the requirement concept resource because that is managed by the requirement management application
-and not the quality management application.
+_resolve_ the link to a version of the requirement concept resource because that is managed by the requirement management
+application and not the quality management application.
 
 This is where a _global configuration_ is useful. As an example, say we have a global stream that has
 _contributions_ from `rmStream1` and `qmStream1`. Its RDF representation might be as follows:
@@ -234,7 +236,7 @@ quality management application, when the user looks at the test cases for compon
 For that test case, the quality management user sees the _validates requirement_ link to `requirementA-v2`. The quality management
 application only knows the link is to the test case concept resource `requirementA` and cannot resolve which version of that
 requirement is referenced. This is because the requirements management application that owns that requirement manages
-the configurations that select it. So how does the quality management tool resolve the link to the requirement to a specific
+the configurations that select it. So how does the quality management application resolve the link to the requirement to a specific
 version? When referencing that requirement, it uses a `oslc_config.context` query parameter with a value that is the
 URI of the configuration context. For example `":requirementA?oslc_config.context=':globalStream1'"`. The parameter value
 is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
@@ -249,17 +251,72 @@ resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
 
-# Component skew and contribution order
+# 6. Component skew and contribution order
 
-Consider a second global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `qmStream1`
+Consider a global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `qmStream1`
 in that order. `rmStream1` and `rmBaseline1` are for the same _component_. Where a configuration hierarchy has contributions
 from two _different_ configurations of the same component, this is called _component skew_.
 
-When resolving the concept `requirementA`, should this resolve to `requirementA-v2` selected by `rmStream1` or
-`requirementA-v1` selected by `rmBaseline1`? The component skew is resolved by ordering of the contributions.
+When resolving the concept `requirementA` in the context of `globalStream2`, should this resolve to 
+`requirementA-v2` selected by `rmStream1` or `requirementA-v1` selected by `rmBaseline1`? 
+The component skew is resolved by ordering of the contributions.
 The `oslc_config:contributionOrder` property of contributions defines the ordering of the contributions.
 Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and the `requirementA` resolves to
 `requirementA-v2`.
+
+# 7. Implementation elements
+
+## 7.1 Introduction
+When adding support for OSLC Configuration Management to an application, or writing an adapter to provide
+such support to an existing application, there are a number of elements to the implementation.
+To gain the full power of configuration management, an implementation should support both versioned artifacts and configurations.
+An implementation need not follow the ordering of the following sections. However, the ordering reflects some of the dependencies
+that an implementation is likely to face. For example, versioned artifacts belong to a component, so support
+for components might be better implemented before versioned artifacts. Within each section, a minimal set of elements
+is described, followed by optional elements. An implementation might want to tackle the minimal elements first, then
+revisit each of the sections and consider tackling some or all of the optional elements.
+
+Some applications support a notion of a _project_ or _project area_ that serve as a container of resources and for
+managing access to those resource in that container. While this notion is not part of any OSLC specification, it is mentioned here
+because it may affect the implementation. Applications that support this or similar containers, might want to
+declare a separate `oslc:ServiceProvider` for each such container. For example, this is a common convention for
+IBM Jazz applications. 
+
+## 7.2 Local components
+
+### 7.2.1 Minimal elements
+At a minimum, an implementation should provide REST support for:
+* `GET` of a component URI. The RDF of a component should include a `oslc_config:configurations` statement to a _Linked Data Platform Container_ (LDPC). The response should include an `Etag` header whose value represents the state of the component.
+* `PUT` of a component. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
+* `GET` of a component's configurations LDPC, returning a container that references all the configurations of that container.
+
+While it is valid to create a component that initially does not have any configurations, it is good practice when 
+creating a component to do either of:
+* Create an empty initial baseline, then create an empty default stream from that baseline.
+* Create an empty default stream.
+
+
+### Optional elements
+* Support resource shapes for components. Each component should include in its RDF representation an `oslc:instanceShape` 
+property that references a resource shape for that component. 
+* Support an OSLC selection dialog of components. This should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`.
+* Support for an `oslc:CreationFactory` for components. This should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`. 
+* Support OSLC query on components. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
+`oslc:ServiceProviderCatalog`.
+* Support `POST` on a component's configurations LDPC as a means of creating a new stream for that component.
+
+
+
+
+## Step 2 - support local streams, and selections resources
+
+## Step 3 - support creating baselines from streams
+
+## Step 4 - support creating streams from a baseline
+
+## Step 5 - support concept resources in a configuration context
 
 
 
