@@ -48,57 +48,56 @@ refines: Requirement_a
 Let's look at a possible RDF representation of requirement A version 1 (A-v1). 
 The RDF graph of requirement A-v1 might look something like:
 ```
-:conceptResourceA-v1
+:requirementA-v1
     a oslc_config:VersionResource ;
-    dcterms:isVersionOf :conceptResourceA .
-:conceptResourceA
-    a oslc_rm:requirement ;
+    dcterms:isVersionOf :requirementA .
+:requirementA
+    a oslc_rm:Requirement ;
     oslc_config:versionId "v1" ;
     dcterms:identifier "A" ;
-    dcterms:title "Requirement A" ;
-    dcterms:description "A description of requirement A version 1" .
+    dcterms:title "Requirement A"^^rdf:XMLLiteral ;
+    dcterms:description "A description of requirement A version 1"^^rdf:XMLLiteral .
 ```
 There are two important things to note:
-1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:conceptResourceA` and not
-the URI of the specific version `:conceptResourceA-v1`. This is done so that the same subject is used for properties of all the
-versions of that concept resource. A query against the concept URI and `dcterms:description` would give the descriptions of requirement A
-across all versions.
-2. There are a few statements made using the subject URI of the versioned resource `:conceptResourceA-v1` that specify the
+1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:requirementA` and not
+the URI of the specific version `:requirementA-v1`. This is done so that the same subject is used for properties of all the
+versions of that concept resource. A query against the concept URI `:requirementA` and `dcterms:description` would give the descriptions of requirement A across all versions.
+2. There are a few statements made using the subject URI of the versioned resource `:requirementA-v1` that specify the
 artifact is a versioned resource and its concept resource.
 
 Now consider that requirement A has been updated with a new description, resulting in version 2 (A-v2):
 ```
-:conceptResourceA-v2
+:requirementA-v2
     a oslc_config:VersionResource ;
-    dcterms:isVersionOf :conceptResourceA ;
-    prov:wasRevisionOf :conceptResourceA-v1 .
-:conceptResourceA
-    a oslc_rm:requirement ;
+    dcterms:isVersionOf :requirementA ;
+    prov:wasRevisionOf :requirementA-v1 .
+:requirementA
+    a oslc_rm:Requirement ;
     oslc_config:versionId "v2" ;
     dcterms:identifier "A" ;
-    dcterms:title "Requirement A" ;
-    dcterms:description "A description of requirement A version 2 (changed description)" .
+    dcterms:title "Requirement A"^^rdf:XMLLiteral ;
+    dcterms:description "A description of requirement A version 2 (changed description)"^^rdf:XMLLiteral .
 ```
 
-The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisionOf :conceptResourceA-v1`, indicating
+The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisionOf :requirement-v1`, indicating
 that this version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
 concept resource specifies the changed description for version 2. 
 
 Similarly, one might have requirement B version 1 (B-v1):
 ```
-:conceptResourceB-v1
+:requirementB-v1
     a oslc_config:VersionResource .
-    dcterms:isVersionOf :conceptResourceB .
-:conceptResourceB
-    a oslc_rm:requirement ;
+    dcterms:isVersionOf :requirementB .
+:requirementB
+    a oslc_rm:Requirement ;
     oslc_config:versionId "v1" ;
     dcterms:identifier "B" ;
-    dcterms:title "Requirement B" ;
-    dcterms:description "A description of requirement B version 1" ;
+    dcterms:title "Requirement B"^^rdf:XMLLiteral ;
+    dcterms:description "A description of requirement B version 1"^^rdf:XMLLiteral ;
     oslc_rm:refines :conceptResourceA .
 ```
 
-Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:conceptResourceA` and **not** to a version 
+Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:requirementA` and **not** to a version 
 of that requirement. While an implementation _could_ link to a specific versioned artifact, that's usually undesirable.
 Consider what would happen if requirement B-v1 referenced requirement A-v1. When version 2 of requirement A
 is created, one might want requirement B to reference it. This would require that a new version 2 of requirement B be created
@@ -111,7 +110,49 @@ This avoids the need to update requirement B to reference that new version of re
 
 # Local configurations
 
+A configuration used by an application to manage the selected versions in that configuration is called a _local configuration_. Using the
+previous example based on requirements, let's imagine we have a stream that selects requirements A-v1 and B-v1. The RDF representation
+of that stream might be as follows:
+```
+:rmStream1
+    a oslc_config:Stream ;
+    dcterms:title "First requirements management stream"^^rdf:XMLLiteral ;
+    oslc_config:component :rmComponent1 ;
+    oslc_config:selections :rmStream1Selections .
+```
+
+A configuration always has a component. The stream references a _selections_ resource that specifies what versioned artifacts are
+selected by the stream. The selections resource might be as follows:
+````
+:rmStream1Selections
+    oslc_config:selects :requirementA-v1, :requirementB-v1 .
+````
+
+When requirement A was changed to create version 2, the stream would be updated to select that version:
+````
+:rmStream1Selections
+    oslc_config:selects :requirementA-v2, :requirementB-v1 .
+````
+
 # Global configurations
+
+A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
+let's consider that we have a quality management tool that has a test case testCaseA that validates requirementA.
+Version 1 of that test case might have an RDF representation as follows:
+```
+:testCaseA-v1
+    a oslc_config:VersionResource ;
+    dcterms:isVersionOf :testCaseA ;
+:testCaseA
+    a oslc_qm:TestCase ;
+    dcterms:title "Test case validating requirement A"^^rdf:XMLLiteral ;
+    dcterms:description "Details of how the test case validates requirement A"^^rdf:XMLLiteral ;
+    oslc_qm:validatesRequirement :requirementA .
+```
+
+In this example, the quality management tool has its own local stream that selects `testcaseA-v1`:
+```
+```
 
 
 
