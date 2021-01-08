@@ -118,7 +118,7 @@ of that stream might be as follows:
     a oslc_config:Stream ;
     dcterms:title "First requirements management stream"^^rdf:XMLLiteral ;
     oslc_config:component :rmComponent1 ;
-    oslc_config:selections :rmStream1Selections 
+    oslc_config:selections :rmStream1Selections ;
     oslc_config:acceptedBy oslc_config:Configuration .
 ```
 
@@ -129,11 +129,33 @@ selected by the stream. The selections resource might be as follows:
     oslc_config:selects :requirementA-v1, :requirementB-v1 .
 ````
 
-When requirement A was changed to create version 2, the stream would be updated to select that version:
+A user might want to capture the state of that stream by creating a _baseline_. The RDF representation of such a baseline
+might be as follows:
+```
+:rmBaseline1
+    a oslc_config:Baseline;
+    dcterms:title "First requirements management stream (first baseline)"^^rdf:XMLLiteral ;
+    oslc_config:component :rmComponent1 ;
+    oslc_config:selections :rmBaseline1Selections ;
+    oslc_config:baselineOfStream :rmStream1 ;
+    oslc_config:acceptedBy oslc_config:Configuration .
+```
+The `oslc_config:baselineOfStream` property specifies the stream that the baseline was created from.
+The selections resource referenced by that baseline might be as follows:
+````
+:rmBaseline1Selections
+    oslc_config:selects :requirementA-v1, :requirementB-v1 .
+````
+
+When requirement A was changed to create version 2, the stream `rmStream1` would be updated to select that version:
 ````
 :rmStream1Selections
     oslc_config:selects :requirementA-v2, :requirementB-v1 .
 ````
+
+The baseline `rmBaseline1` continues to select `:requirementA-v1` and `:requirementB-v1`. The selections of
+a baseline cannot be modified. The baseline therefore serves as a non-modifiable record of the state of 
+
 
 # Global configurations
 
@@ -214,8 +236,17 @@ resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
 
-# Component skew
+# Component skew and contribution order
 
+Consider a second global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `qmStream1`
+in that order. `rmStream1` and `rmBaseline1` are for the same _component_. Where a configuration hierarchy has contributions
+from two _different_ configurations of the same component, this is called _component skew_.
+
+When resolving the concept `requirementA`, should this resolve to `requirementA-v2` selected by `rmStream1` or
+`requirementA-v1` selected by `rmBaseline1`? The component skew is resolved by ordering of the contributions.
+The `oslc_config:contributionOrder` property of contributions defines the ordering of the contributions.
+Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and the `requirementA` resolves to
+`requirementA-v2`.
 
 
 
