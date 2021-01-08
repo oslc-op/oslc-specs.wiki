@@ -188,11 +188,11 @@ _contributions_ from `rmStream1` and `qmStream1`. Its RDF representation might b
     oslc_config:contributionOrder "2" .
 ```
 
-A user is working in the configuration context `:globalStream1`. In the requirements management application, when the user
+A user is working in the configuration context `globalStream1`. In the requirements management application, when the user
 looks at the requirements for component `rmComponent1`, they see `requirementA-v2` and `requirementB-v1`. The requirements
-management application resolves the component `:rmComponent1` in the context of global configuration `:globalStream1`.
-The global configuration has only one contribution associated with `:rmComponent1` and that's for the local configuration
-`:rmStream1`. That local configuration selects `requirementA-v2` and `requirementB-v1`. Similarly, in the
+management application resolves the component `rmComponent1` in the context of global configuration `globalStream1`.
+The global configuration has only one contribution associated with `rmComponent1` and that's for the local configuration
+`rmStream1`. That local configuration selects `requirementA-v2` and `requirementB-v1`. Similarly, in the
 quality management application, when the user looks at the test cases for component `qmComponent1`, they see
 `testCaseA-v1`.
 
@@ -204,8 +204,8 @@ version? When referencing that requirement, it uses a `oslc_config.context` quer
 URI of the configuration context. For example ":requirementA?oslc_config.context=':globalStream1'". The parameter value
 is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
 When the requirements management application gets a request to fetch that requirement, it resolves the concept resource URI
-in the specified configuration context. In this example, it knows that the requirement is owned by component `:rmComponent1`,
-and resolves that component in the global configuration context `:globalStream1` to the local configuration `:rmStream1`,
+in the specified configuration context. In this example, it knows that the requirement is owned by component `rmComponent1`,
+and resolves that component in the global configuration context `globalStream1` to the local configuration `rmStream1`,
 and then resolves the requirement concept resource to `:requirementA-v2`.
 
 
