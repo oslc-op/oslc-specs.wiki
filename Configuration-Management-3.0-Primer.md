@@ -208,6 +208,12 @@ in the specified configuration context. In this example, it knows that the requi
 and resolves that component in the global configuration context `globalStream1` to the local configuration `rmStream1`,
 and then resolves the requirement concept resource to `:requirementA-v2`.
 
+Global configurations therefore fulfill two important functions:
+* They allow a configuration context to be used across applications that allow an application to resolve their concept
+resources to the right versions.
+* They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
+those artifacts in that configuration context.
+
 
 # Step1 - Simple linear version control - without Configuration Context
 
