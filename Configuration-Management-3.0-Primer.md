@@ -68,7 +68,7 @@ versions of that concept resource. A query against the concept URI `:requirement
 2. There are a few statements made using the subject URI of the version resource `:requirementA-v1` that specify the
 artifact is a version resource and its concept resource.
 
-Now consider that requirement A has been updated with a new description, resulting in version 2 (A-v2):
+Now consider that requirement A has been updated with a new description, resulting in version 2 (requirementA-v2):
 ```
 :requirementA-v2
     a oslc_config:VersionResource ;
@@ -83,10 +83,10 @@ Now consider that requirement A has been updated with a new description, resulti
 ```
 
 The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisionOf :requirement-v1`, indicating
-that this version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
+that version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
 concept resource specifies the changed description for version 2. 
 
-Similarly, one might have requirement B version 1 (B-v1):
+Similarly, one might have requirement B version 1 (requirementB-v1):
 ```
 :requirementB-v1
     a oslc_config:VersionResource .
