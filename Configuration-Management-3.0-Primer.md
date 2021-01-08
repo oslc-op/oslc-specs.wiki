@@ -85,7 +85,7 @@ The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisio
 that version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
 concept resource specifies the changed description for version 2. 
 
-Similarly, one might have requirement B version 1 (requirementB-v1):
+Similarly, one might have requirement B version 1 (`requirementB-v1`):
 ```
 :requirementB-v1
     a oslc_config:VersionResource .
