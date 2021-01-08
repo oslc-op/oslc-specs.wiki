@@ -201,18 +201,23 @@ application only knows the link is to the test case concept resource `requiremen
 requirement is referenced. This is because the requirements management application that owns that requirement manages
 the configurations that select it. So how does the quality management tool resolve the link to the requirement to a specific
 version? When referencing that requirement, it uses a `oslc_config.context` query parameter with a value that is the
-URI of the configuration context. For example ":requirementA?oslc_config.context=':globalStream1'". The parameter value
+URI of the configuration context. For example `":requirementA?oslc_config.context=':globalStream1'"`. The parameter value
 is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
 When the requirements management application gets a request to fetch that requirement, it resolves the concept resource URI
-in the specified configuration context. In this example, it knows that the requirement is owned by component `rmComponent1`,
-and resolves that component in the global configuration context `globalStream1` to the local configuration `rmStream1`,
-and then resolves the requirement concept resource to `:requirementA-v2`.
+in the specified configuration context. In this example, it knows that the requirement concept resource `requirementA` is owned
+by component `rmComponent1`, and resolves that component in the global configuration context `globalStream1` to the 
+local configuration `rmStream1`, and then resolves the requirement concept resource `requirementA` to `:requirementA-v2`.
 
 Global configurations therefore fulfill two important functions:
 * They allow a configuration context to be used across applications that allow an application to resolve their concept
 resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
+
+# Component skew
+
+
+
 
 
 # Step1 - Simple linear version control - without Configuration Context
