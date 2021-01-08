@@ -266,7 +266,14 @@ Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and th
 
 # 7. Branching
 The OSLC Configuration Management specification does not define whether a versioning system should support
-branching (parallel versions), and if so how these are managed. Clients create new versions of concept
+branching and/or parallel versions, and if so how these are managed. Some versioning systems support
+branches as first-class objects, and there are actions to create branches. Some versioning system
+handling branching by copying data into different paths in the repository, referencing the shared
+artifacts. Other versioning systems regard branching as simply parallel versions,
+perhaps for different variants or purposes. Because of these different approaches, branching is
+not covered by the specification so that it remains implementable across a wider range of systems.
+
+From an OSLC standpoint, clients create new versions of concept
 resources specifying the version from which the new version will be derived. For example, `requirementA-v2`
 might be created from `requirementA-v1`. If a client then requests a new version be created from `requirementA-v1`
 an implementation that supports branching might create `requirementA-v2.1` as a parallel version to `requirementA-v2`.
@@ -360,7 +367,11 @@ At a minimum, an implementation should provide REST support for:
 ## 8.4.2 Optional elements
 * Support `GET` on a concept resource with a global configuration context specified by a `oslc_config.context` query parameter or header. This
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
-  version resource. This is required if the application is to be used with global configurations.
+  version resource. This is required if the application is to be used with global configurations. The only mechanism for resolving a local
+  component to a local configuration in a global configuration context covered by the specification is for an application to `GET` the
+  global configuration to discover its contributions, and then repeat this recursively on the contributions to discover the contribution
+  hierarchy. Doing this each time resolution is required is likely to be expensive. Implementations should consider whether some form
+  of local caching of contribution trees is required to meet performance goals of the application.
 * Support `GET` on a concept resource without a configuration context specified by a `oslc_config.context` query parameter or header. The
   application should determine a _default configuration_, and then use that as the configuration to resolve the concept resource.
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
