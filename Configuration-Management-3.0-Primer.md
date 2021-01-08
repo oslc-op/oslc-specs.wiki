@@ -1,23 +1,20 @@
 Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
-* `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
-response should include an `Etag` header whose value represents the state of that stream.
 
 # 1. Outline
 
-1. an explanation of the concepts in the specs (streams, baselines, config context, etc), and how they relate to each other. The specs is very exact about a listing of each of these terms. But unless you are an expert, it is hard to get an overview, and understand the overall model behind it all.
-   * A graphical model representing all the concepts/shapes in the specs, as well as their relationships, and main properties.
+The OSLC Configuration Management specification is a reference for servers that want to expose configuration management to OSLC clients.
+However, the specification is not organized as a tutorial or introduction about how to implement an OSLC configuration management
+compliant server or adapter.
 
-2. an explanation of Global vs. Local Configuration. What role does each play in a toolchain? Which kinds of tool should implement which part?
-
-3. For someone trying to implement CCM for any given tool, a hands-on incremental introduction of the concepts
-   * How to introduce simple linear version control
-   * How to introduce branching
-   * How to introduce baselines
-   * etc.
+This primer serves as a guide to the concepts in the specification, and through the use of simple examples, explains how
+versioning and configurations are represented, how and when local configurations and global configurations are used, and
+lists the elements that an implementation should consider. The specification remains the definitive source, and where this primer
+differs from the specification, the specification should be taken as the authoritative reference.
 
 # 2. Concepts
 
-Wikipedia (https://en.wikipedia.org/wiki/Configuration_management) defines Configuration Management as "Configuration management (CM) is a systems engineering process for establishing and maintaining consistency of a product's performance, functional, and physical attributes with its requirements, design, and operational information throughout its life.".
+[Configuration Management on Wikipedia](https://en.wikipedia.org/wiki/Configuration_management) defines Configuration Management as follows:
+> Configuration management (CM) is a systems engineering process for establishing and maintaining consistency of a product's performance, functional, and physical attributes with its requirements, design, and operational information throughout its life.
 
 In Configuration Management, artifacts are versioned. For example, a new requirement R1 might be defined and created. Once the content of that requirement is checked in or committed, version 1 of that requirement R1 exists. At that point, the contents of version 1 cannot be changed. If changes are required, the content is changed, and when checked in or delivered, results in version 2 of requirement R1. Version 2 of R1 was created from, or derived from, version 1 of R1. The sequence of versions of that requirement comprise its _version history_. In OSLC Configuration Management, the term _concept resource_ is used to mean all the versions of some artifact. In our example, requirement R1 is a concept resource (no version is specified), and requirement R1 version 1 is a specific version of that concept resource. Many versioning systems exist, and there are a number of different approaches as to how artifacts are versioned, when those versions are created, and when a version becomes non-modifiable. However, all versioning systems support some notion of when a change is committed, the version that records that change becomes non-modifiable.
 The OSLC Configuration Management specification does not define how versioning should be implemented. Servers are free to choose existing 
@@ -48,8 +45,8 @@ name: "Requirement B"
 description: "A description of requirement B"
 refines: Requirement_a
 ```
-Let's look at a possible RDF representation of requirement A version 1 (A-v1). 
-The RDF graph of requirement A-v1 might look something like:
+Let's look at a possible RDF representation of requirement A version 1 (`requirementA-v1`). 
+The RDF graph of `requirementA-v1` might look something like:
 ```
 :requirementA-v1
     a oslc_config:VersionResource ;
@@ -62,13 +59,13 @@ The RDF graph of requirement A-v1 might look something like:
     dcterms:description "A description of requirement A version 1"^^rdf:XMLLiteral .
 ```
 There are two important things to note:
-1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:requirementA` and not
+1. The main properties of the requirement are made using a subject URI of the _concept resource_ `:requirementA` and **not**
 the URI of the specific version `:requirementA-v1`. This is done so that the same subject is used for properties of all the
 versions of that concept resource. A query against the concept URI `:requirementA` and `dcterms:description` would give the descriptions of requirement A across all versions.
 2. There are a few statements made using the subject URI of the version resource `:requirementA-v1` that specify the
 artifact is a version resource and its concept resource.
 
-Now consider that requirement A has been updated with a new description, resulting in version 2 (requirementA-v2):
+Now consider that requirement A has been updated with a new description, resulting in version 2 (`requirementA-v2`):
 ```
 :requirementA-v2
     a oslc_config:VersionResource ;
@@ -108,7 +105,7 @@ in order to update that link. This results in a lot of new versions because the 
 If the link references the concept resource, the _resolution_ of which version of requirement A is referenced, is
 decoupled and deferred. A user that views requirements A and B in a particular _configuration context_ will see the
 versions of both requirements _resolved_ in that configuration context. If requirement A was updated to version 2 in 
-that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to requirement A-v2.
+that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to `requirementA-v2`.
 This avoids the need to update requirement B to reference that new version of requirement A.
 
 # 4. Local configurations
@@ -264,6 +261,11 @@ The component skew is resolved by ordering of the contributions.
 The `oslc_config:contributionOrder` property of contributions defines the ordering of the contributions.
 Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and the `requirementA` resolves to
 `requirementA-v2`.
+
+# 7. Branching
+
+
+
 
 # 7. Implementation elements
 
