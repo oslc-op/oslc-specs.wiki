@@ -345,10 +345,15 @@ At a minimum, an implementation should provide REST support for:
      the concept resource URI.
    * Include statements about the properties of the resource using the concept resource URI as the subject.
 * `GET` on a concept resource with a local configuration context specified by a `oslc_config.context` query parameter or header. This
-  should resolve the concept resource to the version resource and return the RDF of that version resource.
+  should resolve the concept resource to the version resource and return the RDF of that version resource. This requires that the
+  application be able to determine the component to which a specified concept resource belongs.
 
 ## 7.4.2 Optional elements
 * Support `GET` on a concept resource with a global configuration context specified by a `oslc_config.context` query parameter or header. This
+  should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
+  version resource. This is required if the application is to be used with global configurations.
+* Support `GET` on a concept resource without a configuration context specified by a `oslc_config.context` query parameter or header. The
+  application should determine a _default configuration_, and then use that as the configuration to resolve the concept resource.
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
   version resource. This is required if the application is to be used with global configurations.
 * Support `POST` to a component with a `oslc_config.context` query parameter or header to create a new concept resource.
