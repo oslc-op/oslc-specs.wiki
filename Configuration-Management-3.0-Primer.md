@@ -1,4 +1,4 @@
-Configuration and Change Management 3.0 Primer is an OSLC OP Project Note
+Configuration Management 3.0 Primer is an OSLC OP Project Note
 
 # 1. Outline
 
