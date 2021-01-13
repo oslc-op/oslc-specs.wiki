@@ -107,7 +107,7 @@ in order to update that link. This results in a lot of new versions because the 
 If the link references the concept resource, the _resolution_ of which version of requirement A is referenced, is
 decoupled and deferred. A user that views requirements A and B in a particular _configuration context_ will see the
 versions of both requirements _resolved_ in that configuration context. If requirement A was updated to version 2 in 
-that context, then requirement B-v1 will have a _refines_ link that now _resolves_ to `requirementA-v2`.
+that context, then `requirementB-v1` will have a _refines_ link that now _resolves_ to `requirementA-v2`.
 This avoids the need to update requirement B to reference that new version of requirement A.
 
 # 4. Local configurations
