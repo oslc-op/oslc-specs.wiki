@@ -77,9 +77,83 @@ and the redirect is part of the specification of such containers. The response t
 
 That base resource is a _Linked Data Platform Container_ with no members (there are no tracked resources in the base), and with no _cutoff event_. The _cutoff event_ comes only becomes relevant once a _change log_ is truncated.
 
+A client reading the TRS for the first time would:
+1. GET the TRS and determine the URI of the TRS base.
+2. GET the TRS base and record the tracked resources in the TRS base. In this case, this is an empty set.
+3. Look at the change log in the TRS from step 1 and process the events there, starting with the highest ``trs:order``. Since there are
+no events in the change log, there are no tracked resources in the change log.
+
+The result is the client sees a TRS with no member tracked resources.
+
+
 # 4. Adding TRS events
 
+Consider that our example data provider adds a tracked resource ``:tracked1``.
+The change log should contain a ``trs:Creation`` event (or a ``trs:Modification`` event) for ``:tracked1``.
+While a ``trs:Creation`` event more accurately describes the creation of a tracked resource, clients should treat an
+initial ``trs:Modification`` event equivalently to a creation event.
 
+A GET on ``:trs`` might return:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+        trs:change <urn:example:example.com:2021-02-05T17:39:33.000Z:1> .
+    ] .
 
+<urn:example:example.com:2021-02-05T17:39:33.000Z:1>
+    a trs:Creation ;
+    trs:changed :tracked1 ;
+    trs:order "1"^^xsd:integer .
+```
 
+There are several things worthy of note:
 
+1. The ordering of the events referenced in the change log is determined by the ``trs:order`` property of each of the referenced events. It's required that events describing later changes must have unique and higher order values than earlier events.
+2. The RDF data type for ``trs:order`` should be ``xsd:integer`` (and not ``xsd:int``) because, over time, new order values could become
+arbitrarily large and beyond the range of, for example, a 32-bit integer.
+2. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
+events in the change log should retain the same URI, and it should never be the case that a new event reuses a URI that was used
+for some earlier (and now possibly truncated) event.
+
+The TRS base was not changed by this operation. 
+
+A client that had earlier read the empty TRS would now:
+1. GET the TRS.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
+3. Record the ``trs:order`` of the most recently processed event. In this example, that is ``1``.
+
+The client should therefore see the TRS as having members ``:tracked1``.
+
+Now consider that our example data provider adds a tracked resource ``:tracked2``.
+
+A GET on ``:trs`` might return:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+        trs:change <urn:example:example.com:2021-02-05T17:39:33.000Z:1> ;
+        trs:change <urn:example:example.com:2021-02-05T17:40:12.000Z:2> .
+    ] .
+
+<urn:example:example.com:2021-02-05T17:39:33.000Z:1>
+    a trs:Creation ;
+    trs:changed :tracked1 ;
+    trs:order "1"^^xsd:integer .
+
+<urn:example:example.com:2021-02-05T17:40:12.000Z:2>
+    a trs:Creation ;
+    trs:changed :tracked2 ;
+    trs:order "2"^^xsd:integer .
+```
+
+The client that previously read the TRS would:
+1. GET the TRS.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case with ``trs:order`` ``1``) was encountered. It records the creation of ``:tracked2``.
+3. Record the ``trs:order`` of the most recently processed event. In this example, that is ``2``.
+
+The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
