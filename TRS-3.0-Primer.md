@@ -1,5 +1,7 @@
 TRS 3.0 Primer is an OSLC OP Project Note
+
 _This is a work-in-progress, not yet ready for review._
+
 
 # 1. Outline
 
@@ -157,3 +159,65 @@ The client that previously read the TRS would:
 3. Record the ``trs:order`` of the most recently processed event. In this example, that is ``2``.
 
 The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
+
+# 4. Handling large number of events in a change log
+
+Servers should be able to handle a large number of TRS events. Returning all the events in the in-line change log of the TRS resource would not
+be practical or scaleable. TRS clients should not be expected to handle arbitrarily large responses to a GET of a TRS. The TRS specification
+describes a mechanism for segmentation of a change log. The change log embedded in the response to a GET of the TRS includes a limited
+number of events, and then includes a ``trs:previous`` referencing a URI that will return the next _segment_ of the change log. A GET of that
+page would also return a change log referencing the next set of events, and a ``trs:previous`` referencing a URI that will return the next segment.
+A client can thus perform a GET of each segment, and process a response whose size is constrained by some implementation-defined limit on
+the number of events per segment.
+
+Let's imagine that our example data provider adds another tracked resource ``:tracked3``. 
+A GET of the TRS might respond with:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+        trs:change <urn:example:example.com:2021-02-05T17:40:12.000Z:2> ;
+        trs:change <urn:example:example.com:2021-02-05T17:42:55.000Z:3>
+        trs:previous <trsChangeLog?before=2>
+    ] .
+
+<urn:example:example.com:2021-02-05T17:40:12.000Z:2>
+    a trs:Creation ;
+    trs:changed :tracked2 ;
+    trs:order "2"^^xsd:integer .
+
+<urn:example:example.com:2021-02-05T17:42:55.000Z:3>
+    a trs:Creation ;
+    trs:changed :tracked3 ;
+    trs:order "3"^^xsd:integer .
+```
+
+In this case, the embedded change log only includes the most recent 2 events (``trs:order`` values 2 and 3).
+If a client needs to examine older events, it should perform a GET on the previous segment``trsChangeLog?before=2`` which might provide:
+```
+<trsChangeLog?before=2>
+    a trs:ChangeLog
+    trs:change <urn:example:example.com:2021-02-05T17:39:33.000Z:1> .
+
+<urn:example:example.com:2021-02-05T17:39:33.000Z:1>
+    a trs:Creation ;
+    trs:changed :tracked1 ;
+    trs:order "1"^^xsd:integer .
+```
+
+In this way a client can iterate over the change log, getting previous segments until it encounters a change event it has already processed
+or there are no more segmentsto process.
+
+It is required that this segmentation of the change log is _stable_. That is, a client that starts processing the change log embedded in the TRS
+and processes each ``trs:previous`` segment should not miss any tracked resources between those segments, even if new events are added to the TRS.
+
+One implementation approach for servers is to persist each TRS event as a row in a table of events. This allows servers to handle a very
+large number of events. A GET on the TRS can get the first segment of events by querying for the most recent _N_ events and include those
+in the change log embedded in the RDF of the TRS. The ``trs:previous`` can use a URI that includes a query parameter that references the
+oldest ``trs:order`` that was included. A GET on that URI can then query for the next _N_ events whose ``trs:order`` is greater than
+that value. Such queries tend to scale well, and provide the stable segmentation required by clients.
+
+
+
