@@ -52,6 +52,32 @@ Change Log Events:
     trs:order=5, trs:Deletion uri4
 ```
 
+# 3. Starting with an empty TRS
+
+A GET of the TRS URI might return:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+    ] .
+```
+
+This references a TRS base at ``:trsBase`` and a in-line change log that has no events.
+A GET of the TRS base must return a _redirect_ to the first page of the TRS base. A TRS base is a _paged linked data platform container_
+and the redirect is part of the specification of such containers. The response to the automatic GET of the redirected URI might be:
+```
+:trsBase
+    a    ldp:#DirectContainer ;
+    trs:cutoffEvent () ;
+    ldp:hasMemberRelation ldp:member ;
+    ldp:membershipResource :trsBase .
+```
+
+That base resource is a _Linked Data Platform Container_ with no members (there are no tracked resources in the base), and with no _cutoff event_. The _cutoff event_ comes only becomes relevant once a _change log_ is truncated.
+
+# 4. Adding TRS events
 
 
 
