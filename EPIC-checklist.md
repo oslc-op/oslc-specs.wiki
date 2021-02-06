@@ -61,14 +61,14 @@
 
 - [ ] Tag the commit that was used to produce published snapshots with `%shortname%-v%version%-%STAGE%%REVISION%`.
 - [ ] Promote the draft (pre-)release to a (pre-)release. _PSDs are pre-releases._
-- [ ] open-services.net redirects resolve to the current published specs/drafts (ask Andrew, [info](https://github.com/oslc-op/cookbook/blob/master/README.md#adding-a-spec-redirect))
 - [ ] Add a new row to the https://github.com/oslc-op/website/edit/master/content/specifications/_index.md under Active publications with the link to the published spec
 - [ ] Move the old row (of the same version only) in the https://github.com/oslc-op/website/edit/master/content/specifications/_index.md from the Active publications to the Obsolete Publications table (DO NOT JUST DELETE AN OBSOLETE SPEC ROW!)
+- [ ] open-services.net redirects resolve to the current published specs/drafts (ask Andrew, [info](https://github.com/oslc-op/cookbook/blob/master/README.md#adding-a-spec-redirect))
 - [ ] open-services.net blog announcement (spec editor prepares a blog post, see [here](https://github.com/oslc-op/website/wiki/Creating-A-News-Post) and [there](https://github.com/oslc-op/website/wiki/Contributing-Setup), Andrew will do the deployment). The announcement will automatically appear on the forum.
 - [ ] LinkedIn announcement (Axel)
 - [ ] Twitter announcement (Andrew)
 
-### Kitchensink (for the first-time publication under the Open Project)
+### Kitchensink (ONLY FOR THE FIRST PSD!)
 
 If this is the first PSD of the spec in the open project, there are many possible issues (accumulated from previous OASIS reviews). Please make a quick check to avoid having them and to speed up the review.
 
