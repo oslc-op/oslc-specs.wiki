@@ -50,12 +50,15 @@
 
 ## EPIC checklist
 
-**WORKING DRAFT** (TODO make it a link to the current WD)
+<!-- make sure to keep two spaces at the end, they are "newlines" -->
+
+**WORKING DRAFT**: N/A  
+**OASIS issue:** N/A  
+**Published spec:** N/A  
 
 ### Preflight
 
 - [ ] Read the [guidelines](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#overall-process)
-- [ ] **Notify the PGB of the _intent to publish_** ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-notice-template), ask a PGB member if you are not on the board). The vote can be initiated at least 14 days after this letter has been sent.
 - [ ] Create a milestone for this stage ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 - [ ] Add this issue to the newly created milestone and tag it "Kind: EPIC"
 - [ ] Search for all open issues and add the relevant ones to the milestone
@@ -97,9 +100,10 @@
 
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
 - [ ] Release ZIP uploaded ([instructions](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#release-zip-generation-steps), TODO add a hyperlink to the Release ZIP once created)
+- [ ] **Notify the PGB of the _intent to publish_** ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-notice-template), ask a PGB member if you are not on the board). The vote can be initiated at least 14 days after this letter has been sent.
+- [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add link)
 - [ ] PGB vote initiated ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-ballot-template), TODO add date)
 - [ ] **PGB vote passed** (TODO add hyperlink to the announcement email)
-- [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add link)
 - [ ] OASIS feedback addressed
 - [ ] The spec is published to the OASIS _staging_ archive
 - [ ] OASIS review passed
