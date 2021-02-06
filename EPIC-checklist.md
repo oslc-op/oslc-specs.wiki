@@ -12,7 +12,7 @@
 - [ ] Create a milestone for this stage ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 - [ ] Add this issue to the newly created milestone and tag it "Kind: EPIC"
 - [ ] Search for all open issues and add the relevant ones to the milestone
-- [ ] Reset the status to WD and publication date to "null"
+- [ ] Reset the status to WD and publication date to "null". Push the changes to master and verify the draft webpage says "Working Draft ##" and does not have a date.
 - [ ] Add the WD draft link to the top ☝️  (see https://github.com/oslc-op/oslc-specs#quick-links and update the table as well if needed)
 
 ### ReSpec & ShapeChecker 
