@@ -22,28 +22,28 @@
     - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
     - browse to the html documents 
     - press the Respec button on the top right of each document to check.
-- [ ] `specStatus` set to the desired stage (PSD or higher)
-- [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
-- [ ] `dcterms:issued` in .ttl shapes and vocab files, set to same date as publishDate
-- [ ] `dcterms:hasVersion` in .ttl shapes and vocab files, set to specStatus+revision e.g,PSD01
-- [ ] `dcterms:source` and `dcterms:isPartOf` need to be changed to point to their future locations on open-services. See https://github.com/oslc-op/oslc-specs/pull/407/files, e.g., <https://docs.oasis-open-projects.org/oslc-op/rm/v2.1/ps01/requirements-management-spec.html>
-- [ ] Make sure all URIs in the _Additional components_ are fully qualified ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
-- [ ] Make sure Part # is NOT used for machine-readable artefacts in the _Additional components_ ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
 
 
 ### Editorial
 
-- [ ] All issues in the milestone are resolved
 - [ ] RDF files (if any) have the license headers set correctly. NB! Do not put XML comments before the 2nd line; the first line must always be the XML declaration.
 - [ ] No broken links other than the stage-to-be-published
+- [ ] Make sure all URIs in the _Additional components_ are fully qualified ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
+- [ ] Make sure Part # is NOT used for machine-readable artefacts in the _Additional components_ ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
 - [ ] head section contains a meta element with name="description" and content="{same text as in the abstract}"
 - [ ] Remove Part n: from the titles of the Additional components for the vocabulary and shapes Turtle files.
 - [ ] Update references to obsolete PSDs to point to the latest revisions. See https://open-services.net/specifications/ for a list of obsolete publications.
+- [ ] **All issues in the milestone are resolved**
 
 > **NB!** Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary. Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
 ### OASIS
 
+- [ ] `specStatus` set to the desired stage (PSD or higher)
+- [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
+- [ ] `dcterms:issued` in .ttl shapes and vocab files, set to same date as publishDate
+- [ ] `dcterms:hasVersion` in .ttl shapes and vocab files, set to specStatus+revision e.g,PSD01
+- [ ] `dcterms:source` and `dcterms:isPartOf` need to be changed to point to their future locations on open-services. See https://github.com/oslc-op/oslc-specs/pull/407/files, e.g., <https://docs.oasis-open-projects.org/oslc-op/rm/v2.1/ps01/requirements-management-spec.html>
 - [ ] Create a snapshot from the specs and ZIP em up ([instructions](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#release-zip-generation-steps)
 - [ ] Ensure no HTML errors are present in the saved snapshot of every part of the spec (check via File Upload option of the W3C checker). _An exception has been made not to fix HTML5 errors that relate to dropped HTML table attributes._
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
