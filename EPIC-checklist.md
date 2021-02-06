@@ -12,6 +12,8 @@
 - [ ] Create a milestone for this stage ([link](https://github.com/oslc-op/oslc-specs/milestones?direction=asc&sort=due_date))
 - [ ] Add this issue to the newly created milestone and tag it "Kind: EPIC"
 - [ ] Search for all open issues and add the relevant ones to the milestone
+- [ ] Reset the status to WD and publication date to "null"
+- [ ] Add the WD draft link to the top ☝️  (see https://github.com/oslc-op/oslc-specs#quick-links and update the table as well if needed)
 
 ### ReSpec & ShapeChecker 
 - [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs (**NB!** make sure `-C` flag is enabled to check shapes metadata). See under https://github.com/oslc-op/oslc-specs/tree/master/tools/ShapeChecker/scripts
