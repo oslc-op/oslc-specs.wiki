@@ -16,11 +16,10 @@
 ### ReSpec & ShapeChecker 
 - [ ] CicleCI has ShapeChecker configuration to check shapes and vocabs (**NB!** make sure `-C` flag is enabled to check shapes metadata). See under https://github.com/oslc-op/oslc-specs/tree/master/tools/ShapeChecker/scripts
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
-- [ ] Ensure no critical ReSpec errors are present (see the ReSpec button in the top right corner)
+- [ ] Ensure no critical ReSpec errors (red) are present (see the ReSpec button in the top right corner)
     - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
     - browse to the html documents 
     - press the Respec button on the top right of each document to check.
-- [ ] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage). Look for "var oasisBase=".
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
 - [ ] `dcterms:issued` in .ttl shapes and vocab files, set to same date as publishDate
@@ -72,6 +71,7 @@
 
 If this is the first PSD of the spec in the open project, there are many possible issues (accumulated from previous OASIS reviews). Please make a quick check to avoid having them and to speed up the review.
 
+- [ ] [ReSpec] Base URI updated to the OP archive (`docs.oasis-open-projects.org ` and not `docs.oasis-open.org ` unless it's for a _published_ previous stage). Look for "var oasisBase=".
 - [ ] [ReSpec] `latestVersion` updated to point to the one for the OP, not the TC (only for the first PSD)
 - [ ] [ReSpec] `additionalArtifacts` links are relative
 - [ ] [OASIS/RM] in "Notices", the copyright year is missing - between "OASIS Open" and the period
