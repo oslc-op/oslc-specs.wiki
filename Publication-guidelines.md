@@ -12,6 +12,22 @@
 1. Request publication from OASIS ([link](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc), [example](https://github.com/oasis-open-projects/administration/issues/8)).
 1. Tag the commit `%shortname%-v%version%-%STAGE%%REVISION%` (e.g. `rm-v2.1-PSD02`) once the spec has been deployed to staging AND Chet has given his LGTM in the issue you created in the `oasis-open-projects/administration` repo.
 
+## EPIC checklist
+
+Copy it from [[EPIC checklist]]
+
+## Release ZIP generation steps
+
+1. Run a local web server using `python3 -m http.server 8000` or `python -m SimpleHTTPServer 8000` or `npm install -g local-web-server` and then run `ws`. _Access from local filesystem may cause JS errors connected with security around local file access. You browser may render file and http protocols differently. DO NOT USE BROWSERSYNC AT THIS STAGE! **DO NOT SIMPLY OPEN FILES FROM THE FILESYSTEM, YOU MUST RUN A WEB SERVER!**_
+1. Save the spec snapshot using Chrome in the Incognito mode in the HTML format. _This disables extensions that may affect the rendering of the spec._
+1. Create a new folder.
+1. Move all generated files.
+1. **Copy all images and RDF files there too.**
+1. **Check every file for HTML errors via https://validator.w3.org/nu/#file**
+1. Zip up the directory.
+1. Create a draft release/pre-release and attach the ZIP.
+1. Link to the draft (pre-)release from the PR.
+
 ## PGB notice template
 
 > **Subject:** Formal notice of intent to publish `%PRODUCT_NAME_FULL%`
@@ -30,7 +46,7 @@
 > Regards,\
 > OSLC OP maintainers
 
-## PGB ballot template
+## PGB ballot template (only for PSDs, further ballots are opened by Chet)
 
 > **Title:** `%PRODUCT_NAME_FULL%` ballot
 > 
@@ -48,18 +64,4 @@
 > 2. NO, reject the publication
 
 
-## EPIC checklist
 
-Copy it from [[EPIC checklist]]
-
-## Release ZIP generation steps
-
-1. Run a local web server using `python3 -m http.server 8000` or `python -m SimpleHTTPServer 8000` or `npm install -g local-web-server` and then run `ws`. _Access from local filesystem may cause JS errors connected with security around local file access. You browser may render file and http protocols differently. DO NOT USE BROWSERSYNC AT THIS STAGE! **DO NOT SIMPLY OPEN FILES FROM THE FILESYSTEM, YOU MUST RUN A WEB SERVER!**_
-1. Save the spec snapshot using Chrome in the Incognito mode in the HTML format. _This disables extensions that may affect the rendering of the spec._
-1. Create a new folder.
-1. Move all generated files.
-1. **Copy all images and RDF files there too.**
-1. **Check every file for HTML errors via https://validator.w3.org/nu/#file**
-1. Zip up the directory.
-1. Create a draft release/pre-release and attach the ZIP.
-1. Link to the draft (pre-)release from the PR.
