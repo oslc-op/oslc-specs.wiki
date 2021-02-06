@@ -18,15 +18,15 @@
 ### Spec text and ReSpec
 
 - [ ] Ensure latest ReSpec is used ([link](https://github.com/oasis-tcs/tab-respec/releases))
-- [ ] Ensure no critical ReSpec errors (red) are present (see the ReSpec button in the top right corner)
-    - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
-    - browse to the html documents 
-    - press the Respec button on the top right of each document to check.
 - [ ] Remove `Part #:` from the titles of the Additional components for the vocabulary and shapes Turtle files. ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
 - [ ] Make sure all URIs in the _Additional components_ are fully qualified ([ref](https://github.com/oasis-open-projects/administration/issues/11#issuecomment-689722607), added 2020-09-09)
 - [ ] head section contains a meta element with name="description" and content="{same text as in the abstract}"
 - [ ] Update references to obsolete PSDs to point to the latest revisions. See https://open-services.net/specifications/ for a list of obsolete publications.
 - [ ] **All issues in the milestone are resolved**
+- [ ] Ensure no critical ReSpec errors (red) are present (see the ReSpec button in the top right corner)
+    - run a local http server as instructed under https://github.com/oslc-op/oslc-specs#getting-started
+    - browse to the html documents 
+    - press the Respec button on the top right of each document to check.
 - [ ] `specStatus` set to the desired stage (PSD or higher)
 - [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
 
