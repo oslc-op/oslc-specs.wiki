@@ -43,6 +43,7 @@
 - [ ] No broken links other than the stage-to-be-published
 - [ ] head section contains a meta element with name="description" and content="{same text as in the abstract}"
 - [ ] Remove Part n: from the titles of the Additional components for the vocabulary and shapes Turtle files.
+- [ ] Update references to obsolete PSDs to point to the latest revisions. See https://open-services.net/specifications/ for a list of obsolete publications.
 
 > **NB!** Check links using https://addons.mozilla.org/en-GB/firefox/addon/find-broken-links/ (http://validator.w3.org/checklink if the PR for the spec did not touch the links since the last WD), fixing all broken links, and fixing those permanent redirects that appear sensible. **Do not** replace links for redirects from 'external' to 'internal' URIs - for example, never replace a link to `open-services.net/ns` with a link to a specific format or version of a vocabulary. Check accessibility using https://achecker.ca/checker/index.php, fixing issues that seem important
 
