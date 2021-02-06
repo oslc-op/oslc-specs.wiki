@@ -49,13 +49,13 @@
 - [ ] Release Draft created (TODO add a hyperlink here to the Release Draft once created, create one [here](https://github.com/oslc-op/oslc-specs/releases))
 - [ ] Release ZIP uploaded, TODO add a hyperlink to the Release ZIP once created)
 - [ ] **Notify the PGB of the _intent to publish_** ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-notice-template), ask a PGB member if you are not on the board). The vote can be initiated at least 14 days after this letter has been sent.
-- [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (TODO add link)
+- [ ] OASIS publication request filed under [oasis-open-projects/administration](https://github.com/oasis-open-projects/administration/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aopen) (Add the ticket link to the top ☝️)
 - [ ] PGB vote initiated ([template](https://github.com/oslc-op/oslc-specs/wiki/Publication-guidelines#pgb-ballot-template), TODO add date)
 - [ ] PGB vote passed and Chet closed the ballot (TODO add hyperlink to the announcement email)
 - [ ] OASIS feedback addressed
 - [ ] The spec is published to the OASIS _staging_ archive
 - [ ] OASIS review passed
-- [ ] **The spec is published to the OASIS archive**
+- [ ] **The spec is published to the OASIS archive** (Add the published link to the top ☝️)
 
 ### After the publication
 
