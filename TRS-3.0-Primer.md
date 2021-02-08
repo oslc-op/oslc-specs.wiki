@@ -219,5 +219,52 @@ in the change log embedded in the RDF of the TRS. The ``trs:previous`` can use a
 oldest ``trs:order`` that was included. A GET on that URI can then query for the next _N_ events whose ``trs:order`` is greater than
 that value. Such queries tend to scale well, and provide the stable segmentation required by clients.
 
+# 4. Ensuring events are exposed with increasing ``trs:order`` values
 
+The TRS specification requires that TRS events are exposed with increasing ``trs:order`` values. Consider a non-compliant TRS server that
+exposes a change log over time as follows:
+```
+Time 10.0 seconds
+    trs:order=100
+    trs:order=101
 
+Time 15.0 seconds
+    trs:order=100
+    trs:order=101
+    trs:order=103
+
+Time 20.0 seconds
+    trs:order=100
+    trs:order=101
+    trs:order=102
+    trs:order=103
+```
+
+A TRS client might consume this over time as follows:
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the most recent event as order 101.
+2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 101, which consists of one event with order 103. Record the most recent event as order 103.
+3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 103, of which there are none.
+
+This could result in a client missing processing the event with ``trs:order=102`` because that event was exposed in the change log **after**
+the event with ``trs:order=103`` was exposed. This is why the specification requires that events must be _exposed with increasing ``trs:order``_.
+
+Achieving this requirement is often not straightforward. A server persisting its tracked resources in a relational database may want to use a single atomic transaction to save a resource's changes to the database and to create a TRS event. Consider what might happen if the ``trs:order``
+value is allocated within that transaction, either explicitly in code, or being automatically allocated using auto-incrementing provided
+by the relational database. If there are two such operations ``O1`` and ``O2`` running concurrently, even if the allocation occurs in the
+order ``O1`` followed by ``O2``, there is no guarantee that the _commits_ of those transactions will complete in that order. There is a
+risk that ``O2`` might complete commit before ``O1``. Many implementations, may use _read committed_ mode, which means that data changed
+in a transaction only becomes visible outside of that transaction once it has been successfully committed. So there is a real risk that
+the TRS event for ``O2`` with a higher ``trs:order`` might be exposed **before** the TRS event for ``O1`` with a lower ``trs:order``.
+
+One approach is to create _private_ TRS events within transactions, and then have separate processing after transaction commit that is
+single-threaded that allocates the ``trs:order`` value and makes the event _public_. 
+
+It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ order values, and be tolerant of incorrect ordering within ``trs:order`` values of _N_. In our example, for _N_=2 the
+sequence might be:
+A TRS client might consume this over time as follows:
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the most recent 2 events as orders [100, 101].
+2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 100, which are events with orders [101, 103]. Process those not previously processed, which is one event with order 103. Record the most recent events as order [101,103].
+3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 101, which are events with orders [102, 103]. Process those not previously processed, which is one event with order 102. Record the most recent events as order [102,103].
+
+In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
+order.
