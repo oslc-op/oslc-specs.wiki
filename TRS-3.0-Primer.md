@@ -219,6 +219,8 @@ in the change log embedded in the RDF of the TRS. The ``trs:previous`` can use a
 oldest ``trs:order`` that was included. A GET on that URI can then query for the next _N_ events whose ``trs:order`` is greater than
 that value. Such queries tend to scale well, and provide the stable segmentation required by clients.
 
+@@ Discuss page size, initial and subsequent.
+
 # 4. Ensuring events are exposed with increasing ``trs:order`` values
 
 The TRS specification requires that TRS events are exposed with increasing ``trs:order`` values. Consider a non-compliant TRS server that
@@ -375,9 +377,9 @@ be guaranteed to see all the entries up until the moment that the last page is r
 should only be added to the last page, creating a new page as required. Base page members should only be removed during
 change log truncation and rebase.
 
-Discuss page size trade-offs.
+@@ Discuss page size trade-offs.
 
-There are several implementation designs that a TRS server might consider. 
+@@ There are several implementation designs that a TRS server might consider. 
 
 
 # 7. Making clients tolerant of server restore from backup
