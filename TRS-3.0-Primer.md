@@ -359,7 +359,7 @@ For example, the first GET of the TRS base ``:trsBase`` might return a redirect 
     ldp:member <uri1> , <uri2> , ... <uri1000> .
 ```
 The response might contain the header ``Link: <:trsBase/2>; rel="next"``.
-A GET of the next page URI might return:
+A GET of the next page at ``:trsBase/2`` might return:
 ```
 :trsBase
     a    ldp:#DirectContainer ;
