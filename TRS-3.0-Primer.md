@@ -375,6 +375,8 @@ be guaranteed to see all the entries up until the moment that the last page is r
 should only be added to the last page, creating a new page as required. Base page members should only be removed during
 change log truncation and rebase.
 
+Discuss page size trade-offs.
+
 There are several implementation designs that a TRS server might consider. 
 
 
