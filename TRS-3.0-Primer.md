@@ -327,7 +327,8 @@ The event contains a ``trspatch:rdfPatch`` that specifies:
 Note that since a TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added, for this to work
 reliably, the subject must be a stable resource, and where the object is a resource, the object must be a stable resource.
 Blank nodes in RDF are not stable resources. For example, there is no guarantee that the same blank node will be used across
-different states of an RDF model for unchanged usage. 
+different states of an RDF model for unchanged usage. Hence TRS patches cannot be used to represent deltas where the changes
+involve blank nodes.
 
 # 6. Handling a large TRS base
 
