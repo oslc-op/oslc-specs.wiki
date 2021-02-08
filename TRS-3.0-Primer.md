@@ -303,7 +303,31 @@ giving a resource with etag ``285d4h2ffgddd9`` and the following RDF content:
    ldp:member <https://a.example.com/version/t/033>.
 ```
 
+A TRS server might create a ``trs:Modification`` event describing this changte as follows:
+```
+@prefix trs: <http://open-services.net/ns/core/trs#>.
+@prefix trspatch: <http://open-services.net/ns/core/trspatch#>.
+<urn:example:6e8bc430:a.example.com:2014-04-28T17:39:32.000Z:102>
+   a trs:Modification;
+   trs:changed <https://a.example.com/container/a1>;
+   trs:order "102"^^xsd:integer;
+   trspatch:beforeEtag "15687ds9gha6s7";
+   trspatch:afterEtag "285d4h2ffgddd9";
+   trspatch:rdfPatch
+     """
+      D <https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/577> .
+      A <https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/578> .
+     """.
+```
 
+The event contains a ``trspatch:rdfPatch`` that specifies:
+1. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/577>`` is deleted.
+2. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/578>`` is added.
+
+Note that since a TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added, for this to work
+reliably, the subject must be a stable resource, and where the object is a resource, the object must be a stable resource.
+Blank nodes in RDF are not stable resources. For example, there is no guarantee that the same blank node will be used across
+different states of an RDF model for unchanged usage. 
 
 # 6. Handling a large TRS base
 
