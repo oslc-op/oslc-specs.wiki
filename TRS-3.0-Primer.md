@@ -268,3 +268,47 @@ A TRS client might consume this over time as follows:
 
 In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
 order.
+
+# 5. Patch events
+
+Consider a tracked resource whose RDF content is very large, and when modified, the changes to that RDF content represent a small
+fraction of the overall content. If a TRS server generates a standard ``trs:Modification`` event, then a client has to fetch the
+entire content of the changed tracked resource. The TRS specification defines a _patch_ mechanism so that a modification event can
+include the delta of RDF changes from the current state defined by the event and a previous event, which might be another patch,
+a regular ``trs:Modification`` or ``trs:Creation`` event, or an entry in a TRS base page. This reduces the burden on a TRS client
+in maintaining the content of the tracked resource.
+
+Consider a tracked resource that is a container referencing other resources whose current etag is ``15687ds9gha6s7``:
+```
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+<https://a.example.com/container/a1>
+   a ldp:BasicContainer;
+   dcterms:title "Container A1";
+   ldp:member <https://a.example.com/version/s/143>;
+   ldp:member <https://a.example.com/version/r/577>;
+   ldp:member <https://a.example.com/version/t/033>.
+```
+
+The container is updated, replacing member ``https://a.example.com/version/r/577`` with member ``https://a.example.com/version/r/578``
+giving a resource with etag ``285d4h2ffgddd9`` and the following RDF content: 
+```
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+<https://a.example.com/container/a1>
+   a ldp:BasicContainer;
+   dcterms:title "Container A1";
+   ldp:member <https://a.example.com/version/s/143>;
+   ldp:member <https://a.example.com/version/r/578>;
+   ldp:member <https://a.example.com/version/t/033>.
+```
+
+
+
+# 6. Handling a large TRS base
+
+
+# 7. Making clients tolerant of server restore from backup
+
+
+
