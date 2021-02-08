@@ -330,7 +330,52 @@ Blank nodes in RDF are not stable resources. For example, there is no guarantee 
 different states of an RDF model for unchanged usage. Hence TRS patches cannot be used to represent deltas where the changes
 involve blank nodes.
 
+When there is a chain of patch events, the ``beforeEtag`` of a patch must match the ``afterEtag`` of the immediately
+preceding patch. For patch events to work reliably, it's important that the patch events are complete, and ordered correctly,
+and that TRS clients can validate this. This becomes increasingly important as the chain of patch events grows in size.
+If a TRS client detects that he ``beforeEtag`` of a patch does not match the ``afterEtag`` of an immediately
+preceding patch, it should assume the patch is untrustworthy and fetch the complete the resource, in effect, treating
+the ``trs:Modification`` event as if the patch were absent.
+
+For TRS servers, the implementation should consider limiting the length of patch chains. For example, a TRS server
+might emit a normal ``trs:Modification`` event after _N_ patch events in order trigger a full fetch of the tracked
+resource periodically.
+
+
 # 6. Handling a large TRS base
+
+As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. Just as with the change log, it's not practical
+for that first page to have an unlimited number of entries. Where there are additional pages, the response to the GET of the base
+page must include an LDP ``Link`` header of the form ``Link: <``_nextPageUri_``# >; rel="next"``. 
+
+For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``:trsBase/1``
+
+```
+:trsBase
+    a    ldp:#DirectContainer ;
+    trs:cutoffEvent () ;
+    ldp:hasMemberRelation ldp:member ;
+    ldp:membershipResource :trsBase ;
+    ldp:member <uri1> , <uri2> , ... <uri1000> .
+```
+The response might contain the header ``Link: <:trsBase/2>; rel="next"``.
+A GET of the next page URI might return:
+```
+:trsBase
+    a    ldp:#DirectContainer ;
+    ldp:hasMemberRelation ldp:member ;
+    ldp:membershipResource :trsBase ;
+    ldp:member <uri1001> , <uri1002> , ... <uri2000> .
+```
+The response might contain the header ``Link: <:trsBase/3>; rel="next"``.
+Note that the 2nd and subsequent pages do not need to include the ``trs:cutoffEvent`` property.
+
+It's important that the paging of the TRS base is _stable_. A client should be able to iterate over all the base pages and
+be guaranteed to see all the entries up until the moment that the last page is returned. This means that new entries to the base
+should only be added to the last page, creating a new page as required. Base page members should only be removed during
+change log truncation and rebase.
+
+There are several implementation designs that a TRS server might consider. 
 
 
 # 7. Making clients tolerant of server restore from backup
