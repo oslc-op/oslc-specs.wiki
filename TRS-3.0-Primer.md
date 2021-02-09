@@ -427,7 +427,22 @@ of the most recent previously processed change event.
 
 ### 7.2.1 Incremental update procedure
 
-@@
+1. GET the TRS resource to get the first segment of the change log.
+2. Process events from the newest (highest ``trs:order``) to oldest.
+3. For ``trs:Creation`` events and ``trs:Modification`` events without a _patch_, process the tracked resource. 
+Typically a client will fetch the complete RDF of that tracked resource. Record that tracked resource as processed.
+If an older event for that tracked resource is encountered, ignore it.
+4. For a ``trs:Modification` event with a _patch_, record the event for later _patch processing_. This is
+required because patch events have to be processed in the order oldest to newest.
+5. For a ``trs:Deletion`` event, process the tracked resource. A client might remove any persisted content for that
+resource. Record that tracked resource was processed. If an older event for that tracked resource is encountered, ignore it.
+6. If the event at the _sync point URI_ is encountered, the first pass of processing terminates and proceeds to _patch processing_.
+If the end of the current change log segment is reached, then fetch any next segment and continue processing as above.
+
+At this stage, all of the non-patch events have been processed. If there are any modification events with patches to be processed:
+7. For each tracked resource, process the patches ordered from the oldest to the newest. A client might take the RDF of the
+tracked resource was it was last updated and persisted, and then apply the deletions and additions of each patch.
+Clients should the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. 
 
 
 
