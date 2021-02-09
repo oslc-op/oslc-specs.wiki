@@ -212,9 +212,14 @@ or there are no more segmentsto process.
 
 What maximum number of events should be served in the inlined change log, and in each subsequent segment?
 
-If the maximum number of events per segment is too small, clients will have to make many more GET requests to process events, and if network latency is significant, this could be slower than using larger segments. Typically, TRS clients will poll a TRS server on a regular basis. Say that poll interval is 60 seconds. If the maximum number of events in the first segment is too large, a TRS client will get a TRS with a large
-embedded change log, of which only the most recent events in the last 60 seconds will be processed. The maximum number of events per change log
-segment should ideally be configurable, and a default of 1000 events is suggested as a starting point.
+If the maximum number of events per segment is too small, clients will have to make many more GET requests to process events, and if network latency is significant, this could be slower than using larger segments. Typically, TRS clients will poll a TRS server on a regular basis. 
+If the maximum number of events in the first segment is too large, a TRS client will get a TRS with a large
+embedded change log, of which only the most recent events in the last poll interval will be processed. Ideally, for the first segment, the
+maximum number of events should be larger than the average number of new events per poll interval, but not so large that the response
+is too large for a client to process. Subsequent segments might be larger, and tend only to be read by TRS clients processing the TRS
+for the first time. An implementation should probably have a configurable property for each of the initial change log size and the
+subsequent segment size. A default value of 1000 events might be an appropriate starting point for both properties. They can be
+reviewed and adjusted based on event rate per poll interval and the total number of TRS events.
 
 It is required that this segmentation of the change log is _stable_. That is, a client that starts processing the change log embedded in the TRS
 and processes each ``trs:previous`` segment should not miss any tracked resources between those segments, even if new events are added to the TRS.
@@ -276,6 +281,7 @@ A TRS client might consume this over time as follows:
 
 In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
 order.
+
 
 # 5. Patch events
 
@@ -350,6 +356,7 @@ might emit a normal ``trs:Modification`` event after _N_ patch events in order t
 resource periodically.
 
 
+
 # 6. Handling a large TRS base
 
 As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. Just as with the change log, it's not practical
@@ -383,7 +390,12 @@ be guaranteed to see all the entries up until the moment that the last page is r
 should only be added to the last page, creating a new page as required. Base page members should only be removed during
 change log truncation and rebase.
 
-@@ Discuss page size trade-offs.
+How many members should be included in each TRS base page?
+
+If each base page is small, a TRS client that needs to process the base will have to perform many more GETs, and with significant
+network latency, this could adversely affect performance. Conversely, a base page that is too large could take too long to
+construct and return, resulting in socket timeouts, or result in a response that is too large for a client to handle.
+Ideally the base page size should be configurable. A suggested starting point is 1000 members per base page.
 
 @@ There are several implementation designs that a TRS server might consider. 
 
