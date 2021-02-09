@@ -221,7 +221,7 @@ for the first time. An implementation should probably have a configurable proper
 subsequent segment size. A default value of 1000 events might be an appropriate starting point for both properties. They can be
 reviewed and adjusted based on event rate per poll interval and the total number of TRS events.
 
-It is required that this segmentation of the change log is _stable_. That is, a client that starts processing the change log embedded in the TRS
+It is required that segmentation of the change log is _stable_. That is, a client that starts processing the change log embedded in the TRS
 and processes each ``trs:previous`` segment should not miss any tracked resources between those segments, even if new events are added to the TRS.
 
 One implementation approach for servers is to persist each TRS event as a row in a table of events. This allows servers to handle a very
