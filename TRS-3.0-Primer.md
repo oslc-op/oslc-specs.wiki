@@ -408,8 +408,30 @@ possibly even empty, base pages. This kind of base page fragmentation can be avo
 become unstable during change log truncation. The deletion of a base member would shift the newer base members up in the query
 of members. So achieving stable paging may become more complex.
 
+# 7. How should TRS clients consume a TRS
 
-# 7. Making clients tolerant of server restore from backup
+TRS clients should maintain a _sync point URI_ that records the URI of the latest change event that has been processed.
+This will be required for incremental consumption. 
+
+## 7.1 Initial consumption of a TRS
+
+1. GET the TRS to retrieve the URI of the TRS base.
+2. GET successive pages of the base, processing each member resource as required.
+3. Invoke the procedure described in _Incremental Update Procedure_ with the _sync point URI_ set to the ``trs:cutoffEvent``
+property on the first page of the based (which could be ``rdf:nil``).
+
+## 7.2 Incremental consumption of a TRS
+
+1. Invoke the the procedure described in _Incremental Update Procedure_ with the _sync pointURI_ set to the URI
+of the most recent previously processed change event.
+
+### 7.2.1 Incremental update procedure
+
+@@
+
+
+
+# 8. Making clients tolerant of server restore from backup
 
 Consider a TRS whose change log contains events for ``trs:order`` values 1 to 1000. A TRS client might read that TRS and record the last
 processed event as having ``trs:order`` 1000. On the next poll, the TRS client will be looking for events with a
@@ -421,7 +443,7 @@ Recovery might be to process some of the most recent events, say ``trs:order`` v
 last processed event as being for ``trs:order`` 900. As new events are created after the restore from backup, the client
 will then process them.
 
-# 8. Change log truncation and rebase
+# 9. Change log truncation and rebase
 
 TRS servers should not allow a TRS change log to grow without limit. A server should provide a means to _truncate_ the change log in a
 well-behaved manner so that TRS base is updated to reflect new members, and deleted old members are removed from the base.
@@ -498,15 +520,27 @@ and the TRS base would be:
     trs:cutoffEvent <urn:example:example.com:2021-02-06T11:17:42.000Z:5> ;
     ldp:hasMemberRelation ldp:member ;
     ldp:membershipResource :trsBase ;
-    ldp:member :tracked1 .
+    ldp:member :tracked2 .
 ```
 
 Note that the ``trs:cutoffEvent`` references the URI of the oldest event remaining in the change log.
+Tracked resource ``:tracked1`` is not in the TRS base because the most recent event for it in the change log
+prior to truncation was a ``trs:Deletion``.
+
+In practice, TRS servers should **not** perform such a brutal truncation. A TRS client may not have processed
+all the events that were in the change log prior to truncation. After truncation, a client might find that the
+last processed TRS event was no longer in the change log. Clients should be resilient against this, reporting the
+issue, and then be prepared to process the whole TRS again to recover. TRS servers should avoid clients hitting
+this situration by keeping TRS events in the change log for at least 21 days. Truncation should **never** remove
+a TRS event from the change log that is younger than that. This allows TRS clients up to 21 days to process the
+change log before it would encounter a missing prior processed event.
+
+Related to this is the issue of deletions in a TRS base arising from change log trunaction. @@@@
 
 
 
 
-# 9. General guidance for TRS servers
+# 10. General guidance for TRS servers
 
 * A TRS server should restrict itself to a small number of TRSs.
 
@@ -531,5 +565,5 @@ several weeks and then resume processing of the TRS without missing events.
 has to process,
 
 
-# 10. General guidance for TRS clients
+# 11. General guidance for TRS clients
 
