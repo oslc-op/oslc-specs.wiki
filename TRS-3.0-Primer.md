@@ -595,3 +595,15 @@ has to process,
 
 # 11. General guidance for TRS clients
 
+* Clients should read the base and change log as quickly as they can, and not delay for extended  periods of time  between reading 
+the base and the change  log, or between reading  pages of the base.
+
+* Clients are expected to repeat the incremental  update  procedure  on a regular  basis to keep up  with changes,  perhaps  as often as every minute, and at least every 14 days, allowing for a server that might only keep the last 21 days of change events.
+
+* Clients should be defensive against imperfect or untrustworthy TRS servers. A client that is persisting data about tracked
+resources should place limits on the number of tracked resources, and the data representation size of each tracked resource.
+For example, if a data provider exposes a tracked resource whose RDF content includes a very large RDF literal, a client
+should limit the impact of data, either truncating the literal in some fashion, or discarding that data.
+
+* Clients that encounter error conditions in a TRS should report those errors in an appropriate way that allows such errors
+to be made visible, and for the TRS server to investigate the issue.
