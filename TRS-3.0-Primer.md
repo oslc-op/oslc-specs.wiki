@@ -210,6 +210,12 @@ If a client needs to examine older events, it should perform a GET on the previo
 In this way a client can iterate over the change log, getting previous segments until it encounters a change event it has already processed
 or there are no more segmentsto process.
 
+What maximum number of events should be served in the inlined change log, and in each subsequent segment?
+
+If the maximum number of events per segment is too small, clients will have to make many more GET requests to process events, and if network latency is significant, this could be slower than using larger segments. Typically, TRS clients will poll a TRS server on a regular basis. Say that poll interval is 60 seconds. If the maximum number of events in the first segment is too large, a TRS client will get a TRS with a large
+embedded change log, of which only the most recent events in the last 60 seconds will be processed. The maximum number of events per change log
+segment should ideally be configurable, and a default of 1000 events is suggested as a starting point.
+
 It is required that this segmentation of the change log is _stable_. That is, a client that starts processing the change log embedded in the TRS
 and processes each ``trs:previous`` segment should not miss any tracked resources between those segments, even if new events are added to the TRS.
 
@@ -219,7 +225,7 @@ in the change log embedded in the RDF of the TRS. The ``trs:previous`` can use a
 oldest ``trs:order`` that was included. A GET on that URI can then query for the next _N_ events whose ``trs:order`` is greater than
 that value. Such queries tend to scale well, and provide the stable segmentation required by clients.
 
-@@ Discuss page size, initial and subsequent.
+
 
 # 4. Ensuring events are exposed with increasing ``trs:order`` values
 
