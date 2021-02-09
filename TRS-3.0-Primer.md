@@ -442,7 +442,7 @@ If the end of the current change log segment is reached, then fetch any next seg
 At this stage, all of the non-patch events have been processed. If there are any modification events with patches to be processed:
 7. For each tracked resource, process the patches ordered from the oldest to the newest. A client might take the RDF of the
 tracked resource was it was last updated and persisted, and then apply the deletions and additions of each patch.
-Clients should the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. 
+Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. 
 
 
 
@@ -550,8 +550,21 @@ this situration by keeping TRS events in the change log for at least 21 days. Tr
 a TRS event from the change log that is younger than that. This allows TRS clients up to 21 days to process the
 change log before it would encounter a missing prior processed event.
 
-Related to this is the issue of deletions in a TRS base arising from change log trunaction. @@@@
+Related to this is the issue of deletions in a TRS base arising from change log truncation.
+Consider a TRS client reading a TRS for the first time while a ``trs:Deletion`` event is being truncated from the change log
+and the corresponding member is being removed from a base page. A client may have processed the base page before that
+member was removed, but if, some considerable time later, the event was removed from the change log, the client
+would not see the deletion. The result would be a client that erroneously records that tracked resource as being in the TRS.
+To avoid this, it is recommended that truncation and base update is processed in two phases:
 
+1. Events older than, say, 7 days, are processed do that the resources are added or removed from base pages are required.
+However, those events are **not** deleted from the change log at this time. 
+2. Events that were processed for base page updates in step 1, are deleted from the change log at least 14 days after
+they were processed in step 1. 
+
+This gives a 14 day overlap in which the change is reflected in both the base and the
+change log. Providing that a TRS client can process the base pages and change log in less than 14 days, it will not miss
+deletions of tracked resources.
 
 
 
