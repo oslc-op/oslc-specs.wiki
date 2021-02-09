@@ -113,10 +113,11 @@ A GET on ``:trs`` might return:
 
 There are several things worthy of note:
 
-1. The ordering of the events referenced in the change log is determined by the ``trs:order`` property of each of the referenced events. It's required that events describing later changes must have unique and higher order values than earlier events.
+1. The ordering of the events referenced in the change log is determined by the ``trs:order`` property of each of the referenced events. It's required that events describing later changes must have unique and higher order values than earlier events. ``trs:order`` values
+are not required to be _consecutive_.
 2. The RDF data type for ``trs:order`` should be ``xsd:integer`` (and not ``xsd:int``) because, over time, new order values could become
 arbitrarily large and beyond the range of, for example, a 32-bit integer.
-2. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
+3. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
 events in the change log should retain the same URI, and it should never be the case that a new event reuses a URI that was used
 for some earlier (and now possibly truncated) event.
 
@@ -125,7 +126,7 @@ The TRS base was not changed by this operation.
 A client that had earlier read the empty TRS would now:
 1. GET the TRS.
 2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
-3. Record the ``trs:order`` of the most recently processed event. In this example, that is ``1``.
+3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``.
 
 The client should therefore see the TRS as having members ``:tracked1``.
 
@@ -155,8 +156,8 @@ A GET on ``:trs`` might return:
 
 The client that previously read the TRS would:
 1. GET the TRS.
-2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case with ``trs:order`` ``1``) was encountered. It records the creation of ``:tracked2``.
-3. Record the ``trs:order`` of the most recently processed event. In this example, that is ``2``.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case ``<urn:example:example.com:2021-02-05T17:39:33.000Z:1>``) was encountered. It records the creation of ``:tracked2``.
+3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:40:12.000Z:2``.
 
 The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
 
@@ -195,7 +196,7 @@ A GET of the TRS might respond with:
 ```
 
 In this case, the embedded change log only includes the most recent 2 events (``trs:order`` values 2 and 3).
-If a client needs to examine older events, it should perform a GET on the previous segment``trsChangeLog?before=2`` which might provide:
+If a client needs to examine older events, it should perform a GET on the previous segment ``trsChangeLog?before=2`` which might provide:
 ```
 <trsChangeLog?before=2>
     a trs:ChangeLog
@@ -208,12 +209,12 @@ If a client needs to examine older events, it should perform a GET on the previo
 ```
 
 In this way a client can iterate over the change log, getting previous segments until it encounters a change event it has already processed
-or there are no more segmentsto process.
+or there are no more segments to process.
 
-What maximum number of events should be served in the inlined change log, and in each subsequent segment?
+What maximum number of events should be served in the in-lined change log, and in each subsequent segment?
 
 If the maximum number of events per segment is too small, clients will have to make many more GET requests to process events, and if network latency is significant, this could be slower than using larger segments. Typically, TRS clients will poll a TRS server on a regular basis. 
-If the maximum number of events in the first segment is too large, a TRS client will get a TRS with a large
+If the maximum number of events in the first segment is too large, a client will get a TRS with a large
 embedded change log, of which only the most recent events in the last poll interval will be processed. Ideally, for the first segment, the
 maximum number of events should be larger than the average number of new events per poll interval, but not so large that the response
 is too large for a client to process. Subsequent segments might be larger, and tend only to be read by TRS clients processing the TRS
@@ -590,7 +591,10 @@ in the server. This allows TRS clients to obtain a live feed of changes in nearl
 several weeks and then resume processing of the TRS without missing events.
 
 * A TRS server should provide some means of truncating the change log to limit the number of TRS events a new TRS client
-has to process,
+has to process.
+
+* TRS servers should create a TRS event for a tracked resource in the same atomic transaction in which the tracked
+resource itself is created, modified, or deleted.
 
 
 # 11. General guidance for TRS clients
