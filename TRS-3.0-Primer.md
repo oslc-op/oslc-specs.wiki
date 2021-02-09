@@ -611,3 +611,5 @@ should limit the impact of data, either truncating the literal in some fashion, 
 
 * Clients that encounter error conditions in a TRS should report those errors in an appropriate way that allows such errors
 to be made visible, and for the TRS server to investigate the issue.
+
+* Clients should treat ``trs:Creation`` events in the same way as ``trs:Modification`` events.
