@@ -423,3 +423,30 @@ will then process them.
 
 # 8. Change log truncation and rebase
 
+# 9. General guidance for TRS servers
+
+* A TRS server should restrict itself to a small number of TRSs.
+
+* If a TRS server provides multiple TRSs, any single tracked resource should be a member of only one of those TRSs. In other words,
+each TRS should be a disjoint set of tracked resources.
+
+* The members of a TRS should be tracked resources that are control of the server. In the case of a TRS adapter for an existing
+application, the TRS adapter should only expose that application's resources. In other words, the subjects of a lifecycle tool claims
+should be its own resources, as opposed to resources of some other lifecycle tool.
+
+* A TRS should expose regular linked lifecycle data resources, and associated resources such as resource shapes, including
+properties and their referenced allowed values. This allows a TRS client to determine a _type system model_ for the data
+that might be useful for constructing and executing reports.
+
+* A TRS server should report operations on tracked resources as new TRS events within 1 second of the changes being persisted
+in the server. This allows TRS clients to obtain a live feed of changes in nearly real-time.
+
+* A TRS server should maintain a change log of events for at least 21 days. This allows a TRS client to be offline for
+several weeks and then resume processing of the TRS without missing events.
+
+* A TRS server should provide some means of truncating the change log to limit the number of TRS events a new TRS client
+has to process,
+
+
+# 10. General guidance for TRS clients
+
