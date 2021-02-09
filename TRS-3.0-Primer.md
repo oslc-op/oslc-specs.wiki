@@ -273,6 +273,8 @@ the TRS event for ``O2`` with a higher ``trs:order`` might be exposed **before**
 One approach is to create _private_ TRS events within transactions, and then have separate processing after transaction commit that is
 single-threaded that allocates the ``trs:order`` value and makes the event _public_. 
 
+@@ sync point URI vs trs:order
+
 It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ order values, and be tolerant of incorrect ordering within ``trs:order`` values of _N_. In our example, for _N_=2 the
 sequence might be:
 A TRS client might consume this over time as follows:
