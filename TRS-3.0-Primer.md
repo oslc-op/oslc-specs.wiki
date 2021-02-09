@@ -397,10 +397,29 @@ network latency, this could adversely affect performance. Conversely, a base pag
 construct and return, resulting in socket timeouts, or result in a response that is too large for a client to handle.
 Ideally the base page size should be configurable. A suggested starting point is 1000 members per base page.
 
-@@ There are several implementation designs that a TRS server might consider. 
+There are several implementation designs that a TRS server might consider:
+1. Persist TRS base pages explicitly. Each base page is a persisted entity, and references the members of that page.
+2. Persist base members and perform paging of the base at run time. In order to achieve stable paging, each
+member will need to be ordered, and a ``trs:order`` value or a member creation time might provide an appropriate sort order.
+
+Option 1 is likely to be a more compact representation, and it makes it very easy to serve any base page via a REST service.
+However, when base members are removed during change log truncation, this is likely to lead to only partially populated, or
+possibly even empty, base pages. This kind of base page fragmentation can be avoided with option 2. However, paging could
+become unstable during change log truncation. The deletion of a base member would shift the newer base members up in the query
+of members. So achieving stable paging may become more complex.
 
 
 # 7. Making clients tolerant of server restore from backup
 
+Consider a TRS whose change log contains events for ``trs:order`` values 1 to 1000. A TRS client might read that TRS and record the last
+processed event as having ``trs:order`` 1000. On the next poll, the TRS client will be looking for events with a
+``trs:order`` greater than 1000. If the TRS server was restored from a previous day's backup, the restored TRS might only
+have TRS events for ``trs:order`` values 1 to 900. If a TRS client then polls that TRS, there is a danger that it might skip
+all new TRS events until the ``trs:order`` 1001 is reached. TRS clients should therefore test to see that the last processed
+TRS event is still in the change log, and if not, be prepared to report this condition and recover gracefully from it.
+Recovery might be to process some of the most recent events, say ``trs:order`` values 890 to 900, and then reset the
+last processed event as being for ``trs:order`` 900. As new events are created after the restore from backup, the client
+will then process them.
 
+# 8. Change log truncation and rebase
 
