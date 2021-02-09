@@ -598,6 +598,7 @@ has to process.
 * TRS servers should create a TRS event for a tracked resource in the same atomic transaction in which the tracked
 resource itself is created, modified, or deleted.
 
+@@Patch event size, limit length of patch event chains
 
 # 11. General guidance for TRS clients
 
