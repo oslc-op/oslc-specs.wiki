@@ -423,6 +423,89 @@ will then process them.
 
 # 8. Change log truncation and rebase
 
+TRS servers should not allow a TRS change log to grow without limit. A server should provide a means to _truncate_ the change log in a
+well-behaved manner so that TRS base is updated to reflect new members, and deleted old members are removed from the base.
+Consider a TRS with an empty base, and a change log with 5 TRS events. A GET on the TRS miight return:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+        trs:change <urn:example:example.com:2021-02-05T17:39:33.000Z:1> ;
+        trs:change <urn:example:example.com:2021-02-05T17:40:12.000Z:2> ;
+        trs:change <urn:example:example.com:2021-02-05T17:42:55.000Z:3> ;
+        trs:change <urn:example:example.com:2021-02-06T11:09:11.000Z:4> ;
+        trs:change <urn:example:example.com:2021-02-06T11:17:42.000Z:5> .
+    ] .
+
+<urn:example:example.com:2021-02-05T17:39:33.000Z:1>
+    a trs:Creation ;
+    trs:changed :tracked1 ;
+    trs:order "1"^^xsd:integer .
+
+<urn:example:example.com:2021-02-05T17:40:12.000Z:2>
+    a trs:Creation ;
+    trs:changed :tracked2 ;
+    trs:order "2"^^xsd:integer .
+
+<urn:example:example.com:2021-02-05T17:42:55.000Z:3>
+    a trs:Deletion;
+    trs:changed :tracked1 ;
+    trs:order "3"^^xsd:integer .
+
+<urn:example:example.com:2021-02-06T11:09:11.000Z:4>
+    a trs:Modification ;
+    trs:changed :tracked2 ;
+    trs:order "4"^^xsd:integer .
+
+<urn:example:example.com:2021-02-06T11:17:42.000Z:5>
+    a trs:Creation ;
+    trs:changed :tracked3 ;
+    trs:order "5"^^xsd:integer .
+```
+
+The TRS base is empty, so a GET might return:
+```
+:trsBase
+    a    ldp:#DirectContainer ;
+    trs:cutoffEvent () ;
+    ldp:hasMemberRelation ldp:member ;
+    ldp:membershipResource :trsBase .
+```
+
+When truncating a change log, the TRS base must have a _cutoff event_ that references the URI of the event in the
+change log _after_ the truncation. So if a TRS server fully truncated the change log, the resultant TRS would
+be as follows:
+```
+:trs
+    a trs:TrackedResourceSet ;
+    trs:base :trsBase ;
+    trs:changeLog [
+        a trs:ChangeLog ;
+        trs:change <urn:example:example.com:2021-02-06T11:17:42.000Z:5> .
+    ] .
+
+<urn:example:example.com:2021-02-06T11:17:42.000Z:5>
+    a trs:Creation ;
+    trs:changed :tracked3 ;
+    trs:order "5"^^xsd:integer .
+```
+and the TRS base would be:
+```
+:trsBase
+    a    ldp:#DirectContainer ;
+    trs:cutoffEvent <urn:example:example.com:2021-02-06T11:17:42.000Z:5> ;
+    ldp:hasMemberRelation ldp:member ;
+    ldp:membershipResource :trsBase ;
+    ldp:member :tracked1 .
+```
+
+Note that the ``trs:cutoffEvent`` references the URI of the oldest event remaining in the change log.
+
+
+
+
 # 9. General guidance for TRS servers
 
 * A TRS server should restrict itself to a small number of TRSs.
