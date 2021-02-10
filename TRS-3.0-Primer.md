@@ -602,6 +602,9 @@ has to process.
 * TRS servers should create a TRS event for a tracked resource in the same atomic transaction in which the tracked
 resource itself is created, modified, or deleted.
 
+* TRS servers should use URIs for events that are unique and will not be reused for later events, even if the server
+is restored from backup.
+
 * TRS servers should limit the maximum size of patches in ``trs:Modification`` events.
 
 * TRS servers should consider limiting the length of patch event chains, and consider periodically using a ``trs:Modification``
