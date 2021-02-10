@@ -604,7 +604,8 @@ deletions of tracked resources.
 * A TRS server should restrict itself to a small number of TRSs.
 
 * If a TRS server provides multiple TRSs, any single tracked resource should be a member of only one of those TRSs. In other words,
-each TRS should be a disjoint set of tracked resources.
+each TRS should be a disjoint set of tracked resources. For example, a requirements management application might publish a TRS
+for requirements resources, and a separate TRS for tracked resources representing users and user groups.
 
 * The members of a TRS should be tracked resources that are control of the server. In the case of a TRS adapter for an existing
 application, the TRS adapter should only expose that application's resources. In other words, the subjects of a lifecycle tool claims
