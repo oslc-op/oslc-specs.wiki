@@ -340,7 +340,7 @@ giving a resource with etag ``285d4h2ffgddd9`` and the following RDF content:
    ldp:member <https://a.example.com/version/t/033>.
 ```
 
-A TRS server might create a ``trs:Modification`` event describing this changte as follows:
+A TRS server might create a ``trs:Modification`` event describing this change as follows:
 ```
 @prefix trs: <http://open-services.net/ns/core/trs#>.
 @prefix trspatch: <http://open-services.net/ns/core/trspatch#>.
