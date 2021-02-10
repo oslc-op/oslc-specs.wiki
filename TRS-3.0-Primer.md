@@ -373,8 +373,8 @@ preceding patch, it should assume the patch is untrustworthy and fetch the compl
 the ``trs:Modification`` event as if the patch were absent.
 
 For TRS servers, the implementation should consider limiting the length of patch chains. For example, a TRS server
-might emit a normal ``trs:Modification`` event after _N_ patch events in order trigger a full fetch of the tracked
-resource periodically.
+might emit a normal ``trs:Modification`` event after _N_ patch events for that tracked resource in order trigger a full
+fetch of the tracked resource periodically by clients.
 
 
 
