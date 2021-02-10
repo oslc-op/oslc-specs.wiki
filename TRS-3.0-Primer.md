@@ -119,7 +119,8 @@ are not required to be _consecutive_.
 arbitrarily large and beyond the range of, for example, a 32-bit integer.
 3. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
 events in the change log should retain the same URI, and it should never be the case that a new event reuses a URI that was used
-for some earlier (and now possibly truncated) event.
+for some earlier (and now possibly truncated) event. The URI of an event should not be solely based on its ``trs:order`` value.
+See _Making clients tolerant of server restore from backup_ for further details.
 
 The TRS base was not changed by this operation. 
 
@@ -160,6 +161,8 @@ The client that previously read the TRS would:
 3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:40:12.000Z:2``.
 
 The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
+
+
 
 # 4. Handling large number of events in a change log
 
@@ -228,7 +231,7 @@ and processes each ``trs:previous`` segment should not miss any tracked resource
 One implementation approach for servers is to persist each TRS event as a row in a table of events. This allows servers to handle a very
 large number of events. A GET on the TRS can get the first segment of events by querying for the most recent _N_ events and include those
 in the change log embedded in the RDF of the TRS. The ``trs:previous`` can use a URI that includes a query parameter that references the
-oldest ``trs:order`` that was included. A GET on that URI can then query for the next _N_ events whose ``trs:order`` is greater than
+oldest ``trs:order`` that was included. A GET on that URI can then query for the next _M_ events whose ``trs:order`` is greater than
 that value. Such queries tend to scale well, and provide the stable segmentation required by clients.
 
 
@@ -272,8 +275,6 @@ the TRS event for ``O2`` with a higher ``trs:order`` might be exposed **before**
 
 One approach is to create _private_ TRS events within transactions, and then have separate processing after transaction commit that is
 single-threaded that allocates the ``trs:order`` value and makes the event _public_. 
-
-@@ sync point URI vs trs:order
 
 It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ ordered URIs of processed events as the _sync point_, and be tolerant of incorrect ordering within a window of _N_ events. In our example, for _N_=2 the
 sequence might be:
@@ -345,11 +346,9 @@ The event contains a ``trspatch:rdfPatch`` that specifies:
 1. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/577>`` is deleted.
 2. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/578>`` is added.
 
-Note that since a TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added, for this to work
-reliably, the subject must be a stable resource, and where the object is a resource, the object must be a stable resource.
-Blank nodes in RDF are not stable resources. For example, there is no guarantee that the same blank node will be used across
-different states of an RDF model for unchanged usage. Hence TRS patches cannot be used to represent deltas where the changes
-involve blank nodes.
+Note that a TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added. The use of RDF blank nodes
+in patches is problematic since they are not guaranteed to be stable over time. Hence TRS patches should not be used to represent delta
+where the changes involve blank nodes.
 
 When there is a chain of patch events, the ``beforeEtag`` of a patch must match the ``afterEtag`` of the immediately
 preceding patch. For patch events to work reliably, it's important that the patch events are complete, and ordered correctly,
@@ -370,7 +369,7 @@ As mentioned earlier, a GET on the TRS base must return a redirect to the first 
 for that first page to have an unlimited number of entries. Where there are additional pages, the response to the GET of the base
 page must include an LDP ``Link`` header of the form ``Link: <``_nextPageUri_``# >; rel="next"``. 
 
-For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``:trsBase/1``
+For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``<trsBase/1>``
 
 ```
 :trsBase
@@ -380,8 +379,8 @@ For example, the first GET of the TRS base ``:trsBase`` might return a redirect 
     ldp:membershipResource :trsBase ;
     ldp:member <uri1> , <uri2> , ... <uri1000> .
 ```
-The response might contain the header ``Link: <:trsBase/2>; rel="next"``.
-A GET of the next page at ``:trsBase/2`` might return:
+The response might contain the header ``Link: <trsBase/2>; rel="next"``.
+A GET of the next page at ``<trsBase/2>`` might return:
 ```
 :trsBase
     a    ldp:#DirectContainer ;
@@ -389,7 +388,7 @@ A GET of the next page at ``:trsBase/2`` might return:
     ldp:membershipResource :trsBase ;
     ldp:member <uri1001> , <uri1002> , ... <uri2000> .
 ```
-The response might contain the header ``Link: <:trsBase/3>; rel="next"``.
+The response might contain the header ``Link: <trsBase/3>; rel="next"``.
 Note that the 2nd and subsequent pages do not need to include the ``trs:cutoffEvent`` property.
 
 It's important that the paging of the TRS base is _stable_. A client should be able to iterate over all the base pages and
@@ -406,7 +405,7 @@ Ideally the base page size should be configurable. A suggested starting point is
 
 There are several implementation designs that a TRS server might consider:
 1. Persist TRS base pages explicitly. Each base page is a persisted entity, and references the members of that page.
-2. Persist base members and perform paging of the base at run time. In order to achieve stable paging, each
+2. Persist base members as separate rows in a table and perform paging of the base at run time. In order to achieve stable paging, each
 member will need to be ordered, and a ``trs:order`` value or a member creation time might provide an appropriate sort order.
 
 Option 1 is likely to be a more compact representation, and it makes it very easy to serve any base page via a REST service.
@@ -414,6 +413,15 @@ However, when base members are removed during change log truncation, this is lik
 possibly even empty, base pages. This kind of base page fragmentation can be avoided with option 2. However, paging could
 become unstable during change log truncation. The deletion of a base member would shift the newer base members up in the query
 of members. So achieving stable paging may become more complex.
+
+TRS servers might consider provide a way to completely recompute the TRS, creating a new TRS base from scratch. It's important
+that while such a base reconstruction in progress, the existing base and change log remain viable. A server might acehieve this
+by constructing the new base as private data, temporarily suspending any updates to the active base, and then deleting the
+old base and exposing the new base in a single atomic transaction. However, there is danger that the new base might include
+members that were absent from the old base, or have members that are absent that were present in the old base. A TRS client
+that is running incrementally would not know that the base needed to be reprocessed. One way of avoiding this is for the
+recompute of the TRS to also clear the TRS change log and use a base ``cutoffEvent`` of ``rdf:nil``. A client should
+detect the _sync point URI_ does not exist in the change log and reprocess the entire TRS.
 
 # 7. How should TRS clients consume a TRS
 
@@ -456,14 +464,15 @@ Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of 
 # 8. Making clients tolerant of server restore from backup
 
 Consider a TRS whose change log contains events for ``trs:order`` values 1 to 1000. A TRS client might read that TRS and record the last
-processed event as having ``trs:order`` 1000. On the next poll, the TRS client will be looking for events with a
-``trs:order`` greater than 1000. If the TRS server was restored from a previous day's backup, the restored TRS might only
-have TRS events for ``trs:order`` values 1 to 900. If a TRS client then polls that TRS, there is a danger that it might skip
-all new TRS events until the ``trs:order`` 1001 is reached. TRS clients should therefore test to see that the last processed
-TRS event is still in the change log, and if not, be prepared to report this condition and recover gracefully from it.
-Recovery might be to process some of the most recent events, say ``trs:order`` values 890 to 900, and then reset the
-last processed event as being for ``trs:order`` 900. As new events are created after the restore from backup, the client
-will then process them.
+processed event URI as ``<event1000Uri>``. On the next poll, the TRS client will be looking for events with a ``trs:order`` greater than 
+the event ``<event1000Uri>``. If the TRS server was restored from a previous day's backup, the restored TRS might only
+have TRS events for ``trs:order`` values 1 to 900. If a TRS clients polls that TRS at that time, it should detect that event ``<event1000Uri>``
+does not exist, and reprocess the entire TRS. However, consider the case where the server created an additional 200 events after
+restore from backup beore the next poll by a TRS client. If that results in ``<event1000Uri>`` being used for one of those new events,
+the clients incremental TRS update procedure is likely to miss processing events. This is why TRS servers should guarantee unique event URIs,
+even if the ``trs:order`` value is reused after restore from backup. A TRS event URI must not rely on the ``trs:order`` alone to achieve uniqueness. Servers
+might consider using a GUID persisted as data on events, or embedding a date time string with the ``trs:order`` in the URI.
+
 
 # 9. Change log truncation and rebase
 
