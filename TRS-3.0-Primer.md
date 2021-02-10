@@ -362,7 +362,7 @@ The event contains a ``trspatch:rdfPatch`` that specifies:
 2. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/578>`` is added.
 
 A TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added. The use of RDF blank nodes
-in patches is problematic since they are not guaranteed to be stable over time. Hence TRS patches should not be used to represent delta
+in patches is problematic since they are not guaranteed to be stable over time. Hence TRS patches should not be used to represent deltas
 where the changes involve blank nodes.
 
 When there is a chain of patch events, the ``beforeEtag`` of a patch must match the ``afterEtag`` of the immediately
