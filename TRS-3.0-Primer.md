@@ -659,3 +659,5 @@ should limit the impact of data, either truncating the literal in some fashion, 
 to be made visible, and for the TRS server development team to investigate the issue.
 
 * Clients should treat ``trs:Creation`` events in the same way as ``trs:Modification`` events.
+
+* Clients should consider fetching tracked resources concurrently to improve performance.
