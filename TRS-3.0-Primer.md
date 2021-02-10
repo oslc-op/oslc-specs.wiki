@@ -1,7 +1,5 @@
 TRS 3.0 Primer is an OSLC OP Project Note
 
-_This is a work-in-progress, not yet ready for review._
-
 
 # 1. Outline
 
@@ -10,6 +8,8 @@ An OSLC Tracked Resource Set (TRS) provides a mechanism for making a set of reso
 TRS Clients can use Tracked Resource Sets to monitor or replicate some of the server’s resources, keeping up to date with changes. A single TRS Client could get information from many different Tracked Resource Sets. For example, a client might get information about requirements from a requirement management TRS, and test cases from a test management TRS, and provide query capabilities to show traceability between requirements and test cases.
 
 This primer serves as a guide to the concepts in the TRS specification, and through the use of simple examples, explains a data provider might expose resources in a TRS and how a TRS client might consume a data provider's TRS. The specification remains the definitive source, and where this primer differs from the specification, the specification should be taken as the authoritative reference.
+
+
 
 # 2. Concepts
 
@@ -54,6 +54,8 @@ Change Log Events:
     trs:order=5, trs:Deletion uri4
 ```
 
+
+
 # 3. Starting with an empty TRS
 
 A GET of the TRS URI might return:
@@ -88,6 +90,7 @@ no events in the change log, there are no tracked resources in the change log.
 The result is the client sees a TRS with no member tracked resources.
 
 
+
 # 4. Adding TRS events
 
 Consider that our example data provider adds a tracked resource ``:tracked1``.
@@ -119,8 +122,8 @@ are not required to be _consecutive_.
 arbitrarily large and beyond the range of, for example, a 32-bit integer.
 3. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
 events in the change log should retain the same URI, and it should never be the case that a new event reuses a URI that was used
-for some earlier (and now possibly truncated) event. The URI of an event should not be solely based on its ``trs:order`` value.
-See _Making clients tolerant of server restore from backup_ for further details.
+for some earlier (and now possibly truncated) event, even if the server is restored from a backup. The URI of an event should not
+be solely based on its ``trs:order`` value. See _Making clients tolerant of server restore from backup_ for further details.
 
 The TRS base was not changed by this operation. 
 
@@ -157,7 +160,7 @@ A GET on ``:trs`` might return:
 
 The client that previously read the TRS would:
 1. GET the TRS.
-2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case ``<urn:example:example.com:2021-02-05T17:39:33.000Z:1>``) was encountered. It records the creation of ``:tracked2``.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``) was encountered. It records the creation of ``:tracked2``.
 3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:40:12.000Z:2``.
 
 The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
@@ -258,37 +261,43 @@ Time 20.0 seconds
 ```
 
 A TRS client might consume this over time as follows:
-1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as ``<event101Uri>``.
-2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``<event101Uri>``, which consists of one event with order 103. Record the _sync point_ as ``<event103Uri>``.
-3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``<event103Uri>``, of which there are none.
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as ``event101Uri``.
+2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``event101Uri``, 
+which consists of one event with order 103. Record the _sync point_ as ``event103Uri``.
+3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``event103Uri``, 
+of which there are none.
 
 This could result in a client missing processing the event with ``trs:order=102`` because that event was exposed in the change log **after**
 the event with ``trs:order=103`` was exposed. This is why the specification requires that events must be _exposed with increasing ``trs:order``_.
 
-Achieving this requirement is often not straightforward. A server persisting its tracked resources in a relational database may want to use a single atomic transaction to save a resource's changes to the database and to create a TRS event. Consider what might happen if the ``trs:order``
-value is allocated within that transaction, either explicitly in code, or being automatically allocated using auto-incrementing provided
-by the relational database. If there are two such operations ``O1`` and ``O2`` running concurrently, even if the allocation occurs in the
-order ``O1`` followed by ``O2``, there is no guarantee that the _commits_ of those transactions will complete in that order. There is a
-risk that ``O2`` might complete commit before ``O1``. Many implementations, may use _read committed_ mode, which means that data changed
-in a transaction only becomes visible outside of that transaction once it has been successfully committed. So there is a real risk that
-the TRS event for ``O2`` with a higher ``trs:order`` might be exposed **before** the TRS event for ``O1`` with a lower ``trs:order``.
+Achieving this requirement is sometimes not straightforward. A server persisting its tracked resources in a relational database 
+may want to use a single atomic transaction to save a resource's changes to the database and to create a TRS event describing
+those changes. Consider what might happen if the ``trs:order`` value is allocated within that transaction, either explicitly in code, 
+or being automatically allocated using an auto-incrementing sequence provided by the relational database. 
+If there are two such operations ``O1`` and ``O2`` running concurrently, even if the allocation occurs in the
+order ``O1`` followed by ``O2``, there is no guarantee that the _commits_ of those transactions will complete in that order. 
+There is a risk that ``O2`` might complete commit before ``O1``. Many implementations, may use _read committed_ mode, which means
+that data changed in a transaction only becomes visible outside of that transaction once it has been successfully committed.
+So there is a real risk that the TRS event for ``O2`` with a higher ``trs:order`` might be exposed **before** the 
+TRS event for ``O1`` with a lower ``trs:order``.
 
 One approach is to create _private_ TRS events within transactions, and then have separate processing after transaction commit that is
 single-threaded that allocates the ``trs:order`` value and makes the event _public_. 
 
-It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ ordered URIs of processed events as the _sync point_, and be tolerant of incorrect ordering within a window of _N_ events. In our example, for _N_=2 the
-sequence might be:
-A TRS client might consume this over time as follows:
+It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be tolerant of such
+TRS server defects. A more tolerant client might record the last _N_ ordered URIs of processed events as the _sync point_, and be tolerant of incorrect ordering within a window of _N_ events. In our example, for _N_=2 the sequence might be:
+
 1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as  [``<event100Uri>``, ``<event101Uri>``].
 2. At time 16.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event100Uri>`` and ``<event101Uri>``. There are none. so process the next event after ``<event101Uri>``, which is ``<event103Uri>``. Record the _sync point_ as [``<event101Uri>``, ``<event103Uri>``].
 3. At time 21.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event101Uri>`` and ``<event103Uri>``. There is one missed event ``<event102Uri>``. Process events starting with this missed event and then move forwards
 to process events with higher ``trs:order`` values.
 
 Note that if missing earlier events are detected due to incorrect order of publication, and those events are ``trs:Modification`` events
-with patches (see next section), it would be safer to ignore the patch and fetch the complete resource.
+with patches (see next section), a client should ignore the patch and fetch the complete resource.
 
 In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
 order.
+
 
 
 # 5. Patch events
@@ -423,6 +432,9 @@ that is running incrementally would not know that the base needed to be reproces
 recompute of the TRS to also clear the TRS change log and use a base ``cutoffEvent`` of ``rdf:nil``. A client should
 detect the _sync point URI_ does not exist in the change log and reprocess the entire TRS.
 
+
+
+
 # 7. How should TRS clients consume a TRS
 
 TRS clients should maintain a _sync point URI_ that records the URI of the latest change event that has been processed.
@@ -461,17 +473,20 @@ Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of 
 
 
 
+
 # 8. Making clients tolerant of server restore from backup
 
 Consider a TRS whose change log contains events for ``trs:order`` values 1 to 1000. A TRS client might read that TRS and record the last
 processed event URI as ``<event1000Uri>``. On the next poll, the TRS client will be looking for events with a ``trs:order`` greater than 
 the event ``<event1000Uri>``. If the TRS server was restored from a previous day's backup, the restored TRS might only
-have TRS events for ``trs:order`` values 1 to 900. If a TRS clients polls that TRS at that time, it should detect that event ``<event1000Uri>``
-does not exist, and reprocess the entire TRS. However, consider the case where the server created an additional 200 events after
-restore from backup beore the next poll by a TRS client. If that results in ``<event1000Uri>`` being used for one of those new events,
-the clients incremental TRS update procedure is likely to miss processing events. This is why TRS servers should guarantee unique event URIs,
-even if the ``trs:order`` value is reused after restore from backup. A TRS event URI must not rely on the ``trs:order`` alone to achieve uniqueness. Servers
-might consider using a GUID persisted as data on events, or embedding a date time string with the ``trs:order`` in the URI.
+have TRS events for ``trs:order`` values 1 to 900. If a TRS clients polls that TRS at that time, it should detect that 
+event ``<event1000Uri>`` does not exist, and reprocess the entire TRS. 
+
+However, consider the case where the server created an additional 200 events after restore from backup beore the next poll 
+by a TRS client. If that results in ``<event1000Uri>`` being used for one of those new events,
+the clients incremental TRS update procedure is likely to miss processing events. 
+This is why TRS servers should guarantee unique event URIs,
+even if the ``trs:order`` value is reused after restore from backup. A TRS event URI must not rely on the ``trs:order`` alone to achieve uniqueness. Servers might consider using a GUID persisted as data on events, or embedding a date time string with the ``trs:order`` in the URI.
 
 
 # 9. Change log truncation and rebase
