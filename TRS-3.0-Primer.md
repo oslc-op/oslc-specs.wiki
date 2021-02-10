@@ -8,7 +8,9 @@ An OSLC Tracked Resource Set (TRS) provides a mechanism for making a set of reso
 TRS Clients can use Tracked Resource Sets to monitor or replicate some of the server’s resources, keeping up to date with changes. A single TRS Client could get information from many different Tracked Resource Sets. For example, a client might get information about requirements from a requirement management TRS, and test cases from a test management TRS, and provide query and reporting capabilities to show traceability 
 between requirements and test cases.
 
-This primer serves as a guide to the concepts in the TRS specification, and through the use of simple examples, explains a data provider might expose resources in a TRS and how a TRS client might consume a data provider's TRS. The specification remains the definitive source, and where this primer differs from the specification, the specification should be taken as the authoritative reference.
+This primer serves as a guide to the concepts in the TRS specification, and through the use of simple examples, explains how a
+data provider might expose resources in a TRS and how a TRS client might consume a data provider's TRS. 
+The specification remains the definitive source, and where this primer differs from the specification, the specification should be taken as the authoritative reference.
 
 
 
