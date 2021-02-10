@@ -293,13 +293,13 @@ single-threaded that allocates the ``trs:order`` value and makes the event _publ
 It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be tolerant of such
 TRS server defects. A more tolerant client might record the last _N_ ordered URIs of processed events as the _sync point_, and be tolerant of incorrect ordering within a window of _N_ events. In our example, for _N_=2 the sequence might be:
 
-1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as  [``<event100Uri>``, ``<event101Uri>``].
-2. At time 16.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event100Uri>`` and ``<event101Uri>``. There are none. so process the next event after ``<event101Uri>``, which is ``<event103Uri>``. Record the _sync point_ as [``<event101Uri>``, ``<event103Uri>``].
-3. At time 21.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event101Uri>`` and ``<event103Uri>``. There is one missed event ``<event102Uri>``. Process events starting with this missed event and then move forwards
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as  [``event100Uri``, ``event101Uri``].
+2. At time 16.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``event100Uri`` and ``event101Uri``. There are none. so process the next event after ``event101Uri``, which is ``event103Uri``. Record the _sync point_ as [``event101Uri``, ``event103Uri``].
+3. At time 21.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``event101Uri`` and ``event103Uri``. There is one missed event ``event102Uri``. Process events starting with this missed event and then move forwards
 to process events with higher ``trs:order`` values.
 
 Note that if missing earlier events are detected due to incorrect order of publication, and those events are ``trs:Modification`` events
-with patches (see next section), a client should ignore the patch and fetch the complete resource.
+with patches (see [Patch events](5-patch-events)), a client should ignore the patch and fetch the complete resource.
 
 In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
 order.
