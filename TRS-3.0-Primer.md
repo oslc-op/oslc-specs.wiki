@@ -239,25 +239,25 @@ The TRS specification requires that TRS events are exposed with increasing ``trs
 exposes a change log over time as follows:
 ```
 Time 10.0 seconds
-    trs:order=100
-    trs:order=101
+    <event100Uri> trs:order=100
+    <event101Uri> trs:order=101
 
 Time 15.0 seconds
-    trs:order=100
-    trs:order=101
-    trs:order=103
+    <event100Uri> trs:order=100
+    <event101Uri> trs:order=101
+    <event103Uri> trs:order=103
 
 Time 20.0 seconds
-    trs:order=100
-    trs:order=101
-    trs:order=102
-    trs:order=103
+    <event100Uri> trs:order=100
+    <event101Uri> trs:order=101
+    <event102Uri> trs:order=102
+    <event103Uri> trs:order=103
 ```
 
 A TRS client might consume this over time as follows:
-1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the most recent event as order 101.
-2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 101, which consists of one event with order 103. Record the most recent event as order 103.
-3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 103, of which there are none.
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as ``<event101Uri>``.
+2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``<event101Uri>``, which consists of one event with order 103. Record the _sync point_ as ``<event103Uri>``.
+3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed event ``<event103Uri>``, of which there are none.
 
 This could result in a client missing processing the event with ``trs:order=102`` because that event was exposed in the change log **after**
 the event with ``trs:order=103`` was exposed. This is why the specification requires that events must be _exposed with increasing ``trs:order``_.
@@ -275,12 +275,16 @@ single-threaded that allocates the ``trs:order`` value and makes the event _publ
 
 @@ sync point URI vs trs:order
 
-It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ order values, and be tolerant of incorrect ordering within ``trs:order`` values of _N_. In our example, for _N_=2 the
+It is also recommended that for resilience against TRS servers that do not address this issue, TRS clients be more flexible. A more tolerant client might record the last _N_ ordered URIs of processed events as the _sync point_, and be tolerant of incorrect ordering within a window of _N_ events. In our example, for _N_=2 the
 sequence might be:
 A TRS client might consume this over time as follows:
-1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the most recent 2 events as orders [100, 101].
-2. At time 16.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 100, which are events with orders [101, 103]. Process those not previously processed, which is one event with order 103. Record the most recent events as order [101,103].
-3. At time 21.0 seconds, GET the TRS and embedded change log. Consume events after last processed order of 101, which are events with orders [102, 103]. Process those not previously processed, which is one event with order 102. Record the most recent events as order [102,103].
+1. At time 11.0 seconds, GET the TRS and embedded change log. Consume events with orders 100, and 101. Record the _sync point_ as  [``<event100Uri>``, ``<event101Uri>``].
+2. At time 16.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event100Uri>`` and ``<event101Uri>``. There are none. so process the next event after ``<event101Uri>``, which is ``<event103Uri>``. Record the _sync point_ as [``<event101Uri>``, ``<event103Uri>``].
+3. At time 21.0 seconds, GET the TRS and embedded change log. Check for any events in between the ``trs:order`` for ``<event101Uri>`` and ``<event103Uri>``. There is one missed event ``<event102Uri>``. Process events starting with this missed event and then move forwards
+to process events with higher ``trs:order`` values.
+
+Note that if missing earlier events are detected due to incorrect order of publication, and those events are ``trs:Modification`` events
+with patches (see next section), it would be safer to ignore the patch and fetch the complete resource.
 
 In this way, the TRS client would be tolerant of small time windows in which the ``trs:order`` values might not be exposed in increasing
 order.
@@ -598,7 +602,11 @@ has to process.
 * TRS servers should create a TRS event for a tracked resource in the same atomic transaction in which the tracked
 resource itself is created, modified, or deleted.
 
-@@Patch event size, limit length of patch event chains
+* TRS servers should limit the maximum size of patches in ``trs:Modification`` events.
+
+* TRS servers should consider limiting the length of patch event chains, and consider periodically using a ``trs:Modification``
+event without a patch to require that a client fetch the complete resource. This helps to improve the robustness of the TRS
+for clients.
 
 # 11. General guidance for TRS clients
 
