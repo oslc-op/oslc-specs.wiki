@@ -42,7 +42,9 @@ The base contains tracked resources ``uri1`` and ``uri2``. After the point in ti
 
 This represents a TRS that currently contains ``uri2`` and ``uri3``. The ordering of events is critical. For example, if the event for the creation of ``uri4`` had an order of 6, then the final result is that the TRS contains ``uri4``, and this is different from the intended result.
 
-Over time, the change log will continue to accumulate TRS events and without some means to limit its size, would become unmanageable and burdensome for servers to persist, and for clients to consume. The TRS specification addresses this through truncating change logs and rebasing. After a change log truncation and rebase, the earlier example might become:
+Over time, the change log will continue to accumulate TRS events and without some means to limit its size, would become unmanageable and burdensome for servers to persist, and for clients to consume. The TRS specification addresses this through truncating change logs and rebasing.
+See [Change log truncation and rebase](9-change-log-truncation-and-rebase) for details.
+After a change log truncation and rebase, the earlier example might become:
 
 ```
 Base:
@@ -120,10 +122,11 @@ There are several things worthy of note:
 are not required to be _consecutive_.
 2. The RDF data type for ``trs:order`` should be ``xsd:integer`` (and not ``xsd:int``) because, over time, new order values could become
 arbitrarily large and beyond the range of, for example, a 32-bit integer.
-3. The URI of an event in the change log should be stable over time. For example, if a TRS gets truncated and/or rebased, existing
-events in the change log should retain the same URI, and it should never be the case that a new event reuses a URI that was used
-for some earlier (and now possibly truncated) event, even if the server is restored from a backup. The URI of an event should not
-be solely based on its ``trs:order`` value. See _Making clients tolerant of server restore from backup_ for further details.
+3. The URI of an event in the change log should be stable over time and be guaranteed to be unique.
+For example, if a TRS gets truncated and/or rebased, existing events in the change log should retain the same URI.
+It should never be the case that a new event reuses a URI that was used even if the server is restored from a backup.
+The URI of an event should therefore not be solely based on its ``trs:order`` value. 
+See [Making clients tolerant of server restore from backup](#8-making-clients-tolerant-of-server-restore-from-backup) for further details.
 
 The TRS base was not changed by this operation. 
 
@@ -355,7 +358,7 @@ The event contains a ``trspatch:rdfPatch`` that specifies:
 1. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/577>`` is deleted.
 2. The triple ``<https://a.example.com/container/a1> <http://www.w3.org/ns/ldp#member> <https://a.example.com/version/r/578>`` is added.
 
-Note that a TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added. The use of RDF blank nodes
+A TRS patch has to specify the triples (RDF statements) that are to be deleted and/or added. The use of RDF blank nodes
 in patches is problematic since they are not guaranteed to be stable over time. Hence TRS patches should not be used to represent delta
 where the changes involve blank nodes.
 
@@ -379,6 +382,7 @@ for that first page to have an unlimited number of entries. Where there are addi
 page must include an LDP ``Link`` header of the form ``Link: <``_nextPageUri_``# >; rel="next"``. 
 
 For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``<trsBase/1>``
+which returns:
 
 ```
 :trsBase
@@ -493,6 +497,9 @@ even if the ``trs:order`` value is reused after restore from backup. A TRS event
 
 TRS servers should not allow a TRS change log to grow without limit. A server should provide a means to _truncate_ the change log in a
 well-behaved manner so that TRS base is updated to reflect new members, and deleted old members are removed from the base.
+A server might implement an automatic periodic truncation, and/or provide a capability for an administrator to initiate the
+truncation manually.
+
 Consider a TRS with an empty base, and a change log with 5 TRS events. A GET on the TRS miight return:
 ```
 :trs
@@ -649,6 +656,6 @@ For example, if a data provider exposes a tracked resource whose RDF content inc
 should limit the impact of data, either truncating the literal in some fashion, or discarding that data.
 
 * Clients that encounter error conditions in a TRS should report those errors in an appropriate way that allows such errors
-to be made visible, and for the TRS server to investigate the issue.
+to be made visible, and for the TRS server development team to investigate the issue.
 
 * Clients should treat ``trs:Creation`` events in the same way as ``trs:Modification`` events.
