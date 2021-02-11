@@ -497,7 +497,7 @@ the event ``<event1000Uri>``. If the TRS server was restored from a previous day
 have TRS events for ``trs:order`` values 1 to 900. If a TRS clients polls that TRS at that time, it should detect that 
 event ``<event1000Uri>`` does not exist, and reprocess the entire TRS. 
 
-However, consider the case where the server created an additional 200 events after restore from backup beore the next poll 
+However, consider the case where the server created an additional 200 events after restore from backup but before the next poll 
 by a TRS client. If that results in ``<event1000Uri>`` being used for one of those new events,
 the clients incremental TRS update procedure is likely to miss processing events. 
 This is why TRS servers should guarantee unique event URIs,
