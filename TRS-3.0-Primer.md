@@ -90,8 +90,6 @@ specified by that redirect. The response to the GET of the redirected URI might 
 That base resource is a _Linked Data Platform Container_ with no members (there are no tracked resources in the base), and with no _cutoff event_. The _cutoff event_ comes only becomes relevant once a TRS base has been updated to include events from a change log.
 See [Change log truncation and rebase](#9-change-log-truncation-and-rebase) for details.
 
-_Nick: not necessarily. A change log could still go back to the beginning of time, while the base had a non-nil cutoff event - for example, after the first rebase of a TRS._ 
-
 A client reading the TRS for the first time would:
 1. GET the TRS and determine the URI of the TRS base.
 2. GET the TRS base and record the tracked resources in the TRS base. In this case, this is an empty set.
@@ -391,12 +389,13 @@ fetch of the tracked resource periodically by clients.
 
 As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. _Nick: see earlier comment._
 
-Just as with the change log, it's not practical
-for that first page to have an unlimited number of entries. Where there are additional pages, the response to the GET of the base
+Just as with the change log, it's not practical for a GET on the TRS base to return all the members of the base where
+the number of members is large. Typically, TRS servers implement a _paged base_ where a GET on the TRS base returns 
+a redirect to the first base page. Where there are additional pages, the response to the GET of a base
 page must include an LDP ``Link`` header of the form ``Link: <``_nextPageUri_``# >; rel="next"``. 
 
-For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``<trsBase/1>``
-which returns:
+For example, the first GET of the TRS base ``:trsBase`` might return a redirect to the first base page at ``<trsBase/1>``,
+and a GET from ``<trsBase/1>`` might return:
 
 ```
 :trsBase
