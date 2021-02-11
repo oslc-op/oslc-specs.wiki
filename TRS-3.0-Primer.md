@@ -88,7 +88,7 @@ specified by that redirect. The response to the GET of the redirected URI might 
 ```
 
 That base resource is a _Linked Data Platform Container_ with no members (there are no tracked resources in the base), and with no _cutoff event_. The _cutoff event_ comes only becomes relevant once a TRS base has been updated to include events from a change log.
-See [Change log truncation and rebase](#9-change-log-truncation-and-rebase)
+See [Change log truncation and rebase](#9-change-log-truncation-and-rebase) for details.
 
 _Nick: not necessarily. A change log could still go back to the beginning of time, while the base had a non-nil cutoff event - for example, after the first rebase of a TRS._ 
 
