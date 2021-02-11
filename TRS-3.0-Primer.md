@@ -74,14 +74,10 @@ A GET of the TRS URI might return:
 ```
 
 This references a TRS base at ``:trsBase`` and a in-line change log that has no events.
-A GET of the TRS base must return a _redirect_ to the first page of the TRS base. A TRS base is a _paged linked data platform container_
-and the redirect is part of the specification of such containers.
-
-_Nick: the spec does not require a paged base - it is just likely, since the number of resources in the base is likely to need paging._
-
-The response to the automatic GET of the redirected URI might be:
-
-_Nick: a redirection does not result in **automatic** redirection - browsers or client libraries/applications need to do that._
+A GET of the TRS base may return a _redirect_ to the first page of the TRS base. Typically a TRS base
+is split into pages as described in {Handling a large TRS base}(#6-handling-a-large-trs-base).
+If a client receives such a redirect, it should perform a GET on the URI of the first TRS base page
+specified by that redirect. The response to the GET of the redirected URI might be:
 
 ```
 :trsBase
