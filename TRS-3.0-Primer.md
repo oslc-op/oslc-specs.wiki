@@ -184,13 +184,15 @@ The client should therefore see the TRS as having members ``:tracked1`` and ``:t
 
 # 4. Handling large number of events in a change log
 
-Servers should be able to handle a large number of TRS events. Returning all the events in the in-line change log of the TRS resource would not
-be practical or scaleable. TRS clients should not be expected to handle arbitrarily large responses to a GET of a TRS. The TRS specification
-describes a mechanism for segmentation of a change log. The change log embedded in the response to a GET of the TRS includes a limited
-number of events, and then includes a ``trs:previous`` referencing a URI that will return the next _segment_ of the change log. A GET of that
-page would also return a change log referencing the next set of events, and a ``trs:previous`` referencing a URI that will return the next segment.
-A client can thus perform a GET of each segment, and process a response whose size is constrained by some implementation-defined limit on
-the number of events per segment.
+Servers should be able to handle a large number of TRS events. Returning all the events in the in-line change log of the
+TRS resource would not be practical or scaleable. TRS clients should not be expected to handle arbitrarily large responses to 
+a GET of a TRS. The TRS specification describes a mechanism for segmentation of a change log. 
+The change log embedded in the response to a GET of the TRS includes a limited
+number of the most recent events, and then includes a ``trs:previous`` referencing a URI that will return the next _segment_ of
+the change log.
+A GET of that page would also return a change log referencing the next set of older events , and a ``trs:previous`` referencing 
+a URI that will return the next segment. A client can thus perform a GET of each segment, and process a response whose size
+is constrained by some implementation-defined limit on the number of events per segment.
 
 Let's imagine that our example data provider adds another tracked resource ``:tracked3``. 
 A GET of the TRS might respond with:
@@ -230,9 +232,8 @@ If a client needs to examine older events, it should perform a GET on the previo
 ```
 
 In this way a client can iterate over the change log, getting previous segments until it encounters a change event it has already processed
-or there are no more segments to process.
-
-_Nick: it is worth noting that the change log pages are ordered from the most recent change in the first page, going back in time with each page, with the oldest change in the last page. A change log page must not contain order numbers higher than any in the more recent pages already encountered - that is, each page of events must be strictly older than all previously read pages._
+or there are no more segments to process. Change log segments are ordered from the most recent change in the first page, going back in time
+with each page, with the oldest change in the last page. A change log page must not contain order numbers higher than any in the more recent pages already encountered - that is, each page of events must be strictly older than all previously read pages.
 
 What maximum number of events should be served in the in-lined change log, and in each subsequent segment?
 
