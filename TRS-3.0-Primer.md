@@ -75,7 +75,14 @@ A GET of the TRS URI might return:
 
 This references a TRS base at ``:trsBase`` and a in-line change log that has no events.
 A GET of the TRS base must return a _redirect_ to the first page of the TRS base. A TRS base is a _paged linked data platform container_
-and the redirect is part of the specification of such containers. The response to the automatic GET of the redirected URI might be:
+and the redirect is part of the specification of such containers.
+
+_Nick: the spec does not require a paged base - it is just likely, since the number of resources in the base is likely to need paging._
+
+The response to the automatic GET of the redirected URI might be:
+
+_Nick: a redirection does not result in **automatic** redirection - browsers or client libraries/applications need to do that._
+
 ```
 :trsBase
     a    ldp:#DirectContainer ;
@@ -85,6 +92,8 @@ and the redirect is part of the specification of such containers. The response t
 ```
 
 That base resource is a _Linked Data Platform Container_ with no members (there are no tracked resources in the base), and with no _cutoff event_. The _cutoff event_ comes only becomes relevant once a _change log_ is truncated.
+
+_Nick: not necessarily. A change log could still go back to the beginning of time, while the base had a non-nil cutoff event - for example, after the first rebase of a TRS._ 
 
 A client reading the TRS for the first time would:
 1. GET the TRS and determine the URI of the TRS base.
@@ -122,7 +131,7 @@ A GET on ``:trs`` might return:
 There are several things worthy of note:
 
 1. The ordering of the events referenced in the change log is determined by the ``trs:order`` property of each of the referenced events. It's required that events describing later changes must have unique and higher order values than earlier events. ``trs:order`` values
-are not required to be _consecutive_.
+are not required to be _consecutive_, so a client cannot use the order property to check for missing events.
 2. The RDF data type for ``trs:order`` should be ``xsd:integer`` (and not ``xsd:int``) because, over time, new order values could become
 arbitrarily large and beyond the range of, for example, a 32-bit integer.
 3. The URI of an event in the change log should be stable over time and be guaranteed to be unique.
@@ -135,7 +144,7 @@ The TRS base was not changed by this operation.
 
 A client that had earlier read the empty TRS would now:
 1. GET the TRS.
-2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last previously-processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
 3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``.
 
 The client should therefore see the TRS as having members ``:tracked1``.
@@ -166,7 +175,7 @@ A GET on ``:trs`` might return:
 
 The client that previously read the TRS would:
 1. GET the TRS.
-2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last processed event (in this case ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``) was encountered. It records the creation of ``:tracked2``.
+2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last previously-processed event (in this case ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``) was encountered. It records the creation of ``:tracked2``.
 3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:40:12.000Z:2``.
 
 The client should therefore see the TRS as having members ``:tracked1`` and ``:tracked2``.
@@ -222,6 +231,8 @@ If a client needs to examine older events, it should perform a GET on the previo
 
 In this way a client can iterate over the change log, getting previous segments until it encounters a change event it has already processed
 or there are no more segments to process.
+
+_Nick: it is worth noting that the change log pages are ordered from the most recent change in the first page, going back in time with each page, with the oldest change in the last page. A change log page must not contain order numbers higher than any in the more recent pages already encountered - that is, each page of events must be strictly older than all previously read pages._
 
 What maximum number of events should be served in the in-lined change log, and in each subsequent segment?
 
@@ -380,7 +391,9 @@ fetch of the tracked resource periodically by clients.
 
 # 6. Handling a large TRS base
 
-As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. Just as with the change log, it's not practical
+As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. _Nick: see earlier comment._
+
+Just as with the change log, it's not practical
 for that first page to have an unlimited number of entries. Where there are additional pages, the response to the GET of the base
 page must include an LDP ``Link`` header of the form ``Link: <``_nextPageUri_``# >; rel="next"``. 
 
@@ -555,6 +568,12 @@ The TRS base is empty, so a GET might return:
 When truncating a change log, the TRS base must have a _cutoff event_ that references the URI of the event in the
 change log _after_ the truncation. So if a TRS server fully truncated the change log, the resultant TRS would
 be as follows:
+
+_Nick: not really - the cutoff event might or might not be changed by the truncation of a change log.
+The cutoff event is set or changed whenever the base is changed - it reflects the last (most recent) change that has been incorporated
+into this base. The change log must never be truncated to the extent that the cutoff event itself, or any earlier event, disappears
+from the change log._
+
 ```
 :trs
     a trs:TrackedResourceSet ;
@@ -591,6 +610,8 @@ this situration by keeping TRS events in the change log for at least 21 days. Tr
 a TRS event from the change log that is younger than that. This allows TRS clients up to 21 days to process the
 change log before it would encounter a missing prior processed event.
 
+_Nick: the number of days that should be kept is highly dependent on the nature of the application. I'll send separate text on this._
+
 Related to this is the issue of deletions in a TRS base arising from change log truncation.
 Consider a TRS client reading a TRS for the first time while a ``trs:Deletion`` event is being truncated from the change log
 and the corresponding member is being removed from a base page. A client may have processed the base page before that
@@ -621,15 +642,18 @@ for requirements resources, and a separate TRS for tracked resources representin
 application, the TRS adapter should only expose that application's resources. In other words, the subjects of a lifecycle tool claims
 should be its own resources, as opposed to resources of some other lifecycle tool.
 
+_Nick: this is a Jim de Rivieres comment with which many of us do not agree. There are valid reasons for a TRS feed for 'foreign'
+resources, perhaps for some kind of adapter._
+
 * A TRS should expose regular linked lifecycle data resources, and associated resources such as resource shapes, including
 properties and their referenced allowed values. This allows a TRS client to determine a _type system model_ for the data
 that might be useful for constructing and executing reports.
 
 * A TRS server should report operations on tracked resources as new TRS events within 1 second of the changes being persisted
-in the server. This allows TRS clients to obtain a live feed of changes in nearly real-time.
+in the server. This allows TRS clients to obtain a live feed of changes in nearly real-time. _Nick: see my other text about timescales._
 
 * A TRS server should maintain a change log of events for at least 21 days. This allows a TRS client to be offline for
-several weeks and then resume processing of the TRS without missing events.
+several weeks and then resume processing of the TRS without missing events. _Nick: see my other text about timescales._
 
 * A TRS server should provide some means of truncating the change log to limit the number of TRS events a new TRS client
 has to process.
@@ -651,7 +675,7 @@ for clients.
 * Clients should read the base and change log as quickly as they can, and not delay for extended  periods of time  between reading 
 the base and the change  log, or between reading  pages of the base.
 
-* Clients are expected to repeat the incremental  update  procedure  on a regular  basis to keep up  with changes,  perhaps  as often as every minute, and at least every 14 days, allowing for a server that might only keep the last 21 days of change events.
+* Clients are expected to repeat the incremental  update  procedure  on a regular  basis to keep up  with changes,  perhaps  as often as every minute, and at least every 14 days, allowing for a server that might only keep the last 21 days of change events. _Nick: see my other text about timescales._
 
 * Clients should be defensive against imperfect or untrustworthy TRS servers. A client that is persisting data about tracked
 resources should place limits on the number of tracked resources, and the data representation size of each tracked resource.
