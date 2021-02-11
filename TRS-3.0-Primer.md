@@ -387,8 +387,6 @@ fetch of the tracked resource periodically by clients.
 
 # 6. Handling a large TRS base
 
-As mentioned earlier, a GET on the TRS base must return a redirect to the first base page. _Nick: see earlier comment._
-
 Just as with the change log, it's not practical for a GET on the TRS base to return all the members of the base where
 the number of members is large. Typically, TRS servers implement a _paged base_ where a GET on the TRS base returns 
 a redirect to the first base page. Where there are additional pages, the response to the GET of a base
