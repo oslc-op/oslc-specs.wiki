@@ -504,14 +504,16 @@ This is why TRS servers should guarantee unique event URIs,
 even if the ``trs:order`` value is reused after restore from backup. A TRS event URI must not rely on the ``trs:order`` alone to achieve uniqueness. Servers might consider using a GUID persisted as data on events, or embedding a date time string with the ``trs:order`` in the URI.
 
 
+
+
 # 9. Change log truncation and rebase
 
 TRS servers should not allow a TRS change log to grow without limit. A server should provide a means to _truncate_ the change log in a
 well-behaved manner so that TRS base is updated to reflect new members, and deleted old members are removed from the base.
-A server might implement an automatic periodic truncation, and/or provide a capability for an administrator to initiate the
-truncation manually.
+A server might implement an automatic periodic truncation and base update, and/or provide a capability for an administrator to
+initiate this manually.
 
-Consider a TRS with an empty base, and a change log with 5 TRS events. A GET on the TRS miight return:
+Consider a TRS with an empty base, and a change log with 5 TRS events. A GET on the TRS might return:
 ```
 :trs
     a trs:TrackedResourceSet ;
@@ -560,14 +562,13 @@ The TRS base is empty, so a GET might return:
     ldp:membershipResource :trsBase .
 ```
 
-When truncating a change log, the TRS base must have a _cutoff event_ that references the URI of the event in the
-change log _after_ the truncation. So if a TRS server fully truncated the change log, the resultant TRS would
-be as follows:
+When events from the change log are processed to update the base, the TRS base must have a _cutoff event_ that references
+the URI of the event in the change log _after_ the base update. A TRS server may later remove some of the events that
+were processed for the base and that are older than the base cutoff. The change log must never be truncated to the extent
+that the cutoff event itself, or any earlier event, disappears from the change log.
 
-_Nick: not really - the cutoff event might or might not be changed by the truncation of a change log.
-The cutoff event is set or changed whenever the base is changed - it reflects the last (most recent) change that has been incorporated
-into this base. The change log must never be truncated to the extent that the cutoff event itself, or any earlier event, disappears
-from the change log._
+So if a TRS server fully processed the events, updated the base, and truncated the change log, the resultant TRS would
+be as follows:
 
 ```
 :trs
@@ -598,14 +599,19 @@ Tracked resource ``:tracked1`` is not in the TRS base because the most recent ev
 prior to truncation was a ``trs:Deletion``.
 
 In practice, TRS servers should **not** perform such a brutal truncation. A TRS client may not have processed
-all the events that were in the change log prior to truncation. After truncation, a client might find that the
-last processed TRS event was no longer in the change log. Clients should be resilient against this, reporting the
-issue, and then be prepared to process the whole TRS again to recover. TRS servers should avoid clients hitting
-this situration by keeping TRS events in the change log for at least 21 days. Truncation should **never** remove
-a TRS event from the change log that is younger than that. This allows TRS clients up to 21 days to process the
-change log before it would encounter a missing prior processed event.
+all the events that were in the change log prior to truncation. 
+In order to provide adequate response to client requests, a TRS server needs to allow those clients sufficient time to read the base, 
+the change log, and process the set of tracked resources. However, the data volumes and timescales involved in TRS processing are 
+likely to vary between servers for different applications. A server representing Amazon transactions might have many events 
+per second, while a server representing exhibits at a museum might have a few events per month. 
+The cost of processing a single event is also likely to vary between applications; reading a new or modified resource 
+with 5 RDF properties will take less time than reading one with 5,000 properties.
 
-_Nick: the number of days that should be kept is highly dependent on the nature of the application. I'll send separate text on this._
+For these reasons, the TRS specification does not impose specific constraints over the length of time for which 
+a TRS base must remain readable, nor what the degree of overlap should be between a base and a corresponding change log. 
+A server implementing TRS must consider, and should document, the quality of service it will provide in terms of the size of 
+pages in the base or change log, how long base pages are kept, how long change events are kept, and the minimum 
+period for which change events behind the latest base cutoff are kept.
 
 Related to this is the issue of deletions in a TRS base arising from change log truncation.
 Consider a TRS client reading a TRS for the first time while a ``trs:Deletion`` event is being truncated from the change log
@@ -614,14 +620,18 @@ member was removed, but if, some considerable time later, the event was removed 
 would not see the deletion. The result would be a client that erroneously records that tracked resource as being in the TRS.
 To avoid this, it is recommended that truncation and base update is processed in two phases:
 
-1. Events older than, say, 7 days, are processed do that the resources are added or removed from base pages are required.
+1. Events older than _N_ days, are processed do that the resources are added or removed from base pages are required.
+The cutoff event of the base is updated to the URI of the most recent event that was processed for the base.
 However, those events are **not** deleted from the change log at this time. 
-2. Events that were processed for base page updates in step 1, are deleted from the change log at least 14 days after
+2. Events that were processed for base page updates in step 1, are deleted from the change log at least _M_ days after
 they were processed in step 1. 
 
-This gives a 14 day overlap in which the change is reflected in both the base and the
-change log. Providing that a TRS client can process the base pages and change log in less than 14 days, it will not miss
+It is recommended that _N_ and _M_ are configurable properties, and that a server documents the default values of these
+properties. Suitable default values depend on the frequency of events and how often TRS clients poll the TRS.
+A suggested starting point is for _N_=7 days and for _M_=14 days. This would keep events in the change log for
+at least 21 days. Providing that a TRS client can process the base pages and change log in less than 21 days, it will not miss
 deletions of tracked resources.
+
 
 
 
