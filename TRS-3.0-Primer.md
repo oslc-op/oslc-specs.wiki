@@ -459,13 +459,13 @@ This will be required for incremental consumption.
 
 1. GET the TRS to retrieve the URI of the TRS base.
 2. GET successive pages of the base, processing each member resource as required.
-3. Invoke the procedure described in _Incremental Update Procedure_ with the _sync point URI_ set to the ``trs:cutoffEvent``
-property on the first page of the based (which could be ``rdf:nil``).
+3. Invoke the procedure described in [Incremental Update Procedure](#721-incremental-update-procedure) with the _sync point URI_ 
+set to the ``trs:cutoffEvent`` property on the first page of the based (which could be ``rdf:nil``).
 
 ## 7.2 Incremental consumption of a TRS
 
-1. Invoke the the procedure described in _Incremental Update Procedure_ with the _sync pointURI_ set to the URI
-of the most recent previously processed change event.
+1. Invoke the the procedure described in [Incremental Update Procedure](#721-incremental-update-procedure)
+with the _sync pointURI_ set to the URI of the most recent previously processed change event.
 
 ### 7.2.1 Incremental update procedure
 
