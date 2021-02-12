@@ -481,8 +481,8 @@ resource. Record that tracked resource was processed. If an older event for that
 6. If the event at the _sync point URI_ is encountered, the first pass of processing terminates and proceeds to _patch processing_.
 If the end of the current change log segment is reached, then fetch any next segment and continue processing as above.
 
-At this stage, all of the non-patch events have been processed. If there are any modification events with patches to be processed:
-7. For each tracked resource, process the patches ordered from the oldest to the newest. A client might take the RDF of the
+At this stage, all of the non-patch events have been processed. If there are any modification events with patches to be processed,
+for each tracked resource, process the patches ordered from the oldest to the newest. A client might take the RDF of the
 tracked resource was it was last updated and persisted, and then apply the deletions and additions of each patch.
 Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. 
 
