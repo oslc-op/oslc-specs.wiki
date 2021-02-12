@@ -484,7 +484,8 @@ If the end of the current change log segment is reached, then fetch any next seg
 At this stage, all of the non-patch events have been processed. If there are any modification events with patches to be processed,
 for each tracked resource, process the patches ordered from the oldest to the newest. A client might take the RDF of the
 tracked resource was it was last updated and persisted, and then apply the deletions and additions of each patch.
-Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. 
+Clients should check the ``beforeEtag`` of a patch matches the ``afterEtag`` of any prior patch. If these do not
+match, a client should fetch the entire tracked resource.
 
 
 
