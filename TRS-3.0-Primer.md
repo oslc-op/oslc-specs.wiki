@@ -623,7 +623,7 @@ member was removed, but if, some considerable time later, the event was removed 
 would not see the deletion. The result would be a client that erroneously records that tracked resource as being in the TRS.
 To avoid this, it is recommended that truncation and base update is processed in two phases:
 
-1. Events older than _N_ days, are processed do that the resources are added or removed from base pages are required.
+1. Events older than _N_ days, are processed so that the resources are added or removed from base pages are required.
 The cutoff event of the base is updated to the URI of the most recent event that was processed for the base.
 However, those events are **not** deleted from the change log at this time. 
 2. Events that were processed for base page updates in step 1, are deleted from the change log at least _M_ days after
