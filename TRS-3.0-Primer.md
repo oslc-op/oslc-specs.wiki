@@ -139,7 +139,7 @@ The TRS base was not changed by this operation.
 
 A client that had earlier read the empty TRS would now:
 1. GET the TRS.
-2. Look at the change log process the events there, starting with the highest ``trs:order`` continuing until the last previously-processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
+2. Look at the change log and process the events there, starting with the highest ``trs:order`` continuing until the last previously-processed event (in this case none) was encountered. It records the creation of ``:tracked1``.
 3. Record the URI of the most recently processed event. In this example, that is ``urn:example:example.com:2021-02-05T17:39:33.000Z:1``.
 
 The client should therefore see the TRS as having members ``:tracked1``.
