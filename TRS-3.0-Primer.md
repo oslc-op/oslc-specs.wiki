@@ -563,9 +563,12 @@ The TRS base is empty, so a GET might return:
 ```
 
 When events from the change log are processed to update the base, the TRS base must have a _cutoff event_ that references
-the URI of the event in the change log _after_ the base update. A TRS server may later remove some of the events that
-were processed for the base and that are older than the base cutoff. The change log must never be truncated to the extent
-that the cutoff event itself, or any earlier event, disappears from the change log.
+the URI of the event in the change log that was most recently processed for the TRS base. This event referenced by the
+cutoff should not be processed as part of the change log processing as part of the 
+[Initial consumption of a TRS](71-initial-consumption-of-a-trs).
+
+A TRS server may later remove some of the events that were processed for the base and that are older than the base cutoff. 
+The change log must never be truncated to the extent that the cutoff event itself disappears from the change log.
 
 So if a TRS server fully processed the events, updated the base, and truncated the change log, the resultant TRS would
 be as follows:
@@ -594,7 +597,7 @@ and the TRS base would be:
     ldp:member :tracked2 .
 ```
 
-Note that the ``trs:cutoffEvent`` references the URI of the oldest event remaining in the change log.
+Note that the ``trs:cutoffEvent`` references the URI of the the event in the change log that was last processed for the base.
 Tracked resource ``:tracked1`` is not in the TRS base because the most recent event for it in the change log
 prior to truncation was a ``trs:Deletion``.
 
