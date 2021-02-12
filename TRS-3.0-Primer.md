@@ -438,7 +438,7 @@ possibly even empty, base pages. This kind of base page fragmentation can be avo
 become unstable during change log truncation. The deletion of a base member would shift the newer base members up in the query
 of members. So achieving stable paging may become more complex.
 
-TRS servers might consider provide a way to completely recompute the TRS, creating a new TRS base from scratch. It's important
+TRS servers might consider providing a way to completely recompute the TRS, creating a new TRS base from scratch. It's important
 that while such a base reconstruction in progress, the existing base and change log remain viable. A server might acehieve this
 by constructing the new base as private data, temporarily suspending any updates to the active base, and then deleting the
 old base and exposing the new base in a single atomic transaction. However, there is danger that the new base might include
