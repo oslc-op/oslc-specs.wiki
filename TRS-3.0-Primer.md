@@ -664,7 +664,7 @@ second or two to publish TRS events, the server should document the quality of s
 the latency in getting events for changes.
 
 * A TRS server should maintain a change log of events for a certain duration, and this should be configurable.
-A server should document then default duration. This allows a TRS client to be offline for less than that duration
+A server should document the default duration. This allows a TRS client to be offline for less than that duration
 and then resume processing of the TRS without missing events.
 
 * A TRS server should provide some means of truncating the change log to limit the number of TRS events a new TRS client
