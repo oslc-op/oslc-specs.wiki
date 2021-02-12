@@ -75,7 +75,7 @@ A GET of the TRS URI might return:
 
 This references a TRS base at ``:trsBase`` and a in-line change log that has no events.
 A GET of the TRS base may return a _redirect_ to the first page of the TRS base. Typically a TRS base
-is split into pages as described in {Handling a large TRS base}(#6-handling-a-large-trs-base).
+is split into pages as described in [Handling a large TRS base](#6-handling-a-large-trs-base).
 If a client receives such a redirect, it should perform a GET on the URI of the first TRS base page
 specified by that redirect. The response to the GET of the redirected URI might be:
 
