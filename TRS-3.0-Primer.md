@@ -375,7 +375,7 @@ where the changes involve blank nodes.
 When there is a chain of patch events, the ``beforeEtag`` of a patch must match the ``afterEtag`` of the immediately
 preceding patch. For patch events to work reliably, it's important that the patch events are complete, and ordered correctly,
 and that TRS clients can validate this. This becomes increasingly important as the chain of patch events grows in size.
-If a TRS client detects that he ``beforeEtag`` of a patch does not match the ``afterEtag`` of an immediately
+If a TRS client detects that the ``beforeEtag`` of a patch does not match the ``afterEtag`` of an immediately
 preceding patch, it should assume the patch is untrustworthy and fetch the complete the resource, in effect, treating
 the ``trs:Modification`` event as if the patch were absent.
 
