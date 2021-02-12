@@ -465,7 +465,7 @@ set to the ``trs:cutoffEvent`` property on the first page of the based (which co
 ## 7.2 Incremental consumption of a TRS
 
 1. Invoke the the procedure described in [Incremental Update Procedure](#721-incremental-update-procedure)
-with the _sync pointURI_ set to the URI of the most recent previously processed change event.
+with the _sync point URI_ set to the URI of the most recent previously processed change event.
 
 ### 7.2.1 Incremental update procedure
 
