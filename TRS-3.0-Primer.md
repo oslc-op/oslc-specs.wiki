@@ -658,11 +658,14 @@ resources, perhaps for some kind of adapter._
 properties and their referenced allowed values. This allows a TRS client to determine a _type system model_ for the data
 that might be useful for constructing and executing reports.
 
-* A TRS server should report operations on tracked resources as new TRS events within 1 second of the changes being persisted
-in the server. This allows TRS clients to obtain a live feed of changes in nearly real-time. _Nick: see my other text about timescales._
+* A TRS server should report operations on tracked resources as new TRS events within a short time of the changes being persisted
+in the server. This allows TRS clients to obtain a live feed of changes in nearly real-time. If a server takes longer than a
+second or two to publish TRS events, the server should document the quality of service it supports so that clients understand
+the latency in getting events for changes.
 
-* A TRS server should maintain a change log of events for at least 21 days. This allows a TRS client to be offline for
-several weeks and then resume processing of the TRS without missing events. _Nick: see my other text about timescales._
+* A TRS server should maintain a change log of events for a certain duration, and this should be configurable.
+A server should document then default duration. This allows a TRS client to be offline for less than that duration
+and then resume processing of the TRS without missing events.
 
 * A TRS server should provide some means of truncating the change log to limit the number of TRS events a new TRS client
 has to process.
@@ -684,7 +687,9 @@ for clients.
 * Clients should read the base and change log as quickly as they can, and not delay for extended  periods of time  between reading 
 the base and the change  log, or between reading  pages of the base.
 
-* Clients are expected to repeat the incremental  update  procedure  on a regular  basis to keep up  with changes,  perhaps  as often as every minute, and at least every 14 days, allowing for a server that might only keep the last 21 days of change events. _Nick: see my other text about timescales._
+* Clients are expected to repeat the incremental update procedure on a regular basis to keep up with changes, 
+perhaps as often as every minute, and at least often enough so that events are not lost by change log truncation.
+The poll interval shoul be configurable, and clients should document the default.
 
 * Clients should be defensive against imperfect or untrustworthy TRS servers. A client that is persisting data about tracked
 resources should place limits on the number of tracked resources, and the data representation size of each tracked resource.
