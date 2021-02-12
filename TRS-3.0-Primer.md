@@ -602,7 +602,7 @@ Note that the ``trs:cutoffEvent`` references the URI of the the event in the cha
 Tracked resource ``:tracked1`` is not in the TRS base because the most recent event for it in the change log
 prior to truncation was a ``trs:Deletion``.
 
-In practice, TRS servers should **not** perform such a brutal truncation. A TRS client may not have processed
+In practice, TRS servers should **not** perform such a brutal truncation and rebase. A TRS client may not have processed
 all the events that were in the change log prior to truncation. 
 In order to provide adequate response to client requests, a TRS server needs to allow those clients sufficient time to read the base, 
 the change log, and process the set of tracked resources. However, the data volumes and timescales involved in TRS processing are 
