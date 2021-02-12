@@ -689,7 +689,7 @@ the base and the change  log, or between reading  pages of the base.
 
 * Clients are expected to repeat the incremental update procedure on a regular basis to keep up with changes, 
 perhaps as often as every minute, and at least often enough so that events are not lost by change log truncation.
-The poll interval shoul be configurable, and clients should document the default.
+The poll interval should be configurable, and clients should document the default.
 
 * Clients should be defensive against imperfect or untrustworthy TRS servers. A client that is persisting data about tracked
 resources should place limits on the number of tracked resources, and the data representation size of each tracked resource.
