@@ -39,15 +39,10 @@ Copy it from [[EPIC checklist]]
 > 
 > The rules require us to notify you at least 14 days before submitting the ballots for the spec drafts publication. We are hereby notifying you of the OP intention to publish `%PRODUCT_NAME_FULL%` in 2 weeks’ time.
 >  
-> Working draft can be found here: `%WD_URI%`
->  
-> The PSD preparation work is tracked in the following issues where you can leave comments at any time:
->  
-> `%EPIC_URI%`
-> `%PR_URI_IF_EXISTS%`
+> The package is attached. Leave comments here or under `%EPIC_URI%` 
 > 
 > Regards,\
-> OSLC OP maintainers
+> Andrew on behalf of the OSLC OP maintainers
 
 ## PGB ballot template (only for PSDs, further ballots are opened by Chet)
 
