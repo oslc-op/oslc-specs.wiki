@@ -24,9 +24,9 @@ versioning system of their own design.
 
 An important element of Configuration Management is a _configuration_. A configuration defines what set of version artifacts are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selection_ that in turn references the specific version artifacts that belong in that configuration.
 
-In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of version artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of version artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_.
+In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of version artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of version artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_. The granularity of a component is up to an application designer.
 
-OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a configuration that is used by a parent configuration. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
+OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
 
 # 3. Representation of version artifacts
 
@@ -108,7 +108,12 @@ If the link references the concept resource, the _resolution_ of which version o
 decoupled and deferred. A user that views requirements A and B in a particular _configuration context_ will see the
 versions of both requirements _resolved_ in that configuration context. If requirement A was updated to version 2 in 
 that context, then `requirementB-v1` will have a _refines_ link that now _resolves_ to `requirementA-v2`.
-This avoids the need to update requirement B to reference that new version of requirement A.
+This avoids the need to update requirement B to reference that new version of requirement A. 
+
+Typically applications provide some means for a user to select their _configuration context_ in their user interface. 
+For work in progress, this is usually a stream. If the user wants to see the versions of artifacts that were used at an important
+milestone, they would typically select the baseline that was created for that milestone. From a REST API standpoint, a configuration
+context can be specified using either a `Configuration-Context` header or a `oslc_config.context` parameter in the request.
 
 # 4. Local configurations
 
@@ -124,8 +129,8 @@ The RDF representation of that stream might be as follows:
     oslc_config:acceptedBy oslc_config:Configuration .
 ```
 
-A configuration always has a component. The stream references a _selections_ resource that specifies what version artifacts are
-selected by the stream. The selections resource might be as follows:
+A configuration always has a component. The stream references one or more _selections_ resource(s) that specify what version artifacts are
+selected by the stream. In our example, the selections resource might be as follows:
 ````
 :rmStream1Selections
     oslc_config:selects :requirementA-v1, :requirementB-v1 .
@@ -237,13 +242,23 @@ For that test case, the quality management user sees the _validates requirement_
 application only knows the link is to the test case concept resource `requirementA` and cannot resolve which version of that
 requirement is referenced. This is because the requirements management application that owns that requirement manages
 the configurations that select it. So how does the quality management application resolve the link to the requirement to a specific
-version? When referencing that requirement, it uses a `oslc_config.context` query parameter with a value that is the
-URI of the configuration context. For example `":requirementA?oslc_config.context=':globalStream1'"`. The parameter value
-is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
+version? 
+
+When referencing that requirement, it uses a `oslc_config.context` query parameter or a `Configuration-Context` header
+with a value that is the URI of the configuration context. For example `":requirementA?oslc_config.context=':globalStream1'"`. 
+The parameter value is shown here without URL encoding for clarity. In practice, parameter values should be URL encoded.
 When the requirements management application gets a request to fetch that requirement, it resolves the concept resource URI
 in the specified configuration context. In this example, it knows that the requirement concept resource `requirementA` is owned
 by component `rmComponent1`, and resolves that component in the global configuration context `globalStream1` to the 
 local configuration `rmStream1`, and then resolves the requirement concept resource `requirementA` to `:requirementA-v2`.
+
+How does an application resolve a component in a global configuration context?
+
+This is implementation dependent. An application _could_ fetch the global configuration, determine its contributions, and then fetch each of
+those recursively to construct a _contribution tree_ of nodes, each node being associated with a configuration URI and a component URI.
+The application can then traverse that tree in the correct order defined by the OSLC Configuration Management specification to determine
+the first local configuration for a specified component of interest. However, in practice this does not scale well and implementations
+commonly use some form of caching of that data.
 
 Global configurations therefore fulfill two important functions:
 * They allow a configuration context to be used across applications that allow an application to resolve their concept
@@ -338,17 +353,18 @@ resource URI selected by that configuration.
 ### 8.3.2 Optional elements
 * Support resource shapes for local configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that configuration. 
-* Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. Optionally support `POST` on that LDPC
-as a means of creating a stream from the local baseline.
-* Support `oslc_config:baselines` property in the RDF of a local stream, and support a `GET` on that LDPC. Optionally support `POST` on that LDPC
-as a means of creating a baseline from the local stream.
+* Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. 
+Optionally support `POST` on that LDPC as a means of creating a stream from the local baseline.
+* Support `oslc_config:baselines` property in the RDF of a local stream, and support a `GET` on that LDPC. 
+Optionally support `POST` on that LDPC as a means of creating a baseline from the local stream.
 * Support an OSLC selection dialog of configurations. This should be declared in an `oslc:Service` that is discoverable from a
-`oslc:ServiceProviderCatalog`.
+`oslc:ServiceProviderCatalog` and its referenced `oslc:serviceProvider` members.
 * Support for an `oslc:CreationFactory` for configurations. This should be declared in an `oslc:Service` that is discoverable from a
-`oslc:ServiceProviderCatalog`. The creation factory should reference a resource shape for configurations.
+`oslc:ServiceProviderCatalog` and its referenced `oslc:serviceProvider` members. The creation factory should reference a resource shape for configurations.
 * Support OSLC query on configurations. An `oslc:QueryCapability` should be declared in an `oslc:Service` that is discoverable from a
-`oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
-resource shape should reference a value shape for the configurations that might be returned in that container.
+`oslc:ServiceProviderCatalog` and its referenced `oslc:serviceProvider` members. The query capability should reference a resource shape
+for the query container, and that resource shape should reference a value shape for the configurations that might be returned 
+in that container.
 * Support `DELETE` of a local configuration.
 
 
