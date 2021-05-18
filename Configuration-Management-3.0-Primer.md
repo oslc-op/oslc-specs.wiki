@@ -117,8 +117,9 @@ context can be specified using either a `Configuration-Context` header or a `osl
 
 # 4. Local configurations
 
-A configuration used by an application to manage the selected versions in that configuration is called a _local configuration_. Using the
-previous example based on requirements, let's imagine we have a stream that selects requirements `requirementA-v1` and `requirementB-v1`.
+A configuration created in and used by an application to manage the selected versions in that configuration is called a _local configuration_.
+Using the previous example based on requirements, let's imagine we have a stream in a requirements management application
+that selects requirements `requirementA-v1` and `requirementB-v1`.
 The RDF representation of that stream might be as follows:
 ```
 :rmStream1
