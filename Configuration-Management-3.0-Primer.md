@@ -255,11 +255,13 @@ local configuration `rmStream1`, and then resolves the requirement concept resou
 
 How does an application resolve a component in a global configuration context to a local configuration?
 
-This is implementation dependent. An application _could_ fetch the global configuration, determine its contributions, and then fetch each of
-those recursively to construct a _contribution tree_ of nodes, each node being associated with a configuration URI and a component URI.
-The application can then traverse that tree in the correct order defined by the OSLC Configuration Management specification to determine
-the first local configuration for a specified component of interest. However, in practice, constructing a contribution tree by fetching data
-each time a component needs to be resolved to a local configuration not scale well. Implementations commonly use some form of caching of that
+This is implementation dependent. Each time such resolution is required, an application _could_ fetch the global configuration, 
+determine its contributions, and then fetch each of those recursively to construct a _contribution tree_ of nodes, each node 
+being associated with a configuration URI and a component URI. The application can then traverse that tree in the correct 
+order defined by the OSLC Configuration Management specification to determine the first local configuration for a specified 
+component of interest. However, in practice, constructing a contribution tree by fetching data
+each time a component needs to be resolved to a local configuration does not scale well or provide the performance required
+for frequent resolution. Implementations commonly use some form of caching of that
 data and use an implementation dependent way of maintaining that cached data.
 
 Global configurations therefore fulfill two important functions:
