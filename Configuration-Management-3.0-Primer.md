@@ -253,13 +253,14 @@ in the specified configuration context. In this example, it knows that the requi
 by component `rmComponent1`, and resolves that component in the global configuration context `globalStream1` to the 
 local configuration `rmStream1`, and then resolves the requirement concept resource `requirementA` to `:requirementA-v2`.
 
-How does an application resolve a component in a global configuration context?
+How does an application resolve a component in a global configuration context to a local configuration?
 
 This is implementation dependent. An application _could_ fetch the global configuration, determine its contributions, and then fetch each of
 those recursively to construct a _contribution tree_ of nodes, each node being associated with a configuration URI and a component URI.
 The application can then traverse that tree in the correct order defined by the OSLC Configuration Management specification to determine
-the first local configuration for a specified component of interest. However, in practice this does not scale well and implementations
-commonly use some form of caching of that data.
+the first local configuration for a specified component of interest. However, in practice, constructing a contribution tree by fetching data
+each time a component needs to be resolved to a local configuration not scale well. Implementations commonly use some form of caching of that
+data and use an implementation dependent way of maintaining that cached data.
 
 Global configurations therefore fulfill two important functions:
 * They allow a configuration context to be used across applications that allow an application to resolve their concept
