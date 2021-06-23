@@ -372,6 +372,12 @@ A TRS patch has to specify the triples (RDF statements) that are to be deleted a
 in patches is problematic since they are not guaranteed to be stable over time. Hence TRS patches should not be used to represent deltas
 where the changes involve blank nodes.
 
+Patch events may also reference a ``trspatch:createdFrom`` as a means of representing a new resource whose RDF is formed from
+another _created from_ resource plus the patch delta. Consider the case where version 2 of some artifact is created from
+version 1. Version 2 might inherit a significant set of common RDF data from version 1. An application might represent the
+TRS event for version 2 as a patch specifying a ``trspatch:createdFrom`` referencing version 1 and the RDF delta between version 2
+and version 1.
+
 When there is a chain of patch events, the ``beforeEtag`` of a patch must match the ``afterEtag`` of the immediately
 preceding patch. For patch events to work reliably, it's important that the patch events are complete, and ordered correctly,
 and that TRS clients can validate this. This becomes increasingly important as the chain of patch events grows in size.
