@@ -84,7 +84,7 @@ OSLC Configuration Management supports the idea that a configuration may be a co
 # 4. UML Class diagram
 ![](https://lucid.app/publicSegments/view/d6da1584-ba23-4b93-a2a9-c0f8aca038b9/image.png)
 
-# 4. Representation of version artifacts
+# 5. Representation of version artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -174,7 +174,7 @@ For work in progress, this is usually a stream. If the user wants to see the ver
 milestone, they would typically select the baseline that was created for that milestone. From a REST API standpoint, a configuration
 context can be specified using either a `Configuration-Context` header or a `oslc_config.context` parameter in the request.
 
-# 5. Local configurations
+# 6. Local configurations
 
 A configuration created in and used by an application to manage the selected versions in that configuration is called a _local configuration_.
 Using the previous example based on requirements, let's imagine we have a stream in a requirements management application
@@ -237,7 +237,7 @@ a baseline cannot be modified. The baseline therefore serves as a non-modifiable
 stream from which it was created at a specific point in time.
 
 
-# 6. Global configurations
+# 7. Global configurations
 
 A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
 let's consider that we have a quality management application that has a test case testCaseA that validates requirementA.
@@ -332,7 +332,7 @@ resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
 
-# 7. Component skew and contribution order
+# 8. Component skew and contribution order
 
 Consider a global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `:qmStream1`
 in that order. `rmStream1` and `rmBaseline1` are for the same _component_. Where a configuration hierarchy has contributions
@@ -355,7 +355,7 @@ With that traversal algorithm, `:rmStream1` is ordered before `:rmBaseline1`, an
 component `:rmComponent1` resolves to `:rmStream1`, and the `requirementA` resolves to
 `requirementA-v2`.
 
-# 8. Branching
+# 9. Branching
 The OSLC Configuration Management specification does not define whether a versioning system should support
 branching and/or parallel versions, and if so how these are managed. Some versioning systems support
 branches as first-class objects, and there are actions to create branches. Some versioning system
@@ -372,9 +372,9 @@ An implementation that only supports linear versioning might fail the request.
 
 
 
-# 9. Implementation elements
+# 10. Implementation elements
 
-## 9.1 Introduction
+## 10.1 Introduction
 When adding support for OSLC Configuration Management to an application, or writing an adapter to provide
 such support to an existing application, there are a number of elements to the implementation.
 To gain the full power of configuration management, an implementation should support both version artifacts and configurations.
@@ -390,9 +390,9 @@ because it may affect the implementation. Applications that support this or simi
 declare a separate `oslc:ServiceProvider` for each such container. For example, this is a common convention for
 IBM Jazz applications. 
 
-## 9.2 Local components
+## 10.2 Local components
 
-### 9.2.1 Minimal elements
+### 10.2.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` of a component URI. The RDF of a component should include a `oslc_config:configurations` statement to a _Linked Data Platform Container_ (LDPC). The response should include an `Etag` header whose value represents the state of the component.
 * `PUT` of a component. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
@@ -404,7 +404,7 @@ creating a component to do either of:
 * Create an empty default stream.
 
 
-### 9.2.2 Optional elements
+### 10.2.2 Optional elements
 * Support resource shapes for components. Each component should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that component. 
 * Support an OSLC selection dialog of components. This should be declared in an `oslc:Service` that is discoverable from a
@@ -416,9 +416,9 @@ property that references a resource shape for that component.
 `oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
 resource shape should reference a value shape for the components that might be returned in that container.
 
-## 9.3 Local configurations
+## 10.3 Local configurations
 
-### 9.3.1 Minimal elements
+### 10.3.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
 response should include an `Etag` header whose value represents the state of that stream.
@@ -426,7 +426,7 @@ response should include an `Etag` header whose value represents the state of tha
 * `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each version
 resource URI selected by that configuration.
 
-### 9.3.2 Optional elements
+### 10.3.2 Optional elements
 * Support resource shapes for local configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that configuration. 
 * Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. 
@@ -444,9 +444,9 @@ in that container.
 * Support `DELETE` of a local configuration.
 
 
-# 9.4 Concept resources and version resources
+# 10.4 Concept resources and version resources
 
-## 9.4.1 Minimal elements
+## 10.4.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` on a version resource URI. The RDF representation of the version resource should:
    * Include statements against the version URI declaring it of type `oslc_config:versionResource`, and `dcterms:isVersionOf` referencing
@@ -456,7 +456,7 @@ At a minimum, an implementation should provide REST support for:
   should resolve the concept resource to the version resource and return the RDF of that version resource. This requires that the
   application be able to determine the component to which a specified concept resource belongs.
 
-## 9.4.2 Optional elements
+## 10.4.2 Optional elements
 * Support `GET` on a concept resource with a global configuration context specified by a `oslc_config.context` query parameter or header. This
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
   version resource. This is required if the application is to be used with global configurations. The only mechanism for resolving a local
