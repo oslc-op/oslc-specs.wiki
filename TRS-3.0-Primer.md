@@ -601,7 +601,7 @@ and the TRS base would be:
     trs:cutoffEvent <urn:example:example.com:2021-02-06T11:17:42.000Z:5> ;
     ldp:hasMemberRelation ldp:member ;
     ldp:membershipResource :trsBase ;
-    ldp:member :tracked2 .
+    ldp:member :tracked2, :tracked3 .
 ```
 
 Note that the ``trs:cutoffEvent`` references the URI of the the event in the change log that was last processed for the base.
