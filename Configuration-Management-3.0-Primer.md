@@ -308,13 +308,16 @@ local configuration `rmStream1`, and then resolves the requirement concept resou
 
 How does an application resolve a component in a global configuration context to a local configuration?
 
-This is implementation dependent. Each time such resolution is required, an application _could_ fetch the global configuration, 
-determine its contributions, and then fetch each of those recursively to construct a _contribution tree_ of nodes, each node 
-being associated with a configuration URI and a component URI. The application can then traverse that tree in the correct 
-order defined by the OSLC Configuration Management specification to determine the first local configuration for a specified 
-component of interest. However, in practice, constructing a contribution tree by fetching data
-each time a component needs to be resolved to a local configuration does not scale well or provide the performance required
-for frequent resolution. Implementations commonly use some form of caching of that
+Say an RM application wants to resolve component `rmComponent1` in the context of `globalStream1`. The starting point is to consider the hierarchy of the global configuration `:globalStream1` and associated components. The previous example yields the tree shown below:
+```
+    globalStream1 (component=globalComponent1)
+        rmStream1 (component=rmComponent1, order=1)
+        qmStream1 (component=qmComponent1, order=2)
+```
+An application traverses this tree looking for component `rmComponent1` and finds `rmStream1`. When the tree only contains a single configuration for a particular component, the order of traversal does not matter.
+
+In practice, constructing a contribution tree by fetching data each time a component needs to be resolved to a local configuration does 
+not scale well or provide the performance required for frequent resolution. Implementations commonly use some form of caching of that
 data and use an implementation dependent way of maintaining that cached data.
 
 Global configurations therefore fulfill two important functions:
@@ -325,15 +328,25 @@ those artifacts in that configuration context.
 
 # 7. Component skew and contribution order
 
-Consider a global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `qmStream1`
+Consider a global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `:qmStream1`
 in that order. `rmStream1` and `rmBaseline1` are for the same _component_. Where a configuration hierarchy has contributions
 from two _different_ configurations of the same component, this is called _component skew_.
 
+Now consider the contribution tree for `globalStream2`:
+```
+    globalStream2 (component=globalComponent1)
+        rmStream1 (component=rmComponent1, order=1)
+        rmBaseline1 (component=rmComponent1, order=2)
+        qmStream1 (component=qmComponent1, order=3)
+```
+
 When resolving the concept `requirementA` in the context of `globalStream2`, should this resolve to 
 `requirementA-v2` selected by `rmStream1` or `requirementA-v1` selected by `rmBaseline1`? 
-The component skew is resolved by ordering of the contributions.
-The `oslc_config:contributionOrder` property of contributions defines the ordering of the contributions.
-Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and the `requirementA` resolves to
+The component skew is resolved by the order in which the contribution tree is traversed.
+The configuration management specification does not prescribe a traversal algorithm, but a common approach
+is to perform a depth-first, sibling ordered by contribution order second traversal.
+With that traversal algorithm, `:rmStream1` is ordered before `:rmBaseline1`, and hence the
+component `:rmComponent1` resolves to `:rmStream1`, and the `requirementA` resolves to
 `requirementA-v2`.
 
 # 8. Branching
