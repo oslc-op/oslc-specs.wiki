@@ -11,7 +11,60 @@ versioning and configurations are represented, how and when local configurations
 lists the elements that an implementation should consider. The specification remains the definitive source, and where this primer
 differs from the specification, the specification should be taken as the authoritative reference.
 
-# 2. Concepts
+# 2. Motivation
+
+# 2.1. Problem
+
+Any software development project team creating anything but the simplest, short-lived solutions knows the value of source code management (SCM). Without SCM, teams could not reliably recreate the source files that were used to build a specific release, making it impossible to reliably maintain what the team has delivered.
+
+However, a large development project involves much more shared information that just source files. Complex products and systems are mix of software, electronics, and hardware, with software taking an increasing role. Solution components are often developed by different organizations, using different method and tools, with lifecycle information stored in different repositories. The design and development of these complex systems requires many kinds of artifacts. Engineers in specialist disciplines produce these artifacts employing various engineering methods, disciplines and tools. Often these artifacts are not under Configuration Management, or if they are, it is done manually with half-measures that incur trade-offs. These challenges exist for software-only systems, yet their magnitude is much greater for products with physical, electrical and software aspects.
+
+For example, specific requirements are often associated with a particular release of components of a system. Analysis and design artifacts are created to understand how to address the impact of, or realize those requirements. Test cases and test results are used to validate that the work done on the systems actually meets the requirements.
+
+All this shared information is generally not available under the control of a single organization, set of tools or content management system, and it is often stored in repositories, not files in the file system. Like source files, all this shared information should be managed in a controllable, predictable way that is coordinated with specific solution releases.
+
+Development teams need an efficient, effective means of managing versions and variants of artifacts across the whole systems development lifecycle. They need to be able to capture, preserve, compare, merge and potentially recreate specific sets of versioned information covering the whole lifecycle in order to know who did what, when, and why.
+
+# 2.2. Solution
+
+The OSLC Configuration Management specification defines an RDF vocabulary and a set of REST APIs for managing versions and configurations of linked data resources from multiple domains. Using client and server applications that implement the configuration management vocabulary and REST APIs allow a team administrator to create configurations of versioned resources contributed from tools and data sources across the lifecycle. These contributions can be assembled into aggregate (global) configurations that are used to resolve references to artifacts in a particular and reproducible context.
+
+Team members set the configuration context in each of the tools they use to refer to the particular global configuration that represents the state of the systems they are working on. They can create branches to support parallel development, and compare and merge branches to flow changes as needed. Product managers can create branches that represent different variants of a product in order to separate variation points and ensure changes are only applied to the appropriate variants.
+
+Development teams can create baselines that preserve the state of the federated, shared information in order to be able to recreate that state for any reason, including for regulatory compliance or for applying maintenance updates to released versions and/or variants of a product.
+
+# 2.3. Business Value
+
+The primary purpose for versioning and configuration management is to be able to establish and restore or recover a particular set of related resources in order to know and manage who changed what, when, and why. Applying these techniques to other disciplines, and combining them together, offers new opportunities for parallel development, managing change, reuse, and management of product variants in complex development projects.
+
+The benefits of source-code management are well known. However, achieving those benefits across all of the information that goes into designing, building, managing and governing the source code can be a challenge. This is because having multiple change and configuration management solutions for different artifact types requires manual coordination of versions and variants across the tools. The OSLC Configuration Management specification specifies a standard way in which different tools, developed by different suppliers, at different times, using different repositories and data representations can contribute version and configuration information across the whole lifecycle.
+
+The resulting business value includes:
+
+* Cross-tool version and configuration management related shared information
+* Support for context-specific link navigation and management
+* Automatic configuration management of complex solutions and systems
+* Enable parallel, independent, development streams with branching and merging of all lifecycle information
+* Save and restore consistent sets of related information for any purpose including regulatory compliance and product maintenance releases
+* Manage different variants of a related set of deliverables, solutions and/or products
+* Reuse utilizing commonality/variability for Product Line Engineering (PLE)
+
+Some typical uses of versioning and configuration management capabilities include:
+
+* Creating baselines of development streams in order to capture and preserve the state of a system at different points in time
+* Use release stabilization streams to complete development of specific releases while allowing ongoing future development to continue in parallel
+Branching streams for different purposes including experimentation, A/B testing, gradual production rollout, importing from a supplier, etc., and delivering changes on streams to a common shared stream in a controlled manner.
+* Parallel development on shared artifacts, overlapping releases or the common parts of product variants with the ability to compare different streams and flow changes as needed to meet requirements, enforce enterprise asset management and governance, and promote reuse.
+* Create maintenance branches and control propagation of maintenance changes into ongoing development streams in a controlled, predictable manner
+* Managing configurations of related, federated, shared information across the whole lifecycle.
+* Isolate changes for different variants on different streams while also managing common, reusable components.
+* Enable reuse of lifecycle artifacts including requirements and test cases, as well as the relationships between them, including regulatory and security requirements and test cases.
+* Enable analysts and designers to work one iteration ahead in agile projects in order to better inform iteration planning and development.
+* Enable progressive contribution of parts of a large system with baselines that capture each significant evolution of the system.
+* Support different approaches to reuse by branching from product streams that are closes to the new variant, or branching from a common base that is maintained as a reusable enterprise asset.
+* Enable concurrent development of shared enterprise assets in different product delivery streams (requirements delivery life-cycles) while at the same time managing and governing changes to long-lived enterprise assets (asset management life-cycles).
+
+# 3. Concepts
 
 [Configuration Management on Wikipedia](https://en.wikipedia.org/wiki/Configuration_management) defines Configuration Management as follows:
 > Configuration management (CM) is a systems engineering process for establishing and maintaining consistency of a product's performance, functional, and physical attributes with its requirements, design, and operational information throughout its life.
@@ -28,7 +81,7 @@ In OSLC Configuration Management, a _stream_ is a modifiable configuration in wh
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
 
-# 3. Representation of version artifacts
+# 4. Representation of version artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -115,7 +168,7 @@ For work in progress, this is usually a stream. If the user wants to see the ver
 milestone, they would typically select the baseline that was created for that milestone. From a REST API standpoint, a configuration
 context can be specified using either a `Configuration-Context` header or a `oslc_config.context` parameter in the request.
 
-# 4. Local configurations
+# 5. Local configurations
 
 A configuration created in and used by an application to manage the selected versions in that configuration is called a _local configuration_.
 Using the previous example based on requirements, let's imagine we have a stream in a requirements management application
@@ -178,7 +231,7 @@ a baseline cannot be modified. The baseline therefore serves as a non-modifiable
 stream from which it was created at a specific point in time.
 
 
-# 5. Global configurations
+# 6. Global configurations
 
 A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
 let's consider that we have a quality management application that has a test case testCaseA that validates requirementA.
@@ -270,7 +323,7 @@ resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
 
-# 6. Component skew and contribution order
+# 7. Component skew and contribution order
 
 Consider a global stream `globalStream2` that has contributions from `rmStream1`, `rmBaseline1`, and `qmStream1`
 in that order. `rmStream1` and `rmBaseline1` are for the same _component_. Where a configuration hierarchy has contributions
@@ -283,7 +336,7 @@ The `oslc_config:contributionOrder` property of contributions defines the orderi
 Since `rmStream1` is ordered before `rmBaseline1`, that stream is chosen, and the `requirementA` resolves to
 `requirementA-v2`.
 
-# 7. Branching
+# 8. Branching
 The OSLC Configuration Management specification does not define whether a versioning system should support
 branching and/or parallel versions, and if so how these are managed. Some versioning systems support
 branches as first-class objects, and there are actions to create branches. Some versioning system
@@ -300,9 +353,9 @@ An implementation that only supports linear versioning might fail the request.
 
 
 
-# 8. Implementation elements
+# 9. Implementation elements
 
-## 8.1 Introduction
+## 9.1 Introduction
 When adding support for OSLC Configuration Management to an application, or writing an adapter to provide
 such support to an existing application, there are a number of elements to the implementation.
 To gain the full power of configuration management, an implementation should support both version artifacts and configurations.
@@ -318,9 +371,9 @@ because it may affect the implementation. Applications that support this or simi
 declare a separate `oslc:ServiceProvider` for each such container. For example, this is a common convention for
 IBM Jazz applications. 
 
-## 8.2 Local components
+## 9.2 Local components
 
-### 8.2.1 Minimal elements
+### 9.2.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` of a component URI. The RDF of a component should include a `oslc_config:configurations` statement to a _Linked Data Platform Container_ (LDPC). The response should include an `Etag` header whose value represents the state of the component.
 * `PUT` of a component. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
@@ -332,7 +385,7 @@ creating a component to do either of:
 * Create an empty default stream.
 
 
-### 8.2.2 Optional elements
+### 9.2.2 Optional elements
 * Support resource shapes for components. Each component should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that component. 
 * Support an OSLC selection dialog of components. This should be declared in an `oslc:Service` that is discoverable from a
@@ -344,9 +397,9 @@ property that references a resource shape for that component.
 `oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
 resource shape should reference a value shape for the components that might be returned in that container.
 
-## 8.3 Local configurations
+## 9.3 Local configurations
 
-### 8.3.1 Minimal elements
+### 9.3.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
 response should include an `Etag` header whose value represents the state of that stream.
@@ -354,7 +407,7 @@ response should include an `Etag` header whose value represents the state of tha
 * `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each version
 resource URI selected by that configuration.
 
-### 8.3.2 Optional elements
+### 9.3.2 Optional elements
 * Support resource shapes for local configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that configuration. 
 * Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. 
@@ -372,9 +425,9 @@ in that container.
 * Support `DELETE` of a local configuration.
 
 
-# 8.4 Concept resources and version resources
+# 9.4 Concept resources and version resources
 
-## 8.4.1 Minimal elements
+## 9.4.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
 * `GET` on a version resource URI. The RDF representation of the version resource should:
    * Include statements against the version URI declaring it of type `oslc_config:versionResource`, and `dcterms:isVersionOf` referencing
@@ -384,7 +437,7 @@ At a minimum, an implementation should provide REST support for:
   should resolve the concept resource to the version resource and return the RDF of that version resource. This requires that the
   application be able to determine the component to which a specified concept resource belongs.
 
-## 8.4.2 Optional elements
+## 9.4.2 Optional elements
 * Support `GET` on a concept resource with a global configuration context specified by a `oslc_config.context` query parameter or header. This
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
   version resource. This is required if the application is to be used with global configurations. The only mechanism for resolving a local
