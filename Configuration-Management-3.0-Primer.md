@@ -109,6 +109,7 @@ The RDF graph of `requirementA-v1` might look something like:
 :requirementA
     a oslc_rm:Requirement ;
     oslc_config:versionId "v1" ;
+    oslc_config:component :rmComponent1 ;
     dcterms:identifier "A" ;
     dcterms:title "Requirement A"^^rdf:XMLLiteral ;
     dcterms:description "A description of requirement A version 1"^^rdf:XMLLiteral .
@@ -129,6 +130,7 @@ Now consider that requirement A has been updated with a new description, resulti
 :requirementA
     a oslc_rm:Requirement ;
     oslc_config:versionId "v2" ;
+    oslc_config:component :rmComponent1 ;
     dcterms:identifier "A" ;
     dcterms:title "Requirement A"^^rdf:XMLLiteral ;
     dcterms:description "A description of requirement A version 2 (changed description)"^^rdf:XMLLiteral .
@@ -146,6 +148,7 @@ Similarly, one might have requirement B version 1 (`requirementB-v1`):
 :requirementB
     a oslc_rm:Requirement ;
     oslc_config:versionId "v1" ;
+    oslc_config:component :rmComponent1 ;
     dcterms:identifier "B" ;
     dcterms:title "Requirement B"^^rdf:XMLLiteral ;
     dcterms:description "A description of requirement B version 1"^^rdf:XMLLiteral ;
