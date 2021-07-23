@@ -87,6 +87,10 @@ It intentionally omits some relationships for the sake of clarity.
 The resource shapes in the specification remain the definitive reference.
 ![](https://lucid.app/publicSegments/view/d6da1584-ba23-4b93-a2a9-c0f8aca038b9/image.png)
 
+Some key aspects of the representation are:
+* The version resources selected by a configuration are determined using the property path `oslc_config:selections/oslc_config:selects`.
+* The immediate contributed configurations to a configuration are determined using the property path `oslc_config:contribution/oslc_config:configuration`. Contribution resources are embedded within configurations.
+
 # 5. Representation of version artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
