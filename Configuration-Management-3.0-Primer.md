@@ -215,7 +215,7 @@ The selections resource referenced by that baseline might be as follows:
 ````
 
 Creating that baseline from the stream results in that stream's representation including an [updated]
-`oslc_config:latestBaseline` property:
+`oslc_config:previousBaseline` property:
 ```
 :rmStream1
     a oslc_config:Stream ;
@@ -223,7 +223,7 @@ Creating that baseline from the stream results in that stream's representation i
     oslc_config:component :rmComponent1 ;
     oslc_config:selections :rmStream1Selections ;
     oslc_config:acceptedBy oslc_config:Configuration ;
-    oslc_config:latestBaseline :rmBaseline1 .
+    oslc_config:previousBaseline :rmBaseline1 .
 ```
 
 When requirement A was changed to create version 2, the stream `rmStream1` would be updated to select that version:
