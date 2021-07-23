@@ -136,7 +136,7 @@ Now consider that requirement A has been updated with a new description, resulti
     dcterms:description "A description of requirement A version 2 (changed description)"^^rdf:XMLLiteral .
 ```
 
-The statements using subject URI `:conceptResourceA-v2` include `prov:wasRevisionOf :requirement-v1`, indicating
+The statements using subject URI `:requirementA-v2` include `prov:wasRevisionOf :requirement-v1`, indicating
 that version 2 was derived from or created from version 1 of requirement A. The `dcterms:description` of the
 concept resource specifies the changed description for version 2. 
 
@@ -152,7 +152,7 @@ Similarly, one might have requirement B version 1 (`requirementB-v1`):
     dcterms:identifier "B" ;
     dcterms:title "Requirement B"^^rdf:XMLLiteral ;
     dcterms:description "A description of requirement B version 1"^^rdf:XMLLiteral ;
-    oslc_rm:refines :conceptResourceA .
+    oslc_rm:refines :requirementA.
 ```
 
 Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:requirementA` and **not** to a version 
