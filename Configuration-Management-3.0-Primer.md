@@ -351,8 +351,8 @@ When resolving the concept `requirementA` in the context of `globalStream2`, sho
 The component skew is resolved by the order in which the contribution tree is traversed.
 The configuration management specification does not prescribe a traversal algorithm, but a common approach
 is to perform a depth-first, sibling ordered by contribution order second traversal.
-With that traversal algorithm, `:rmStream1` is ordered before `:rmBaseline1`, and hence the
-component `:rmComponent1` resolves to `:rmStream1`, and the `requirementA` resolves to
+With that traversal algorithm, `rmStream1` is ordered before `rmBaseline1`, and hence the
+component `rmComponent1` resolves to `rmStream1`, and the `requirementA` resolves to
 `requirementA-v2`.
 
 # 9. Branching
