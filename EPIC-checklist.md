@@ -28,7 +28,7 @@
     - browse to the html documents 
     - press the Respec button on the top right of each document to check.
 - [ ] `specStatus` set to the desired stage (PSD or higher)
-- [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19).
+- [ ] `publishDate` set to the date of the PGB vote + 7 days (e.g. if you plan to open the vote on Mar 12, set it to Mar 19). Make sure to use the UTC timezone and set the time to 12:00 ([why](https://github.com/oasis-tcs/tab-respec/issues/57#issuecomment-879406570)), e.g. "2021-01-01T12:00Z".
 
 
 ### Machine readable RDF documents
