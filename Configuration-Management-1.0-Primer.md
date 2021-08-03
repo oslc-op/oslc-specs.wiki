@@ -373,10 +373,15 @@ not covered by the specification so that it remains implementable across a wider
 
 From an OSLC standpoint, clients create new versions of concept
 resources specifying the version from which the new version will be derived. For example, `requirementA-v2`
-might be created from `requirementA-v1`. If a client then requests a new version be created from `requirementA-v1`
+might be created from `requirementA-v1` by a . If a client then requests a new version be created from `requirementA-v1`
 an implementation that supports branching might create `requirementA-v2.1` as a parallel version to `requirementA-v2`.
-An implementation that only supports linear versioning might fail the request. 
+An implementation that only supports linear versioning might fail the request.
 
+Typically, parallel development for different branches or purposes is performed in separate _streams_.
+For example, parallel streams might be created from the same baseline in order to work on separate features
+for some release. The OSLC Configuration Management specification does not define any mechanisms for
+merging streams. However, a client can PUT merged content to the concept resource where the merged content
+has multiple `prov:wasRevisionOf` statements indicating the contents were merged from those predecessor versions.
 
 
 # 10. Implementation elements
