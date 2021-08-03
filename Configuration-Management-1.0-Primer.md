@@ -1,4 +1,4 @@
-Configuration Management 3.0 Primer is an OSLC OP Project Note
+Configuration Management 1.0 Primer is an OSLC OP Project Note
 
 # 1. Outline
 
