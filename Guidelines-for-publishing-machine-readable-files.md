@@ -24,6 +24,7 @@ Most of the machine-readable files have a canonical URI under `http://open-servi
    pm2 status
    pm2 save
    ```
+1. Make sure the uptime page shows the OSLC Core vocab monitor as UP: https://stats.uptimerobot.com/wp296fgr
 1. Run the tests in https://github.com/oslc-op/website-content-negotiation/blob/master/test.sh to make sure the update was successful: `./test.sh -p`. You are looking for an output looking similar to:
    > ./test.sh -p  
    > Running production tests  
