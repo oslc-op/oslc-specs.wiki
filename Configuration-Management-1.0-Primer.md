@@ -406,7 +406,7 @@ because it may affect the implementation. Applications that support this or simi
 declare a separate `oslc:ServiceProvider` for each such container. For example, this is a common convention for
 IBM Jazz applications. 
 
-## 10.2 Local components
+## 10.2 Components
 
 ### 10.2.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
@@ -432,23 +432,24 @@ property that references a resource shape for that component.
 `oslc:ServiceProviderCatalog`. The query capability should reference a resource shape for the query container, and that
 resource shape should reference a value shape for the components that might be returned in that container.
 
-## 10.3 Local configurations
+## 10.3 Configurations
 
 ### 10.3.1 Minimal elements
 At a minimum, an implementation should provide REST support for:
-* `GET` on a local configuration URI. The RDF representation should include a `oslc_config:selections` statement to a selections resource. The
-response should include an `Etag` header whose value represents the state of that stream.
-* `PUT` of a local configuration. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
-* `GET` on a selections resource. The RDF representation should include a `oslc_config:select` statement to each version
-resource URI selected by that configuration.
+* `GET` on a configuration URI. If the application manages versioned resources, the RDF representation should include
+a `oslc_config:selections` statement to a selections resource. The response should include an `Etag` header whose value 
+represents the state of that stream.
+* `PUT` of a configuration. The implementation should require the use of an 'If-match' header whose value matches the current Etag.
+* `GET` on a selections resource (if the application manages versioned resources). The RDF representation should include 
+a `oslc_config:select` statement to each version resource URI selected by that configuration.
 
 ### 10.3.2 Optional elements
-* Support resource shapes for local configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
+* Support resource shapes for configurations. Each configuration should include in its RDF representation an `oslc:instanceShape` 
 property that references a resource shape for that configuration. 
-* Support `oslc_config:streams` property in the RDF of a local baseline, and support a `GET` on that LDPC. 
-Optionally support `POST` on that LDPC as a means of creating a stream from the local baseline.
-* Support `oslc_config:baselines` property in the RDF of a local stream, and support a `GET` on that LDPC. 
-Optionally support `POST` on that LDPC as a means of creating a baseline from the local stream.
+* Support `oslc_config:streams` property in the RDF of a baseline, and support a `GET` on that LDPC. 
+Optionally support `POST` on that LDPC as a means of creating a stream from the baseline.
+* Support `oslc_config:baselines` property in the RDF of a stream, and support a `GET` on that LDPC. 
+Optionally support `POST` on that LDPC as a means of creating a baseline from the stream.
 * Support an OSLC selection dialog of configurations. This should be declared in an `oslc:Service` that is discoverable from a
 `oslc:ServiceProviderCatalog` and its referenced `oslc:serviceProvider` members.
 * Support for an `oslc:CreationFactory` for configurations. This should be declared in an `oslc:Service` that is discoverable from a
@@ -484,7 +485,9 @@ At a minimum, an implementation should provide REST support for:
   application should determine a _default configuration_, and then use that as the configuration to resolve the concept resource.
   should resolve the concept resource in the context of that global configuration to the version resource and return the RDF of that 
   version resource. This is required if the application is to be used with global configurations.
-* Support `POST` to a component with a `oslc_config.context` query parameter or header to create a new concept resource.
+* Support `POST` to a component with a `oslc_config.context` query parameter or `Configuration-Context` header to create a new concept resource.
+* Support `PUT` to a concept resource with a `oslc_config.context` query parameter or `Configuration-Context` header specifying a stream
+  in which to create a new version from a currently used version.
 * Support `DELETE` of a version resource with a `oslc_config.context` query parameter or header to delete the current mutable version
   resource from a specified stream.
 * Support an `oslc:CreationFactory` that can create new concept resources and their initial version in the context of a configuration.
