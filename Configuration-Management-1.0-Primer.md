@@ -336,7 +336,7 @@ server that supports configurations that have contributions from other configura
 Should such a configuration be called a local configuration or a global configuration? 
 The distinguishing characteristics of a global configuration are that they are normally usable as contributions
 in any other global configuration and may use contributions from any local or global configuration. So such a configuration would be
-more accurately terms a local configuration even though it has contributions.
+more accurately termed a local configuration even though it has contributions.
 
 # 7. UML Class diagram
 The UML class diagram below shows the main elements of the configuration management specification. 
