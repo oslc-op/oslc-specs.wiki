@@ -374,10 +374,12 @@ perhaps for different variants or purposes. Because of these different approache
 not covered by the specification so that it remains implementable across a wider range of systems.
 
 From an OSLC standpoint, clients create new versions of concept
-resources specifying the version from which the new version will be derived. For example, `requirementA-v2`
-might be created from `requirementA-v1` by a . If a client then requests a new version be created from `requirementA-v1`
-an implementation that supports branching might create `requirementA-v2.1` as a parallel version to `requirementA-v2`.
-An implementation that only supports linear versioning might fail the request.
+resources by a PUT on the concept URI with a configuration context specifying the stream that will be updated to use the new version.
+The version that was previously used in that stream is the predecessor version of the newly created version.
+For example, if `:rmStream1` uses `requirementA-v1`, a new version `requirementA-v2` might be created from it by a
+`PUT requirementA?oslc_config.context=%3ArmStream1`.  If a client then requests a new version be created from `requirementA-v1`
+in some other stream, an implementation that supports branching might create `requirementA-v2.1` as a parallel version to
+`requirementA-v2`. An implementation that only supports linear versioning might fail the request.
 
 Typically, parallel development for different branches or purposes is performed in separate _streams_.
 For example, parallel streams might be created from the same baseline in order to work on separate features
