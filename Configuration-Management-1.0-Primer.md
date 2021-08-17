@@ -81,17 +81,9 @@ In OSLC Configuration Management, a _stream_ is a modifiable configuration in wh
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
 
-# 4. UML Class diagram
-The UML class diagram below shows the main elements of the configuration management specification. 
-It intentionally omits some relationships for the sake of clarity. 
-The resource shapes in the specification remain the definitive reference.
-![](https://lucid.app/publicSegments/view/d6da1584-ba23-4b93-a2a9-c0f8aca038b9/image.png)
 
-Some key aspects of the representation are:
-* The version resources selected by a configuration are determined using the property path `oslc_config:selections/oslc_config:selects`.
-* The immediate contributed configurations to a configuration are determined using the property path `oslc_config:contribution/oslc_config:configuration`. Contribution resources are embedded within configurations.
 
-# 5. Representation of version artifacts
+# 4. Representation of version artifacts
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -181,7 +173,7 @@ For work in progress, this is usually a stream. If the user wants to see the ver
 milestone, they would typically select the baseline that was created for that milestone. From a REST API standpoint, a configuration
 context can be specified using either a `Configuration-Context` header or a `oslc_config.context` parameter in the request.
 
-# 6. Local configurations
+# 5. Local configurations
 
 A configuration created in and used by an application to manage the selected versions in that configuration is called a _local configuration_.
 Using the previous example based on requirements, let's imagine we have a stream in a requirements management application
@@ -244,7 +236,7 @@ a baseline cannot be modified. The baseline therefore serves as a non-modifiable
 stream from which it was created at a specific point in time.
 
 
-# 7. Global configurations
+# 6. Global configurations
 
 A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
 let's consider that we have a quality management application that has a test case testCaseA that validates requirementA.
@@ -338,6 +330,16 @@ Global configurations therefore fulfill two important functions:
 resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
+
+# 7. UML Class diagram
+The UML class diagram below shows the main elements of the configuration management specification. 
+It intentionally omits some relationships for the sake of clarity. 
+The resource shapes in the specification remain the definitive reference.
+![](https://lucid.app/publicSegments/view/d6da1584-ba23-4b93-a2a9-c0f8aca038b9/image.png)
+
+Some key aspects of the representation are:
+* The version resources selected by a configuration are determined using the property path `oslc_config:selections/oslc_config:selects`.
+* The immediate contributed configurations to a configuration are determined using the property path `oslc_config:contribution/oslc_config:configuration`. Contribution resources are embedded within configurations.
 
 # 8. Component skew and contribution order
 
