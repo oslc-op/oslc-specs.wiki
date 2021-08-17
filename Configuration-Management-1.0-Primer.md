@@ -75,15 +75,15 @@ assign _version identifiers_ separately for each versioned resource, while other
 version identifier is "global" across all versioned resources. Servers are free to choose existing versioning systems, or implement a 
 versioning system of their own design. 
 
-An important element of Configuration Management is a _configuration_. A configuration defines what set of version artifacts are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selections_ resource that in turn references the specific version artifacts that belong in that configuration.
+An important element of Configuration Management is a _configuration_. A configuration defines what set of version resources are used in that configuration. For example, configuration C1 might use version 1 of requirement R1, and configuration C2 might use version 2 of requirement R1. New artifacts might be added to or obsolete artifacts removed from a configuration. The configuration therefore provides a view of the appropriate artifacts and versions of those artifacts that apply in that configuration. The OSLC Configuration Management specification defines this in terms of _selections_. A configuration might reference a _selections_ resource that in turn references the specific version resources that belong in that configuration.
 
-In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of version artifacts at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of version artifacts are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_. The granularity of a component is up to an application designer.
+In OSLC Configuration Management, a _stream_ is a modifiable configuration in which artifacts may be added or removed, or a different version of an artifact may be selected by a user to replace some other version of that artifact. Streams are the configurations in which ongoing work is performed. An essential element of Configuration Management is the ability to create a non-modifiable record of the set of version resources at specific milestones or points in time in order to provide traceability and auditing. In OSLC Configuration Management, a _baseline_ is a non-modifiable configuration whose set of version resources are also non-modifiable. Usually a baseline is created from a stream, recording the state of that stream. The stream continues to be modifiable, but the baseline is now a non-modifiable record of the state of the stream at the time the baseline was created. Every configuration is associated with a _component_. A _component_ is a unit of organization consisting of a set of version resources. When a _baseline_ is created from a _stream_, both the baseline and the stream are for the same _component_. The granularity of a component is up to an application designer.
 
-OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version artifacts across those application servers.
+OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version resources across those application servers.
 
 
 
-# 4. Representation of version artifacts
+# 4. Representation of version resources
 
 We will use an example of two requirements, A and B, in order to explain some of the concepts and representations.
 From a concept resource point of view, one might think of the requirements as having some basic properties as shown below.
@@ -158,7 +158,7 @@ Similarly, one might have requirement B version 1 (`requirementB-v1`):
 ```
 
 Note that the `oslc_rm:refines` link is to the _concept resource_ of requirement A `:requirementA` and **not** to a version 
-of that requirement. While an implementation _could_ link to a specific version artifact, that's usually undesirable.
+of that requirement. While an implementation _could_ link to a specific version resource, that's usually undesirable.
 Consider what would happen if `requirementB-v1` referenced `requirementA-v1`. When version 2 of requirement A
 is created, one might want requirement B to reference it. This would require that a new version 2 of requirement B be created
 in order to update that link. This results in a lot of new versions because the links themselves are referencing specific versions.
@@ -188,7 +188,7 @@ The RDF representation of that stream might be as follows:
     oslc_config:acceptedBy oslc_config:Configuration .
 ```
 
-A configuration always has a component. The stream references one or more _selections_ resource(s) that specify what version artifacts are
+A configuration always has a component. The stream references zero, one, or more _selections_ resource(s) that specify what version resources are
 selected by the stream. In our example, the selections resource might be as follows:
 ````
 :rmStream1Selections
@@ -421,7 +421,7 @@ has multiple `prov:wasRevisionOf` statements indicating the contents were merged
 ## 10.1 Introduction
 When adding support for OSLC Configuration Management to an application, or writing an adapter to provide
 such support to an existing application, there are a number of elements to the implementation.
-To gain the full power of configuration management, an implementation should support both version artifacts and configurations.
+To gain the full power of configuration management, an implementation should support both version resources and configurations.
 An implementation need not follow the ordering of the following sections. However, the ordering reflects some of the dependencies
 that an implementation is likely to face. For example, versioned artifacts belong to a component, so support
 for components might be better implemented before versioned artifacts. Within each section, a minimal set of elements
