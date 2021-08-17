@@ -371,8 +371,8 @@ configuration hierarchy:
         globalStream3 (component=globalComponent2, order=1)
             rmStream1 (component=rmComponent1, order=1)
         globalStream4 (component=globalComponent3, order=2)
-            rmBaseline1 (component=rmComponent1, order=2)
-            qmStream1 (component=qmComponent1, order=3)
+            rmBaseline1 (component=rmComponent1, order=1)
+            qmStream1 (component=qmComponent1, order=2)
 ```
 A depth-first, sibling ordered by contribution order second traversal results in the following traversal order:
 ```
