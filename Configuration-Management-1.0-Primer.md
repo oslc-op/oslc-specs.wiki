@@ -340,6 +340,8 @@ The resource shapes in the specification remain the definitive reference.
 Some key aspects of the representation are:
 * The version resources selected by a configuration are determined using the property path `oslc_config:selections/oslc_config:selects`.
 * The immediate contributed configurations to a configuration are determined using the property path `oslc_config:contribution/oslc_config:configuration`. Contribution resources are embedded within configurations.
+* Global configurations often only have contributions and not selections.
+* Local configurations often only have selections and not contributions.
 
 # 8. Component skew and contribution order
 
