@@ -331,8 +331,8 @@ resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
 
-The distinction between a local configuration and a global configuration is a fuzzy one. A configuration in a requirements management
-server might have contributions from other configurations in the same server but not other servers.
+The distinction between a local configuration and a global configuration is a fuzzy one. Consider a requirements management
+server that supports configurations that have contributions from other configurations in the same server but not other servers.
 Should such a configuration be called a local configuration or a global configuration? 
 The distinguishing characteristics of a global configuration are that it they normally usable as contributions
 in any other global configuration and may use contributions from any local or global configuration. So such a configuration would be
