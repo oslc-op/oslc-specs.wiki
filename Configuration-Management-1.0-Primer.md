@@ -360,11 +360,30 @@ Now consider the contribution tree for `globalStream2`:
 When resolving the concept `requirementA` in the context of `globalStream2`, should this resolve to 
 `requirementA-v2` selected by `rmStream1` or `requirementA-v1` selected by `rmBaseline1`? 
 The component skew is resolved by the order in which the contribution tree is traversed.
+If the traversal algorithm orders `rmStream1` before `rmBaseline1`, then component `rmComponent1` 
+resolves to `rmStream1`, and the `requirementA` resolves to `requirementA-v2`.
+
 The configuration management specification does not prescribe a traversal algorithm, but a common approach
-is to perform a depth-first, sibling ordered by contribution order second traversal.
-With that traversal algorithm, `rmStream1` is ordered before `rmBaseline1`, and hence the
-component `rmComponent1` resolves to `rmStream1`, and the `requirementA` resolves to
-`requirementA-v2`.
+is to perform a depth-first, sibling ordered by contribution order second traversal. Consider the following
+configuration hierarchy:
+```
+    globalStream2 (component=globalComponent1)
+        globalStream3 (component=globalComponent2, order=1)
+            rmStream1 (component=rmComponent1, order=1)
+        globalStream4 (component=globalComponent3, order=2)
+            rmBaseline1 (component=rmComponent1, order=2)
+            qmStream1 (component=qmComponent1, order=3)
+```
+A depth-first, sibling ordered by contribution order second traversal results in the following traversal order:
+```
+    globalStream2
+    globalStream3
+    rmStream1
+    globalStream4
+    rmBaseline1
+    qmStream1
+```
+Note that the contribution order should be sorted as an ASCII string rather than being treated as a numeric string. 
 
 # 9. Branching
 The OSLC Configuration Management specification does not define whether a versioning system should support
