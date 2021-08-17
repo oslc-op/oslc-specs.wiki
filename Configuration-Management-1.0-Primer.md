@@ -238,9 +238,9 @@ stream from which it was created at a specific point in time.
 
 # 6. Global configurations
 
-A _global configuration_ is a configuration used to assemble other configurations into a hierarchy. To understand the usage,
-let's consider that we have a quality management application that has a test case testCaseA that validates requirementA.
-Version 1 of that test case might have an RDF representation as follows:
+A _global configuration_ is a configuration used to assemble other configurations (typically from other application servers)
+into a hierarchy. To understand the usage, let's consider that we have a quality management application that has a test case 
+`testCaseA` that validates `requirementA`. Version 1 of that test case might have an RDF representation as follows:
 ```
 :testCaseA-v1
     a oslc_config:VersionResource ;
@@ -330,6 +330,13 @@ Global configurations therefore fulfill two important functions:
 resources to the right versions.
 * They allow links between concept resources in _different_ applications to be viewed and navigated to the right versions of
 those artifacts in that configuration context.
+
+The distinction between a local configuration and a global configuration is a fuzzy one. A configuration in a requirements management
+server might have contributions from other configurations in the same server but not other servers.
+Should such a configuration be called a local configuration or a global configuration? 
+The distinguishing characteristics of a global configuration are that it they normally usable as contributions
+in any other global configuration and may use contributions from any local or global configuration. So such a configuration would be
+more accurately terms a local configuration even though it has contributions.
 
 # 7. UML Class diagram
 The UML class diagram below shows the main elements of the configuration management specification. 
