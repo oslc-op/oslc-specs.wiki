@@ -81,6 +81,7 @@ In OSLC Configuration Management, a _stream_ is a modifiable configuration in wh
 
 OSLC Configuration Management supports the idea that a configuration may be a container of other configurations. The term _contribution_ describes a resource that has both a _contribution order_ property and a reference to a configuration that is used by a parent configuration. Strictly speaking, the term _contribution_ means a contribution resource, but is sometimes used informally as a shorthand for child configuration which is a _contributed configuration_. Configurations may thus form a _hierarchy_ of configurations. The term _global configuration_ is used to describe a configuration that aggregates configurations, especially those from other configuration management servers. For example, a global configuration might have contributions from a requirements management server, a quality management server, and a source code control server. The global configuration thus represents the state of version resources across those application servers.
 
+There is a UML class diagram in section 7 that describes how these concepts, and those in following sections, relate to the resources described in the OSLC Configuration Management Specification.
 
 
 # 4. Representation of version resources
