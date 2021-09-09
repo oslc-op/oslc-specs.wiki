@@ -33,6 +33,8 @@ Copy it from [[EPIC checklist]]
 
 ## PGB notice template
 
+Send to `oslc-op-pgb@lists.oasis-open-projects.org` and cc `oslc-op@lists.oasis-open-projects.org`:
+
 > **Subject:** Formal notice of intent to publish `%PRODUCT_NAME_FULL%`
 > 
 > Dear PGB members,
