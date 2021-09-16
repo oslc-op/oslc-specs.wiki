@@ -1,4 +1,4 @@
-> # DO NOT EDIT! MOVED TO https://github.com/oslc-op/oslc-specs/blob/master/notes/trs-primer/trs-primer.md. SEE RENDERED NOTE AT https://oslc-op.github.io/oslc-specs/notes/trs-guidance/trs-guidance.html
+> # DO NOT EDIT! MOVED TO https://github.com/oslc-op/oslc-specs/blob/master/notes/trs-primer/trs-primer.md. SEE RENDERED NOTE AT https://oslc-op.github.io/oslc-specs/notes/trs-primer/trs-primer.html
 
 ---
 
