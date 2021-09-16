@@ -1,3 +1,7 @@
+> # DO NOT EDIT! MOVED TO https://github.com/oslc-op/oslc-specs/blob/master/notes/config-primer/config-primer.md. SEE RENDERED NOTE AT https://oslc-op.github.io/oslc-specs/notes/config-primer/config-primer.html
+
+---
+
 Configuration Management 1.0 Primer is an OSLC OP Project Note
 
 # 1. Outline
